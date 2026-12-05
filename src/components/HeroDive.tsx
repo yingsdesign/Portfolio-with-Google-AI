@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { CASE_STUDIES, DIVE_ASSETS, type CaseStudy } from '../data/portfolio';
+import { DIVE_CASE_STUDIES, DIVE_ASSETS, type CaseStudy } from '../data/portfolio';
 import ParticleField from './ParticleField';
 
 const HERO_SCRIPTS = ['product-design', 'motion-design', 'graphic-design'] as const;
@@ -67,7 +67,7 @@ export default function HeroDive({
     toCaseFn: () => {},
     enterHeroFn: () => {},
     enterCaseLastFn: () => {},
-    placeFn: (_m: 'hero' | 'case') => {},
+    placeFn: (_m: 'hero' | 'case', _caseIdx?: number) => {},
   });
 
   useEffect(() => {
@@ -195,7 +195,13 @@ export default function HeroDive({
     }
     transVid.addEventListener('loadeddata', onTransLoaded);
 
-    function pose(targetMode: 'hero' | 'case') {
+    const DEVICE_BOUNDS: Record<CaseStudy['device'], { w: number; top: number; bot: number }> = {
+      laptop: { w: 988, top: 82, bot: 711 },
+      pad: { w: 372, top: 82, bot: 718 },
+      phone: { w: 298, top: 90, bot: 718 },
+    };
+
+    function pose(targetMode: 'hero' | 'case', caseIdx = st.cur) {
       const W = window.innerWidth;
       const H = window.innerHeight;
       const mob = W <= 820;
@@ -224,13 +230,17 @@ export default function HeroDive({
         const y = H - 790 * s;
         return { s, x, y, mob: true };
       }
+      const study = DIVE_CASE_STUDIES[caseIdx] || DIVE_CASE_STUDIES[0];
+      const bounds = DEVICE_BOUNDS[study.device];
       const navH = 0.022 * H + 42 + 22;
       const ticketH = ticketEl!.offsetHeight || 160;
       const descH = descEl!.offsetHeight || 60;
       const uiBottom = 62 + ticketH + 18 + Math.max(60, descH) + 14;
-      const s = Math.min((W - 28) / 905, Math.max(0.2, (H - navH - uiBottom) / (762 - 95)));
+      const availH = Math.max(120, H - navH - uiBottom);
+      const s = Math.min((W - 28) / bounds.w, Math.max(0.2, availH / (bounds.bot - bounds.top)));
       const x = W / 2 - 720 * s;
-      const y = H - navH - 762 * s;
+      const midY = uiBottom + availH / 2;
+      const y = midY - ((bounds.top + bounds.bot) / 2) * s;
       return { s, x, y, mob: true };
     }
 
@@ -248,10 +258,10 @@ export default function HeroDive({
       wmEl!.style.left = wLeft + 'px';
       wmEl!.style.width = wWidth + 'px';
 
-      // Keep person-head SVG mask aligned to hero_plate frame coordinates
+      // Keep person-head SVG mask aligned to hero_plate frame coordinates (compensating +58px top offset on .wm)
       const scaleX = 1440 / wWidth;
       const tx = -wLeft * scaleX;
-      maskGroup!.setAttribute('transform', `translate(${tx.toFixed(2)}, 0) scale(${scaleX.toFixed(4)}, 1)`);
+      maskGroup!.setAttribute('transform', `translate(${tx.toFixed(2)}, -58) scale(${scaleX.toFixed(4)}, 1)`);
 
       badgeEl!.style.left = Math.min(986, vr - pad - 417) + 'px';
       const vb = Math.min(810, (H - y) / s);
@@ -260,13 +270,13 @@ export default function HeroDive({
       scriptEl!.style.left = vl + pad + 70 + 'px';
     }
 
-    function place(targetMode: 'hero' | 'case') {
+    function place(targetMode: 'hero' | 'case', caseIdx = st.cur) {
       const W = window.innerWidth;
       const H = window.innerHeight;
       const mob = W <= 820;
       rootStyle.setProperty('--n', (mob ? W / 430 : Math.min(W / 1440, H / 900)) + 'px');
 
-      const p = pose(targetMode);
+      const p = pose(targetMode, caseIdx);
       frameEl!.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
       frameEl!.classList.toggle('m-case', targetMode === 'case');
       rootEl!.classList.toggle('m-case', targetMode === 'case');
@@ -494,14 +504,14 @@ export default function HeroDive({
     place('hero');
 
     function fillCase(i: number) {
-      const c = CASE_STUDIES[i];
+      const c = DIVE_CASE_STUDIES[i];
       ticketH2!.textContent = c.ticketTitle;
       c.ticketRows.forEach((r, idx) => {
         if (ticketRows[idx]) ticketRows[idx].textContent = r;
       });
       descKey!.textContent = c.diveKey;
       descP!.textContent = c.diveDesc;
-      descNum!.textContent = String(i + 1).padStart(2, '0') + ' / 0' + CASE_STUDIES.length;
+      descNum!.textContent = `${String(i + 1).padStart(2, '0')} / 0${DIVE_CASE_STUDIES.length} · ${c.deviceLabel}`;
       prevBtn!.classList.toggle('dim', i === 0);
     }
 
@@ -510,13 +520,18 @@ export default function HeroDive({
         if (i !== idx) {
           sl.getAnimations().forEach((a) => a.cancel());
           sl.style.opacity = '0';
+          sl.style.filter = 'none';
+          sl.style.zIndex = '0';
+        } else {
+          sl.style.zIndex = '1';
+          sl.style.filter = 'none';
         }
       });
     }
 
     function caseIn(idx: number, first: boolean) {
       fillCase(idx);
-      if (isMob()) place('case');
+      if (isMob()) place('case', idx);
 
       const descTargets = [descKey!, descP!, descNum!, openCaseBtn!];
       if (RM) {
@@ -694,6 +709,19 @@ export default function HeroDive({
       startScriptCycle(1100);
     }
 
+    let flashTimer: ReturnType<typeof setTimeout> | null = null;
+    function triggerFlash(peak = 0.3) {
+      if (RM) return;
+      if (flashTimer) clearTimeout(flashTimer);
+      flashEl!.style.setProperty('--flash-peak', String(peak));
+      flashEl!.classList.remove('is-flashing');
+      void flashEl!.offsetWidth;
+      flashEl!.classList.add('is-flashing');
+      flashTimer = setTimeout(() => {
+        flashEl!.classList.remove('is-flashing');
+      }, 95);
+    }
+
     function arriveCase(first: boolean) {
       st.mode = 'case';
       st.cur = 0;
@@ -706,15 +734,11 @@ export default function HeroDive({
 
       setSlide(0);
       if (!RM) {
-        flashEl!.animate([{ opacity: 0 }, { opacity: 0.55 }, { opacity: 0 }], {
-          duration: 600,
-          easing: 'ease-out',
-          fill: 'forwards',
-        });
+        triggerFlash(0.42);
         slides[0].animate(
           [
-            { opacity: 0, transform: 'scale(1.06)' },
-            { opacity: 1, transform: 'scale(1)' },
+            { opacity: 0, transform: 'scale(1.06)', filter: 'blur(3px)' },
+            { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' },
           ],
           { duration: 700, easing: EASE_OUT, fill: 'forwards' }
         );
@@ -722,6 +746,7 @@ export default function HeroDive({
         slides[0].getAnimations().forEach((a) => a.cancel());
         slides[0].style.opacity = '1';
         slides[0].style.transform = 'none';
+        slides[0].style.filter = 'none';
       }
 
       caseIn(0, first);
@@ -741,11 +766,13 @@ export default function HeroDive({
       heroOut();
 
       setTimeout(() => {
+        frameEl!.classList.remove('device-morph');
+        frameEl!.dataset.device = DIVE_CASE_STUDIES[0].device;
         fillCase(0);
 
         if (RM || !st.transReady) {
           frameEl!.classList.remove('glide');
-          place('case');
+          place('case', 0);
           plateImg!.style.visibility = 'hidden';
           if (RM) {
             casePlateEl!.getAnimations().forEach((a) => a.cancel());
@@ -789,7 +816,7 @@ export default function HeroDive({
 
         rootStyle.setProperty('--glide', '1.6s');
         frameEl!.classList.add('glide');
-        place('case');
+        place('case', 0);
 
         // Cross-dissolve smoothly from the laptop zoom into the studio-lit brushed-aluminum laptop chassis
         setTimeout(() => {
@@ -825,13 +852,28 @@ export default function HeroDive({
     }
     st.toCaseFn = toCase;
 
+    let morphTimer: ReturnType<typeof setTimeout> | null = null;
+    let crossFadeTimer: ReturnType<typeof setTimeout> | null = null;
+    let swapFinishTimer: ReturnType<typeof setTimeout> | null = null;
+
+    function clearSwapTimers() {
+      if (morphTimer) clearTimeout(morphTimer);
+      if (crossFadeTimer) clearTimeout(crossFadeTimer);
+      if (swapFinishTimer) clearTimeout(swapFinishTimer);
+      if (flashTimer) clearTimeout(flashTimer);
+      morphTimer = null;
+      crossFadeTimer = null;
+      swapFinishTimer = null;
+      flashTimer = null;
+    }
+
     function swapTo(n: number) {
       if (st.busy || st.mode !== 'case') return;
       if (n < 0) {
         toHero();
         return;
       }
-      if (n >= CASE_STUDIES.length) {
+      if (n >= DIVE_CASE_STUDIES.length) {
         onExitToPortfolio('work', 'case');
         return;
       }
@@ -840,49 +882,102 @@ export default function HeroDive({
       rootEl!.classList.add('busy');
       const oldIdx = st.cur;
       st.cur = n;
+      const nextStudy = DIVE_CASE_STUDIES[n];
+      const prevStudy = DIVE_CASE_STUDIES[oldIdx];
+      const deviceChanged = prevStudy.device !== nextStudy.device;
 
-      const outPromise = caseOut();
-      const oldSlidePromise = RM
-        ? (() => {
-            slides[oldIdx].getAnimations().forEach((a) => a.cancel());
-            slides[oldIdx].style.opacity = '0';
-            return Promise.resolve();
-          })()
-        : slides[oldIdx]
-            .animate([{ opacity: 1 }, { opacity: 0 }], {
-              duration: 350,
-              easing: 'ease-out',
-              fill: 'forwards',
-            })
-            .finished.catch(() => {});
+      clearSwapTimers();
 
-      Promise.all([outPromise, oldSlidePromise]).then(() => {
-        if (!RM) {
-          flashEl!.animate([{ opacity: 0 }, { opacity: 0.35 }, { opacity: 0 }], {
-            duration: 420,
-            easing: 'ease-out',
-            fill: 'forwards',
-          });
-          slides[n].animate(
-            [
-              { opacity: 0, transform: 'scale(1.04)' },
-              { opacity: 1, transform: 'scale(1)' },
-            ],
-            { duration: 500, easing: EASE_OUT, fill: 'forwards' }
-          );
-        } else {
-          slides[n].getAnimations().forEach((a) => a.cancel());
-          slides[n].style.opacity = '1';
-          slides[n].style.transform = 'none';
-        }
-
-        caseIn(n, false);
-
-        setTimeout(() => {
+      if (RM) {
+        slides.forEach((sl, i) => {
+          sl.getAnimations().forEach((a) => a.cancel());
+          sl.style.opacity = i === n ? '1' : '0';
+          sl.style.transform = 'none';
+          sl.style.filter = 'none';
+          sl.style.zIndex = i === n ? '1' : '0';
+        });
+        frameEl!.dataset.device = nextStudy.device;
+        if (isMob()) place('case', n);
+        caseOut().then(() => {
+          caseIn(n, false);
           st.busy = false;
           rootEl!.classList.remove('busy');
-        }, dur(520));
+        });
+        return;
+      }
+
+      frameEl!.classList.add('device-morph');
+      if (isMob() && deviceChanged) {
+        rootStyle.setProperty('--glide', '0.62s');
+        frameEl!.classList.add('glide');
+        place('case', n);
+      }
+
+      slides.forEach((sl, i) => {
+        if (i === n) {
+          sl.getAnimations().forEach((a) => a.cancel());
+          sl.style.opacity = '0';
+          sl.style.zIndex = '2';
+        } else if (i === oldIdx) {
+          sl.style.zIndex = '1';
+        } else {
+          sl.getAnimations().forEach((a) => a.cancel());
+          sl.style.opacity = '0';
+          sl.style.zIndex = '0';
+        }
       });
+
+      const outPromise = caseOut();
+
+      // Gentle optical fade-out of the previous project UI while chassis starts morphing
+      slides[oldIdx].animate(
+        [
+          { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' },
+          { opacity: 0, transform: 'scale(0.985)', filter: 'blur(2px)' },
+        ],
+        {
+          duration: 360,
+          delay: 60,
+          easing: 'ease-out',
+          fill: 'forwards',
+        }
+      );
+
+      // Start the 620ms device-morph CSS transition immediately after swap begins
+      morphTimer = setTimeout(() => {
+        frameEl!.dataset.device = nextStudy.device;
+      }, 40);
+
+      // Overlapping cross-fade of the new project UI + crisp .flash pulse
+      crossFadeTimer = setTimeout(() => {
+        triggerFlash(0.3);
+        slides[n].animate(
+          [
+            { opacity: 0, transform: 'scale(1.028)', filter: 'blur(3px)' },
+            { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' },
+          ],
+          { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+        );
+      }, 150);
+
+      outPromise.then(() => {
+        if (st.mode === 'case' && st.cur === n) {
+          caseIn(n, false);
+        }
+      });
+
+      swapFinishTimer = setTimeout(() => {
+        slides[oldIdx].getAnimations().forEach((a) => a.cancel());
+        slides[oldIdx].style.opacity = '0';
+        slides[oldIdx].style.transform = 'none';
+        slides[oldIdx].style.filter = 'none';
+        slides[oldIdx].style.zIndex = '0';
+        slides[n].style.zIndex = '1';
+        frameEl!.classList.remove('device-morph');
+        frameEl!.classList.remove('glide');
+        st.busy = false;
+        rootEl!.classList.remove('busy');
+      }, 760);
     }
 
     function toHero() {
@@ -890,6 +985,9 @@ export default function HeroDive({
       st.busy = true;
       rootEl!.classList.add('busy');
 
+      clearSwapTimers();
+      flashEl!.classList.remove('is-flashing');
+      frameEl!.classList.remove('device-morph');
       caseOut();
       screenHitEl!.style.display = 'none';
 
@@ -952,6 +1050,8 @@ export default function HeroDive({
         plateImg!.getAnimations().forEach((a) => a.cancel());
         plateImg!.style.transform = 'none';
         plateImg!.style.filter = 'none';
+        frameEl!.classList.remove('device-morph');
+        frameEl!.dataset.device = DIVE_CASE_STUDIES[0].device;
         st.busy = false;
         rootEl!.classList.remove('busy');
         frameEl!.classList.remove('glide');
@@ -969,6 +1069,8 @@ export default function HeroDive({
         toHero();
       } else {
         frameEl!.classList.remove('glide');
+        frameEl!.classList.remove('device-morph');
+        frameEl!.dataset.device = DIVE_CASE_STUDIES[0].device;
         place('hero');
         plateImg!.style.visibility = 'visible';
         casePlateEl!.style.opacity = '0';
@@ -981,12 +1083,14 @@ export default function HeroDive({
       st.busy = false;
       wheelLockUntil = performance.now() + 900;
       rootEl!.classList.remove('busy');
-      const lastIdx = CASE_STUDIES.length - 1;
+      const lastIdx = DIVE_CASE_STUDIES.length - 1;
       st.mode = 'case';
       st.cur = lastIdx;
       rootEl!.classList.add('is-case');
       frameEl!.classList.remove('glide');
-      place('case');
+      frameEl!.classList.remove('device-morph');
+      frameEl!.dataset.device = DIVE_CASE_STUDIES[lastIdx].device;
+      place('case', lastIdx);
       plateImg!.style.visibility = 'hidden';
       casePlateEl!.getAnimations().forEach((a) => a.cancel());
       casePlateEl!.style.opacity = '1';
@@ -997,13 +1101,15 @@ export default function HeroDive({
       slides[lastIdx].getAnimations().forEach((a) => a.cancel());
       slides[lastIdx].style.opacity = '1';
       slides[lastIdx].style.transform = 'scale(1)';
+      slides[lastIdx].style.filter = 'none';
+      triggerFlash(0.28);
       caseIn(lastIdx, false);
     };
 
     const onResize = () => {
       if (!st.inputEnabled) return;
       frameEl.classList.remove('glide');
-      place(st.mode);
+      place(st.mode, st.cur);
     };
 
     const onWheel = (e: WheelEvent) => {
@@ -1068,8 +1174,8 @@ export default function HeroDive({
       }
     };
 
-    const onOpenCase = () => onInspectCase(CASE_STUDIES[st.cur]);
-    const onScreenClick = () => onInspectCase(CASE_STUDIES[st.cur]);
+    const onOpenCase = () => onInspectCase(DIVE_CASE_STUDIES[st.cur]);
+    const onScreenClick = () => onInspectCase(DIVE_CASE_STUDIES[st.cur]);
     const onPrev = () => swapTo(st.cur - 1);
     const onNext = () => swapTo(st.cur + 1);
     const onContinue = () => onExitToPortfolio('work', 'case');
@@ -1090,6 +1196,7 @@ export default function HeroDive({
 
     return () => {
       clearTimeout(failTimer);
+      clearSwapTimers();
       stopScriptCycle();
       clearHeroAnims();
       transVid.removeEventListener('loadeddata', onTransLoaded);
@@ -1112,7 +1219,7 @@ export default function HeroDive({
 
   return (
     <div ref={rootRef} className={`dive-root ${visible ? '' : 'is-exited'}`} aria-hidden={!visible}>
-      <div ref={frameRef} className="frame d-fade">
+      <div ref={frameRef} className="frame d-fade" data-device="laptop">
         <img
           ref={plateRef}
           className="plate"
@@ -1197,6 +1304,8 @@ export default function HeroDive({
         <div ref={casePlateRef} className="caseplate" aria-hidden="true">
           <div className="laptop-lid">
             <span className="laptop-cam" />
+            <span className="device-earpiece" />
+            <span className="device-side-btn" />
           </div>
           <div className="laptop-base">
             <span className="laptop-notch" />
@@ -1204,9 +1313,13 @@ export default function HeroDive({
         </div>
 
         <div ref={screenRef} className="screen">
-          {CASE_STUDIES.map((study) => (
-            <div key={study.id} className="case-slide">
-              <img src={study.detailImage} alt={study.imageAlt} referrerPolicy="no-referrer" />
+          {DIVE_CASE_STUDIES.map((study) => (
+            <div
+              key={study.id}
+              className="case-slide"
+              data-fit={study.device === 'laptop' ? 'cover-top' : 'cover'}
+            >
+              <img src={study.diveImage || study.detailImage} alt={study.imageAlt} referrerPolicy="no-referrer" />
             </div>
           ))}
           <div ref={flashRef} className="flash" />
@@ -1219,7 +1332,6 @@ export default function HeroDive({
           <button ref={logoBtnRef} className="hero-wordmark pre" type="button" aria-label="Ying Lai studio home">
             YL<span>®</span>
           </button>
-          <span className="hero-top-location pre">VANCOUVER, CANADA&nbsp; / &nbsp;OPEN TO WORK</span>
           <nav className="hero-nav" aria-label="Main navigation">
             <button
               className="hero-nav-link is-work pre"

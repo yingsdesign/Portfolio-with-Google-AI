@@ -334,7 +334,7 @@ body.dive-locked {
 .dive-root .wm {
   position: absolute;
   left: 0;
-  top: 0;
+  top: 58px;
   width: 1440px;
   height: 260px;
   overflow: visible;
@@ -455,7 +455,7 @@ body.dive-locked {
 .dive-root .script {
   position: absolute;
   left: 88px;
-  top: 148px;
+  top: 202px;
   z-index: 6;
   font-family: 'Caveat Brush', cursive;
   font-size: 82px;
@@ -488,7 +488,7 @@ body.dive-locked {
   --ob: 0px;
 }
 
-/* Studio-lit brushed aluminum laptop chassis for Case Mode */
+/* Studio-lit device chassis morphing: Laptop -> Minimalist Pad -> Minimalist Phone */
 .dive-root .caseplate {
   position: absolute;
   inset: 0;
@@ -502,68 +502,119 @@ body.dive-locked {
   --ob: 0px;
 }
 
+.dive-root .frame.device-morph .laptop-lid,
+.dive-root .frame.device-morph .laptop-cam,
+.dive-root .frame.device-morph .laptop-base,
+.dive-root .frame.device-morph .device-earpiece,
+.dive-root .frame.device-morph .device-side-btn,
+.dive-root .frame.device-morph .screen,
+.dive-root .frame.device-morph .screen::after,
+.dive-root .frame.device-morph .screen-hit {
+  transition:
+    left 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.55s ease,
+    box-shadow 0.55s ease,
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .dive-root .laptop-lid {
   position: absolute;
-  left: 252px;
-  top: 79px;
-  width: 936px;
-  height: 646px;
-  border-radius: 20px 20px 8px 8px;
-  background: linear-gradient(160deg, #1b1d20 0%, #0e0f11 60%, #15171a 100%);
+  left: 256px;
+  top: 82px;
+  width: 928px;
+  height: 618px;
+  border-radius: 16px 16px 6px 6px;
+  background: #131720;
   box-shadow:
-    inset 0 0 0 2.5px #d4d8dc,
-    inset 0 0 0 4.5px #8e949b,
-    0 32px 72px rgba(15, 6, 16, 0.58);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 2.5px #1b202c,
+    0 24px 60px rgba(6, 10, 18, 0.48);
+  will-change: left, top, width, height, border-radius;
 }
 
 .dive-root .laptop-cam {
   position: absolute;
   left: 50%;
-  top: 11px;
-  width: 6px;
-  height: 6px;
+  top: 6px;
+  width: 4px;
+  height: 4px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #3f4b57, #0a0b0d);
-  box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.24);
+  opacity: 0.4;
+}
+
+.dive-root .device-earpiece {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 34px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dive-root .device-side-btn {
+  position: absolute;
+  right: -2px;
+  top: 74px;
+  width: 2px;
+  height: 44px;
+  border-radius: 0 2px 2px 0;
+  background: rgba(255, 255, 255, 0.28);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .dive-root .laptop-base {
   position: absolute;
-  left: 196px;
-  top: 724px;
-  width: 1048px;
-  height: 28px;
-  border-radius: 4px 4px 18px 18px;
-  background: linear-gradient(180deg, #e2e5e9 0%, #bfc4ca 45%, #8f959c 100%);
+  left: 226px;
+  top: 700px;
+  width: 988px;
+  height: 11px;
+  border-radius: 2px 2px 10px 10px;
+  background: linear-gradient(180deg, #272d3a 0%, #151922 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.85),
-    0 16px 36px rgba(15, 6, 16, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 14px 32px rgba(6, 10, 18, 0.45);
+  transform-origin: 50% 0;
+  opacity: 1;
+  transform: translateY(0) scaleX(1);
 }
 
 .dive-root .laptop-notch {
   position: absolute;
   left: 50%;
   top: 0;
-  width: 124px;
-  height: 8px;
+  width: 78px;
+  height: 3.5px;
   transform: translateX(-50%);
-  border-radius: 0 0 6px 6px;
-  background: linear-gradient(180deg, #7d838a, #a4aab1);
+  border-radius: 0 0 4px 4px;
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .dive-root .screen {
   position: absolute;
-  left: 272.8px;
-  top: 102.7px;
-  width: 894.4px;
-  height: 604.7px;
-  border-radius: 3px;
+  left: 270px;
+  top: 96px;
+  width: 900px;
+  height: 590px;
+  border-radius: 6px;
   background: #0a0a0a;
   overflow: hidden;
   opacity: 0;
   z-index: 8;
   pointer-events: none;
+  will-change: left, top, width, height, border-radius;
 }
 
 .dive-root .screen::after {
@@ -572,7 +623,7 @@ body.dive-locked {
   inset: 0;
   pointer-events: none;
   z-index: 3;
-  background: linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%);
+  background: linear-gradient(115deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 38%);
 }
 
 .dive-root .screen .case-slide {
@@ -581,38 +632,152 @@ body.dive-locked {
   width: 100%;
   height: 100%;
   opacity: 0;
-  background: #0a0a0a;
+  background: #0b0e14;
+  will-change: opacity, transform;
 }
 
 .dive-root .screen .case-slide img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: #0a0a0a;
+  background: #0b0e14;
   display: block;
+}
+
+.dive-root .screen .case-slide[data-fit='cover'] img {
+  object-fit: cover;
+}
+
+.dive-root .screen .case-slide[data-fit='cover-top'] img {
+  object-fit: cover;
+  object-position: top center;
 }
 
 .dive-root .screen .flash {
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: radial-gradient(
+    circle at 50% 34%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(219, 234, 254, 0.72) 56%,
+    rgba(147, 197, 253, 0.36) 100%
+  );
   opacity: 0;
   z-index: 4;
   pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dive-root .screen .flash.is-flashing {
+  opacity: var(--flash-peak, 0.32);
+  transition: opacity 0.09s ease-out;
 }
 
 .dive-root .screen-hit {
   position: absolute;
-  left: 272.8px;
-  top: 102.7px;
-  width: 894.4px;
-  height: 604.7px;
+  left: 270px;
+  top: 96px;
+  width: 900px;
+  height: 590px;
+  border-radius: 6px;
   z-index: 9;
   cursor: pointer;
   display: none;
   background: transparent;
   border: 0;
   padding: 0;
+}
+
+/* Minimalist Vertical Pad / Kiosk state (Case 02: upright 9:16 touch kiosk display) */
+.dive-root .frame[data-device='pad'] .laptop-lid {
+  left: 534px;
+  top: 82px;
+  width: 372px;
+  height: 636px;
+  border-radius: 22px;
+  background: #131720;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 2.5px #1b202c,
+    0 24px 56px rgba(6, 10, 18, 0.44);
+}
+
+.dive-root .frame[data-device='pad'] .laptop-cam {
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  opacity: 0.35;
+}
+
+.dive-root .frame[data-device='pad'] .device-side-btn {
+  top: 68px;
+  height: 38px;
+  opacity: 0.42;
+}
+
+.dive-root .frame[data-device='pad'] .laptop-base {
+  opacity: 0;
+  transform: translateY(16px) scaleX(0.36);
+}
+
+.dive-root .frame[data-device='pad'] .screen,
+.dive-root .frame[data-device='pad'] .screen-hit {
+  left: 550px;
+  top: 98px;
+  width: 340px;
+  height: 604px;
+  border-radius: 10px;
+}
+
+.dive-root .frame[data-device='pad'] .screen::after {
+  opacity: 0.2;
+}
+
+/* Minimalist Portrait Phone state (Case 03: ultra-clean slim silhouette, 276x606 viewport) */
+.dive-root .frame[data-device='phone'] .laptop-lid {
+  left: 571px;
+  top: 90px;
+  width: 298px;
+  height: 628px;
+  border-radius: 38px;
+  background: #131720;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 2.5px #1b202c,
+    0 24px 56px rgba(6, 10, 18, 0.45);
+}
+
+.dive-root .frame[data-device='phone'] .laptop-cam {
+  opacity: 0;
+}
+
+.dive-root .frame[data-device='phone'] .device-earpiece {
+  opacity: 0.48;
+}
+
+.dive-root .frame[data-device='phone'] .device-side-btn {
+  top: 132px;
+  height: 44px;
+  opacity: 0.48;
+}
+
+.dive-root .frame[data-device='phone'] .laptop-base {
+  opacity: 0;
+  transform: translateY(18px) scaleX(0.28);
+}
+
+.dive-root .frame[data-device='phone'] .screen,
+.dive-root .frame[data-device='phone'] .screen-hit {
+  left: 582px;
+  top: 101px;
+  width: 276px;
+  height: 606px;
+  border-radius: 29px;
+}
+
+.dive-root .frame[data-device='phone'] .screen::after {
+  opacity: 0.18;
 }
 
 .dive-root .ui {
@@ -633,7 +798,6 @@ body.dive-locked {
   align-items: center;
   justify-content: space-between;
   background: linear-gradient(180deg, rgba(10, 12, 16, 0.42), transparent);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   pointer-events: auto;
   z-index: 25;
 }
@@ -877,7 +1041,7 @@ body.dive-locked {
   position: fixed;
   left: calc(28 * var(--n));
   top: calc(300 * var(--n));
-  width: calc(184 * var(--n));
+  width: calc(204 * var(--n));
   color: #fff;
   pointer-events: none;
 }
@@ -900,11 +1064,13 @@ body.dive-locked {
 
 .dive-root .desc .num {
   margin-top: calc(18 * var(--n));
-  font-size: calc(12 * var(--n));
-  letter-spacing: 0.16em;
-  font-weight: 700;
-  color: rgba(255,255,255,.7);
+  font-family: var(--mono);
+  font-size: calc(11 * var(--n));
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  color: rgba(255,255,255,.72);
   opacity: 0;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1065,7 +1231,7 @@ body.dive-locked {
     position: fixed;
     left: 3vw;
     width: 94vw;
-    top: 86px;
+    top: 104px;
     height: auto;
     overflow: visible;
     pointer-events: none;
@@ -1074,7 +1240,7 @@ body.dive-locked {
   .dive-root .m-script {
     position: fixed;
     right: 6vw;
-    top: calc(86px + 13vw);
+    top: calc(104px + 13vw);
     font-family: 'Caveat Brush', cursive;
     font-size: 14.5vw;
     line-height: 1;
@@ -1090,7 +1256,7 @@ body.dive-locked {
   .dive-root .m-badge {
     position: fixed;
     right: 2vw;
-    top: calc(86px + 9vw);
+    top: calc(104px + 9vw);
     width: 27vw;
     height: calc(27vw * 1030 / 582);
     z-index: -1;

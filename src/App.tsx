@@ -4,21 +4,86 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import CaseStudyModal from './components/CaseStudyModal';
+import CaseStudyPage from './components/CaseStudyPage';
 import HeroDive from './components/HeroDive';
 import PortfolioBody from './components/PortfolioBody';
-import type { CaseStudy } from './data/portfolio';
+import { getCaseStudyBySlug, type CaseStudy } from './data/portfolio';
+
+const DEFAULT_TITLE = 'Ying Lai — Senior Product & UI/UX Designer';
+
+function parseStudyFromLocation(): CaseStudy | null {
+  if (typeof window === 'undefined') return null;
+  const match = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/);
+  if (!match) return null;
+  return getCaseStudyBySlug(decodeURIComponent(match[1])) || null;
+}
 
 export default function App() {
-  const [viewMode, setViewMode] = useState<'dive' | 'portfolio'>('dive');
-  const [activeStudy, setActiveStudy] = useState<CaseStudy | null>(null);
+  const initialStudy = parseStudyFromLocation();
+  const initialHash = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
+
+  const [viewMode, setViewMode] = useState<'dive' | 'portfolio'>(
+    initialStudy || initialHash ? 'portfolio' : 'dive',
+  );
+  const [activeStudy, setActiveStudy] = useState<CaseStudy | null>(initialStudy);
+  const [caseOrigin, setCaseOrigin] = useState<'dive' | 'portfolio'>('portfolio');
   const [replayMode, setReplayMode] = useState<'hero' | 'case-last' | null>(null);
   const [replayNonce, setReplayNonce] = useState(0);
   const entryOriginRef = useRef<'hero' | 'case'>('case');
+  const portfolioScrollRef = useRef<number>(0);
+
+  // Scroll to hash section on deep-linked homepage load (e.g. /#work)
+  useEffect(() => {
+    if (!initialStudy && initialHash) {
+      setTimeout(() => {
+        const el = document.getElementById(initialHash);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  }, []);
+
+  // Sync browser tab title
+  useEffect(() => {
+    document.title = activeStudy ? `${activeStudy.title} — Ying Lai` : DEFAULT_TITLE;
+  }, [activeStudy]);
+
+  // Listen to browser Back / Forward navigation
+  useEffect(() => {
+    const onPopState = (e: PopStateEvent) => {
+      const nextStudy = parseStudyFromLocation();
+      setActiveStudy(nextStudy);
+      if (nextStudy) {
+        if (e.state?.origin === 'dive' || e.state?.origin === 'portfolio') {
+          setCaseOrigin(e.state.origin);
+        }
+        return;
+      }
+
+      const hash = window.location.hash.replace('#', '');
+      if (hash || e.state?.view === 'portfolio') {
+        setViewMode('portfolio');
+        if (hash) {
+          requestAnimationFrame(() => {
+            const el = document.getElementById(hash);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      } else {
+        setViewMode('dive');
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const handleExitToPortfolio = useCallback((sectionId?: string, fromMode: 'hero' | 'case' = 'case') => {
     entryOriginRef.current = fromMode;
+    setActiveStudy(null);
     setViewMode('portfolio');
+    const nextUrl = sectionId ? `/#${sectionId}` : '/';
+    if (window.location.pathname + window.location.hash !== nextUrl) {
+      window.history.pushState({ view: 'portfolio', sectionId }, '', nextUrl);
+    }
     if (sectionId) {
       requestAnimationFrame(() => {
         setTimeout(() => {
@@ -37,14 +102,48 @@ export default function App() {
 
   const handleReturnToDive = useCallback((target: 'hero' | 'case-last') => {
     window.scrollTo({ top: 0, behavior: 'auto' });
+    setActiveStudy(null);
+    if (window.location.pathname !== '/' || window.location.hash) {
+      window.history.pushState({ view: 'dive' }, '', '/');
+    }
     setReplayMode(target);
     setViewMode('dive');
     setReplayNonce((n) => n + 1);
   }, []);
 
-  const handleInspectCaseFromDive = useCallback((study: CaseStudy) => {
+  const openCaseStudyPage = useCallback((study: CaseStudy, origin: 'dive' | 'portfolio') => {
+    if (origin === 'portfolio') {
+      portfolioScrollRef.current = window.scrollY;
+    }
+    setCaseOrigin(origin);
     setActiveStudy(study);
+    const targetPath = `/projects/${study.slug}`;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({ projectSlug: study.slug, origin }, '', targetPath);
+    }
   }, []);
+
+  const handleBackFromCase = useCallback(() => {
+    setActiveStudy(null);
+    if (caseOrigin === 'dive') {
+      if (window.location.pathname !== '/') {
+        window.history.pushState({ view: 'dive' }, '', '/');
+      }
+      setViewMode('dive');
+      return;
+    }
+
+    setViewMode('portfolio');
+    window.history.pushState({ view: 'portfolio' }, '', '/#work');
+    requestAnimationFrame(() => {
+      if (portfolioScrollRef.current > 0) {
+        window.scrollTo({ top: portfolioScrollRef.current, behavior: 'auto' });
+      } else {
+        const el = document.getElementById('work');
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    });
+  }, [caseOrigin]);
 
   // Bidirectional scroll: scrolling UP while resting at the very top of PortfolioBody smoothly returns to HeroDive
   useEffect(() => {
@@ -108,26 +207,31 @@ export default function App() {
     <>
       <div className="grain" aria-hidden="true" />
       <HeroDive
-        visible={viewMode === 'dive'}
-        inputEnabled={viewMode === 'dive' && !activeStudy}
+        visible={!activeStudy && viewMode === 'dive'}
+        inputEnabled={!activeStudy && viewMode === 'dive'}
         onExitToPortfolio={handleExitToPortfolio}
-        onInspectCase={handleInspectCaseFromDive}
+        onInspectCase={(study) => openCaseStudyPage(study, 'dive')}
         replayMode={replayMode}
         replayNonce={replayNonce}
       />
 
-      {viewMode === 'portfolio' && (
+      {!activeStudy && viewMode === 'portfolio' && (
         <PortfolioBody
-          onSelectCase={(study) => setActiveStudy(study)}
+          onSelectCase={(study) => openCaseStudyPage(study, 'portfolio')}
           onReplayIntro={() => handleReturnToDive('hero')}
         />
       )}
 
-      <CaseStudyModal
-        study={activeStudy}
-        onClose={() => setActiveStudy(null)}
-        onSelect={(study) => setActiveStudy(study)}
-      />
+      {activeStudy && (
+        <CaseStudyPage
+          study={activeStudy}
+          backLabel={caseOrigin === 'dive' ? 'Back to Device Showcase' : 'All Projects'}
+          onBack={handleBackFromCase}
+          onBrandClick={() => handleReturnToDive('hero')}
+          onNavigateSection={(sectionId) => handleExitToPortfolio(sectionId, 'case')}
+          onSelectCase={(nextStudy) => openCaseStudyPage(nextStudy, caseOrigin)}
+        />
+      )}
     </>
   );
 }
