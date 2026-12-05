@@ -42,7 +42,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
         onNavigateSection={scrollToSection}
       />
 
-      <main id="top" className="mx-auto max-w-[1280px] px-6 md:px-[4.5vw]">
+      <main id="top" className="w-full px-[5vw] min-[821px]:px-[4.5vw]">
         {/* Section 1: Recruiter Impact & Quick-Scan Bar with subtle particle motion */}
         <section className="relative overflow-hidden pt-14 pb-16 md:pt-20 md:pb-20 border-b border-[var(--line)]">
           <div className="pointer-events-none absolute inset-0 z-0 opacity-75">

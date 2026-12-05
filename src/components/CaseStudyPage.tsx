@@ -191,7 +191,7 @@ export default function CaseStudyPage({
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] selection:bg-[var(--cta-bg)] selection:text-[var(--cta-fg)] transition-colors duration-300">
       <SiteNavbar onBrandClick={onBrandClick} onNavigateSection={onNavigateSection} />
 
-      <main className="mx-auto max-w-[1100px] px-6 md:px-[4.5vw] pt-8 pb-20">
+      <main className="w-full px-[5vw] min-[821px]:px-[4.5vw] pt-8 pb-20">
         {/* Top Back Link & Chapter Indicator */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[var(--line)]">
           <button
@@ -355,7 +355,7 @@ export default function CaseStudyPage({
 
         {/* Sticky In-Page Chapter Sub-Navigation (separate from SiteNavbar) */}
         {sections.length > 0 && (
-          <div className="sticky top-[74px] md:top-[84px] z-20 -mx-2 px-2 py-3 bg-[var(--paper)]/90 backdrop-blur-md border-y border-[var(--line)]">
+          <div className="sticky top-[64px] min-[821px]:top-[78px] z-20 -mx-2 px-2 py-3 bg-[var(--paper)]/90 backdrop-blur-md border-y border-[var(--line)]">
             <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Case study chapters">
               {sections.map((sec, idx) => {
                 const isActive = activeSectionId === sec.id;

@@ -5,8 +5,8 @@ interface SiteNavbarProps {
 
 export default function SiteNavbar({ onBrandClick, onNavigateSection }: SiteNavbarProps) {
   return (
-    <header className="sticky top-0 z-30 h-[74px] md:h-[84px] bg-[var(--header-bg)] backdrop-blur-lg transition-colors duration-300">
-      <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-8 px-6 md:px-[4.5vw]">
+    <header className="sticky top-0 z-30 h-[64px] min-[821px]:h-[78px] bg-[var(--header-bg)] backdrop-blur-lg transition-colors duration-300">
+      <div className="flex h-full w-full items-center justify-between gap-8 px-[5vw] min-[821px]:px-[4.5vw]">
         <a
           href="/"
           onClick={(e) => {
@@ -22,7 +22,7 @@ export default function SiteNavbar({ onBrandClick, onNavigateSection }: SiteNavb
           </span>
         </a>
 
-        <nav className="flex items-center gap-4 sm:gap-7 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--ink)]">
+        <nav className="flex items-center gap-[14px] min-[821px]:gap-[clamp(18px,2.8vw,42px)] font-mono-label text-[9px] min-[821px]:text-[10px] font-medium uppercase tracking-[0.08em] text-[var(--ink)]">
           <a
             href="/#work"
             onClick={(e) => {
@@ -49,7 +49,7 @@ export default function SiteNavbar({ onBrandClick, onNavigateSection }: SiteNavb
               e.preventDefault();
               onNavigateSection('about');
             }}
-            className="hidden sm:inline hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[var(--accent)] transition-colors whitespace-nowrap shrink-0"
           >
             ABOUT
           </a>
@@ -59,7 +59,7 @@ export default function SiteNavbar({ onBrandClick, onNavigateSection }: SiteNavb
               e.preventDefault();
               onNavigateSection('contact');
             }}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--nav-cta-border)] px-3.5 sm:px-4 py-2 sm:py-2.5 text-[10px] text-[var(--ink)] hover:bg-[var(--cta-bg)] hover:border-[var(--cta-bg)] hover:text-[var(--cta-fg)] transition-colors whitespace-nowrap shrink-0 group"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--nav-cta-border)] px-[11px] py-[8px] min-[821px]:px-4 min-[821px]:py-[10px] text-[9px] min-[821px]:text-[10px] text-[var(--ink)] hover:bg-[var(--cta-bg)] hover:border-[var(--cta-bg)] hover:text-[var(--cta-fg)] transition-colors whitespace-nowrap shrink-0 group"
           >
             <span>LET’S TALK</span>
             <span className="text-[var(--accent)] group-hover:text-[var(--cta-fg)] text-xs leading-none">↗</span>
