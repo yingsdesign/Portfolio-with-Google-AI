@@ -909,6 +909,13 @@ export const PLAY_ITEMS: PlayItem[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
+    period: '2025 — 2026',
+    role: 'Visual UI/UX Designer & AI Web Dev',
+    company: 'C-POLAR Innovations',
+    location: 'Vancouver, Canada',
+    focus: 'Crafted visual web experiences and interactive product interfaces bridging AI tooling and design.',
+  },
+  {
     period: '2022 — 2026',
     role: 'Founder & Senior Product Designer',
     company: 'Qrated Studio',
@@ -922,13 +929,6 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: 'Drinkfill Beverage Ltd.',
     location: 'Vancouver, Canada',
     focus: 'Redesigned automated beverage dispensing kiosk UI/UX and motion states, lifting purchase rate by 11%.',
-  },
-  {
-    period: '2023 — 2024',
-    role: 'Visual UI/UX Designer & AI Web Dev',
-    company: 'C-POLAR Innovations',
-    location: 'Vancouver, Canada',
-    focus: 'Crafted visual web experiences and interactive product interfaces bridging AI tooling and design.',
   },
   {
     period: '2019 — 2020',

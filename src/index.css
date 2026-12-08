@@ -16,47 +16,47 @@
   --dive-node-2: #60a5fa;
   --dive-halo: radial-gradient(circle, rgba(37, 99, 235, 0.24), rgba(96, 165, 250, 0.14) 42%, transparent 72%);
 
-  --paper: #f7f8fa;
-  --paper-2: #eceff4;
-  --surface: #ffffff;
-  --header-bg: rgba(247, 248, 250, 0.92);
+  --paper: #0f131d;
+  --paper-2: #171d2c;
+  --surface: #141926;
+  --header-bg: rgba(15, 19, 29, 0.86);
   --bg: var(--paper);
-  --fg: #0f172a;
-  --ink: #0f172a;
-  --muted: #475569;
-  --dim: rgba(15, 23, 42, 0.48);
-  --line: rgba(15, 23, 42, 0.12);
-  --border: rgba(15, 23, 42, 0.12);
-  --border-h: rgba(29, 78, 216, 0.5);
+  --fg: #f8fafc;
+  --ink: #f8fafc;
+  --muted: #a3b3c6;
+  --dim: rgba(248, 250, 252, 0.48);
+  --line: rgba(241, 245, 249, 0.11);
+  --border: rgba(241, 245, 249, 0.11);
+  --border-h: rgba(147, 197, 253, 0.48);
 
-  --cta-bg: #1d4ed8;
-  --cta-fg: #ffffff;
-  --cta-hover-bg: #0f172a;
-  --cta-hover-fg: #ffffff;
-  --nav-cta-border: #0f172a;
+  --cta-bg: #93c5fd;
+  --cta-fg: #0f131d;
+  --cta-hover-bg: #ffffff;
+  --cta-hover-fg: #0f131d;
+  --nav-cta-border: rgba(255, 255, 255, 0.6);
 
-  --accent: #1d4ed8;
-  --accent-soft: rgba(29, 78, 216, 0.12);
-  --coral: #1d4ed8;
-  --violet: #1d4ed8;
-  --coral-light: #93c5fd;
+  --accent: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.18);
+  --coral: #60a5fa;
+  --violet: #60a5fa;
+  --coral-light: #bfdbfe;
 
-  --proof: #0f766e;
-  --proof-soft: rgba(15, 118, 110, 0.1);
-  --status-dot: #1d4ed8;
-  --status-ring: rgba(29, 78, 216, 0.25);
+  --proof: #5eead4;
+  --proof-soft: rgba(94, 234, 212, 0.12);
+  --status-dot: #93c5fd;
+  --status-ring: rgba(147, 197, 253, 0.25);
 
-  --footer-band-bg: #0f172a;
+  --footer-band-bg: #171d2c;
   --footer-band-fg: #f8fafc;
-  --footer-band-muted: rgba(248, 250, 252, 0.74);
-  --footer-band-eyebrow: #60a5fa;
-  --footer-band-em: #93c5fd;
-  --footer-band-cta-bg: #2563eb;
-  --footer-band-cta-fg: #ffffff;
-  --footer-band-cta-hover: #3b82f6;
+  --footer-band-muted: #cbd5e1;
+  --footer-band-eyebrow: #93c5fd;
+  --footer-band-em: #60a5fa;
+  --footer-band-cta-bg: #93c5fd;
+  --footer-band-cta-fg: #0f131d;
+  --footer-band-cta-hover: #ffffff;
 
-  --grain-opacity: 0.04;
-  --grain-blend: multiply;
+  --grain-opacity: 0.045;
+  --grain-blend: screen;
 
   --n: min(calc(100vw / 1440), calc(100vh / 900));
   --glide: 1.6s;

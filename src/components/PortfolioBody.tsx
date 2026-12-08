@@ -36,7 +36,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
   };
 
   return (
-    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] selection:bg-[var(--cta-bg)] selection:text-[var(--cta-fg)] transition-colors duration-300">
+    <div className="min-h-screen bg-[var(--paper)] bg-[radial-gradient(ellipse_80%_460px_at_50%_0%,rgba(37,99,235,0.12),transparent_70%)] text-[var(--ink)] selection:bg-[var(--cta-bg)] selection:text-[var(--cta-fg)] transition-colors duration-300">
       <SiteNavbar
         onBrandClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         onNavigateSection={scrollToSection}
@@ -45,8 +45,8 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
       <main id="top" className="w-full px-[5vw] min-[821px]:px-[4.5vw]">
         {/* Section 1: Recruiter Impact & Quick-Scan Bar with subtle particle motion */}
         <section className="relative overflow-hidden pt-14 pb-16 md:pt-20 md:pb-20 border-b border-[var(--line)]">
-          <div className="pointer-events-none absolute inset-0 z-0 opacity-75">
-            <ParticleField variant="paper" />
+          <div className="pointer-events-none absolute inset-0 z-0 opacity-85">
+            <ParticleField variant="studio" />
           </div>
 
           <motion.div
@@ -568,9 +568,9 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
 
         {/* Section 5: High-Contrast Lead/Contact Band + Site Footer */}
         <footer id="contact" className="py-16 md:py-20">
-          <div className="relative overflow-hidden rounded-3xl bg-[var(--footer-band-bg)] text-[var(--footer-band-fg)] border border-[var(--line)] p-8 sm:p-12 md:p-14 flex flex-col md:flex-row md:items-end justify-between gap-10">
+          <div className="relative overflow-hidden rounded-3xl bg-[linear-gradient(145deg,#171d2c_0%,#1c253a_100%)] text-[var(--footer-band-fg)] border border-[rgba(147,197,253,0.2)] p-8 sm:p-12 md:p-14 flex flex-col md:flex-row md:items-end justify-between gap-10">
             <div
-              className="pointer-events-none absolute -top-24 right-16 h-80 w-80 rounded-full bg-[radial-gradient(circle,var(--accent-soft),transparent_70%)]"
+              className="pointer-events-none absolute -top-24 right-16 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.22),transparent_70%)]"
               aria-hidden="true"
             />
             <div className="relative z-10 space-y-4 max-w-xl">

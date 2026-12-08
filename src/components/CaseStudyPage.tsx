@@ -188,7 +188,7 @@ export default function CaseStudyPage({
   const activeLightboxItem = lightboxIdx !== null ? allLightboxImages[lightboxIdx] : null;
 
   return (
-    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] selection:bg-[var(--cta-bg)] selection:text-[var(--cta-fg)] transition-colors duration-300">
+    <div className="min-h-screen bg-[var(--paper)] bg-[radial-gradient(ellipse_80%_420px_at_50%_0%,rgba(37,99,235,0.1),transparent_70%)] text-[var(--ink)] selection:bg-[var(--cta-bg)] selection:text-[var(--cta-fg)] transition-colors duration-300">
       <SiteNavbar onBrandClick={onBrandClick} onNavigateSection={onNavigateSection} />
 
       <main className="w-full px-[5vw] min-[821px]:px-[4.5vw] pt-8 pb-20">
@@ -403,18 +403,18 @@ export default function CaseStudyPage({
                         <button
                           type="button"
                           onClick={() => openLightboxByUrl(img.url)}
-                          className="relative w-full bg-[var(--paper-2)] overflow-hidden cursor-zoom-in text-left flex-1 flex items-center justify-center"
+                          className="relative w-full bg-[var(--paper-2)] overflow-hidden cursor-zoom-in text-left flex-1 flex items-center justify-center p-2.5 sm:p-3.5"
                         >
                           <img
                             src={img.url}
                             alt={img.caption || `${study.title} visual artifact`}
                             loading="lazy"
-                            className={`w-full ${
+                            className={`w-full rounded-lg ${
                               count === 1 ? 'max-h-[620px]' : 'aspect-[16/10]'
-                            } object-contain p-2.5 transition-transform duration-500 group-hover:scale-[1.015]`}
+                            } object-contain transition-transform duration-500 group-hover:scale-[1.015]`}
                             referrerPolicy="no-referrer"
                           />
-                          <span className="absolute bottom-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                          <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                             <ZoomIn className="w-4 h-4" />
                           </span>
                         </button>

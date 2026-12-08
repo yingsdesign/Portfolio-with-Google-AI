@@ -59,7 +59,7 @@ export default function SiteNavbar({ onBrandClick, onNavigateSection }: SiteNavb
               e.preventDefault();
               onNavigateSection('contact');
             }}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--nav-cta-border)] px-[11px] py-[8px] min-[821px]:px-4 min-[821px]:py-[10px] text-[9px] min-[821px]:text-[10px] text-[var(--ink)] hover:bg-[var(--cta-bg)] hover:border-[var(--cta-bg)] hover:text-[var(--cta-fg)] transition-colors whitespace-nowrap shrink-0 group"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--nav-cta-border)] bg-[rgba(10,12,16,0.24)] px-[11px] py-[8px] min-[821px]:px-4 min-[821px]:py-[10px] text-[9px] min-[821px]:text-[10px] text-[var(--ink)] hover:bg-[var(--cta-bg)] hover:border-[var(--cta-bg)] hover:text-[var(--cta-fg)] transition-colors whitespace-nowrap shrink-0 group"
           >
             <span>LET’S TALK</span>
             <span className="text-[var(--accent)] group-hover:text-[var(--cta-fg)] text-xs leading-none">↗</span>
