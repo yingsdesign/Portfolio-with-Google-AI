@@ -20,9 +20,15 @@ export interface CaseStudy {
   diveDesc: string;
   title: string;
   subtitle: string;
+  eyebrow?: string;
+  metaLine?: string;
+  summaryLabel?: string;
   domain: string;
   client: string;
   role: string;
+  scope?: string;
+  users?: string;
+  team?: string;
   tools: string;
   year: string;
   image: string;
@@ -35,7 +41,7 @@ export interface CaseStudy {
   liveLabel?: string;
   videoUrl?: string;
   summary: string;
-  highlights: { label: string; value: string }[];
+  highlights: { label: string; value: string; detail?: string; compactValue?: string }[];
   problem: string;
   research: string;
   solution: string[];
@@ -83,82 +89,109 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     device: 'laptop',
     deviceLabel: 'LAPTOP',
     ticketTitle: 'UPMEALS OS',
-    ticketRows: ['B2B FOODTECH SAAS', '40% FASTER OPS', '2024–2025'],
-    diveKey: '// 01 · upmeals os',
+    ticketRows: ['B2B SAAS · IA', '40% EFFICIENCY', 'MAR 2025'],
+    diveKey: '01 / UPMEALS OS',
     diveDesc:
-      '— rebuilt a multi-role B2B smart-vending SaaS from 12+ stakeholder interviews & 40+ UX fixes, speeding workflows 40%.',
-    title: 'UpMeals OS — Smart Vending SaaS Redesign',
-    subtitle: 'Turning a fragmented food operations platform into a scalable, role-based B2B operating system.',
-    domain: 'FoodTech · Enterprise SaaS',
-    client: 'UpMeals Technology · Smart Vending & FoodTech',
-    role: 'Senior Product Designer · UX Research & Design Systems',
-    tools: 'Figma, FigJam, Slack, Adobe Creative Suite',
-    year: '2024 — 2025',
+      '— restructured a fragmented food operations portal into a role-aware platform, lifting workflow efficiency 40%.',
+    title: 'UpMeals OS: From a Fragmented Admin Portal to a Role-Aware Operations Platform',
+    subtitle:
+      'I restructured a multi-role food operations platform around the work its users actually do, and users described the result as "less overwhelming."',
+    eyebrow:
+      'Senior UI/UX Designer / Consultant · B2B SaaS · Information Architecture · Design Systems · Accessibility',
+    metaLine: 'Completed March 2025 · Case study updated December 2026',
+    summaryLabel: 'The 30-second version',
+    domain: 'B2B SaaS · Operations Platform',
+    client: 'UpMeals Technology · Food Operations SaaS',
+    role: 'Senior UI/UX Designer / Consultant',
+    scope: 'End-to-end redesign of the UpMeals OS admin platform',
+    users: 'Admins, Managers, Kitchen Staff',
+    team: 'Product Manager, Developers, Operations Stakeholders',
+    tools: 'Figma, FigJam, Slack, Adobe Suite',
+    year: 'Completed Mar 2025',
     image: `${WF}6b058101d8e59d67516128c4_Upmeal%20OS%20cover.jpg`,
     detailImage: `${WF}68a2e1671b16ba25d4010a14_Dashboard%20-%20Approved%20Feb%204%202025.jpg`,
-    imageAlt: 'UpMeals OS enterprise SaaS platform cover and approved February 2025 dashboard',
+    imageAlt: 'UpMeals OS redesigned role-aware operations dashboard and cover',
     figmaUrl:
       'https://www.figma.com/design/0rzYB8Ve0t2vS1uMYumzTr/Upmeals-OS?node-id=0-1&t=uNJF2dsQjCWQrELF-1',
     figmaLabel: 'Open UpMeals OS Figma File',
     summary:
-      'Redesigned the UpMeals OS multi-role web operating system serving corporate campuses and universities—resolving 40+ usability and WCAG 2.1 AA issues, accelerating operational workflows by 40%, and uniting Admins, Managers, Kitchen Staff, and Nutritionists under one hybrid design system built to pitch national retailers like Save-On-Foods and Loblaws.',
+      'I restructured a multi-role food operations platform around the work its users actually do, and users described the result as "less overwhelming."',
     highlights: [
-      { label: 'Workflow Speed', value: '40% Faster Workflows' },
-      { label: 'Audit Scope', value: '40+ UX & WCAG Fixes' },
-      { label: 'Validation', value: '12+ Interviews · 10 Partner Tests' },
+      {
+        label: 'Workflow Efficiency',
+        value: '40% improvement',
+        detail: 'in workflow efficiency across multiple workflows, according to internal reporting',
+        compactValue: '40% Workflow Efficiency',
+      },
+      {
+        label: 'Error Reduction',
+        value: 'Fewer errors',
+        detail: 'test users reported making noticeably fewer mistakes',
+        compactValue: 'Fewer User Errors',
+      },
+      {
+        label: 'Research & Audit',
+        value: '12+ · 40+ · 10',
+        detail: '12+ stakeholder interviews · 40+ usability and accessibility issues found · 10 prototype test participants',
+        compactValue: '12+ Interviews · 40+ Issues · 10 Tests',
+      },
+      {
+        label: 'Delivery Cadence',
+        value: '3–5 days',
+        detail: "from completed design to production, the team's typical cadence",
+        compactValue: '3–5 Days Design-to-Prod',
+      },
     ],
     problem:
-      'UpMeals’ legacy admin portal suffered from severe cognitive overload, broken information hierarchy, keyboard traps, contrast failures, painfully manual meal scheduling, and zero clear save/error feedback across food products, ingredients, production schedules, and multi-location operations.',
+      'Dense screens, unclear actions, and no clear feedback on whether a save had worked left users overwhelmed. New roles, SKUs, and reporting needs had nowhere to fit.',
     research:
-      'Interviewed 12+ stakeholders across operations, nutrition, and kitchen teams, ran a full heuristic audit and accessibility scan surfacing 40+ friction points, benchmarked ClickUp, Mailchimp, Notion, Airtable, Asana, and Monday, and tested early prototypes with 10 real UpMeals partners.',
+      'I interviewed 12+ stakeholders, audited the product for usability and accessibility (40+ issues, including keyboard traps and contrast failures), and benchmarked ClickUp, Mailchimp, Notion, and Asana.',
     solution: [
-      'Restructured Information Architecture into five logical domains (Dashboard, Meals, Orders, Users, Settings) with role-based dashboards and NN/g progressive disclosure toggles so first-time operators stay focused while power users access bulk and costing tools on demand.',
-      'Designed AI-driven predictive indicators for cost variance, low inventory, and scheduling conflicts alongside layered data visualizations, clear save/error feedback, and a real-time meal builder with nutrition label previews.',
-      'Audited and rescued usable legacy tokens while building a scalable WCAG 2.1 AA hybrid Design System in Figma Dev Mode, paired with side-by-side before/after comparison decks and weekly accessibility QA.',
+      'Simplify how the system is presented, not what it can do — reorganizing the platform into Dashboard · Meals · Orders · Users · Settings with role-aware dashboards and progressive disclosure.',
+      'Adapted Untitled UI and extended the design system with WCAG 2.1 AA enterprise tables, bulk actions, inline editing, Production Sequence Editor, and AI-driven predictive alerts.',
+      'Validated prototypes with 10 participants, simplified overwhelming cost tables, and shipped annotated specs with Figma Dev Mode tokens and weekly accessibility QA.',
     ],
     reflection: [
-      'Scalability First: Designed multi-location permission and SKU architecture ready for national retail pitches (Save-On-Foods, Loblaws).',
-      'Accessibility = Usability: Enforcing WCAG 2.1 AA contrast, keyboard navigation, and screen-reader checks improved speed for every operator.',
-      'Hybrid Design System as Foundation: Rescuing viable tokens while introducing enterprise tables and inline editing accelerated engineering velocity.',
+      'Complexity in SaaS comes from the relationships between features, roles, information, and workflows, not from the number of screens. Making the underlying system easier to understand is what makes software easier to use.',
     ],
     deliverables: [
       'Heuristic & WCAG 2.1 AA Audit (40+ Issues)',
-      '5-Domain Role-Based IA & Progressive Disclosure',
-      'Hybrid Figma Dev Mode Design System',
-      'AI Indicators, Meal Builder & Partner-Tested Prototypes',
+      '5-Area Role-Aware IA & Progressive Disclosure',
+      'Adapted Untitled UI + UpMeals Design System',
+      'Annotated Specs, Comparison Decks & Weekly A11y QA',
     ],
     gallery: [
       {
-        url: `${WF}68a2a302072e0fa8cb4799ae_Screenshot%202025-08-17%20at%208.50.04%E2%80%AFPM.png`,
-        caption: 'Heuristic Audit & WCAG 2.1 AA Accessibility Scan surfacing 40+ usability friction points',
+        url: `${WF}68a2c45777af4feb18d535f1_Screenshot%202025-08-17%20at%2011.12.09%E2%80%AFPM.png`,
+        caption: 'Original interface, annotated with the five most critical issues.',
       },
       {
-        url: `${WF}68a2d2a95aa2b48f42641d01_Worklist%20-%20With%20editable%20par.jpg`,
-        caption: 'Restructured 5-domain navigation & progressive disclosure across multi-location worklists',
+        url: `${WF}68a2a302072e0fa8cb4799ae_Screenshot%202025-08-17%20at%208.50.04%E2%80%AFPM.png`,
+        caption: 'Heuristic and accessibility audit findings.',
       },
       {
         url: `${WF}68a2d6b931297cf865b8286b_Top%20bar%20research.jpg`,
-        caption: 'Micro-interaction benchmark dissecting top bars, inline editing & filtering across Airtable, Asana & Monday',
-      },
-      {
-        url: `${WF}68a2c341ccfcae2e34db5e50_Screenshot%202025-08-17%20at%2011.07.27%E2%80%AFPM.png`,
-        caption: 'Hybrid Design System architecture unifying rescued tokens with scalable WCAG-compliant components',
-      },
-      {
-        url: `${WF}68a2c45777af4feb18d535f1_Screenshot%202025-08-17%20at%2011.12.09%E2%80%AFPM.png`,
-        caption: 'Before/After comparison deck used to align operations, product & engineering stakeholders',
-      },
-      {
-        url: `${WF}68a2d3309189275cba238456_Details%20Editing.jpg`,
-        caption: 'AI-driven predictive alerts, layered cost visualizations & real-time detail editing',
+        caption: 'Previous navigation beside the new five-area structure.',
       },
       {
         url: `${WF}68a2e1671b16ba25d4010a14_Dashboard%20-%20Approved%20Feb%204%202025.jpg`,
-        caption: 'Approved role-based KPI dashboard — workflows 40% faster with clear system confirmation states',
+        caption: 'Three role dashboards.',
+      },
+      {
+        url: `${WF}68a2c341ccfcae2e34db5e50_Screenshot%202025-08-17%20at%2011.07.27%E2%80%AFPM.png`,
+        caption: 'Original Untitled UI component beside the adapted UpMeals version.',
+      },
+      {
+        url: `${WF}68a2d3309189275cba238456_Details%20Editing.jpg`,
+        caption: 'Cost table before and after testing.',
+      },
+      {
+        url: `${WF}68a2d2a95aa2b48f42641d01_Worklist%20-%20With%20editable%20par.jpg`,
+        caption: 'Annotated screens for core workflows, led by the Production Sequence Editor.',
       },
       {
         url: `${WF}68a2cc3571fa1ad775a0b63c_Screenshot%202025-08-17%20at%2011.45.44%E2%80%AFPM.png`,
-        caption: 'Figma Dev Mode handoff specifications & weekly accessibility QA collaboration',
+        caption: 'Annotated handoff specs, Dev Mode token mapping, and weekly accessibility QA.',
       },
     ],
   },
@@ -171,7 +204,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     deviceLabel: 'VERTICAL KIOSK PAD',
     ticketTitle: 'DRINKFILL UI',
     ticketRows: ['CONNECTED KIOSK', '+11% PURCHASE', '2023–2024'],
-    diveKey: '// 02 · drinkfill kiosk',
+    diveKey: '02 / DRINKFILL KIOSK',
     diveDesc:
       '— sole designer revamping touchscreen dispensing & checkout UX within QT hardware constraints, lifting purchases 11%.',
     title: 'Drinkfill / Aelen — Beverage Kiosk Revamp',
@@ -266,7 +299,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     deviceLabel: 'IOS PHONE',
     ticketTitle: 'NEESH APP',
     ticketRows: ['0→1 APP STORE', '90.31% SUS', '2022–2026'],
-    diveKey: '// 03 · neesh app',
+    diveKey: '03 / NEESH APP',
     diveDesc:
       '— 0→1 iOS app launched on the App Store in 3.5 mos; scoped 30→20 screens & validated at 90.31% SUS across 25 tests.',
     title: 'Neesh — LGBTQ2S+ Community Mobile App',
@@ -351,7 +384,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     deviceLabel: 'AR MOBILE',
     ticketTitle: 'NWT AR TOUR',
     ticketRows: ['AR WALKING TOUR', '9 USER TESTS', '2022'],
-    diveKey: '// 04 · nwt ar game',
+    diveKey: '04 / NWT AR TOUR',
     diveDesc:
       '— pitched and prototyped a 3D smartphone AR walking tour for Northwest Territories tourism across 3 iterations & 9 usability tests.',
     title: 'NWT AR Walking Tour — Immersive Tourism Experience',
@@ -459,7 +492,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     deviceLabel: 'WEB SAAS',
     ticketTitle: 'BLUEMEG UX',
     ticketRows: ['B2B REGISTRATION', '76% DROP-OFF FIX', '2019'],
-    diveKey: '// 05 · bluemeg b2b',
+    diveKey: '05 / BLUEMEG B2B',
     diveDesc:
       '— redesigned a high-friction B2B company registration & checkout funnel suffering a ~76% early drop-off rate.',
     title: 'BlueMeg — B2B One-Stop Registration Redesign',
@@ -575,7 +608,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     deviceLabel: 'WEB PLATFORM',
     ticketTitle: 'IXACADEMIA',
     ticketRows: ['FINTECH EDTECH', 'DUAL DASHBOARDS', '2019'],
-    diveKey: '// 06 · ixacademia',
+    diveKey: '06 / IXACADEMIA',
     diveDesc:
       '— designed a two-sided investment education platform with token enrollment, instructor verification & dual dashboards.',
     title: 'ixAcademia — Investment Education & Token Platform',
@@ -659,7 +692,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     deviceLabel: 'IOT MOBILE',
     ticketTitle: 'CHEFLING IOT',
     ticketRows: ['CONNECTED KITCHEN', '3 MICRO-INTERACTIONS', '2018'],
-    diveKey: '// 07 · chefling iot',
+    diveKey: '07 / CHEFLING IOT',
     diveDesc:
       '— connected Chefling’s pantry & recipe database to smart ovens and coffee makers with custom IoT micro-interactions.',
     title: 'Chefling — Smart Kitchen IoT Mobile App',
@@ -746,7 +779,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     deviceLabel: 'RESPONSIVE WEB',
     ticketTitle: 'IXCIRCLE RWD',
     ticketRows: ['STARTUP ECOSYSTEM', 'TRI-LINGUAL RWD', '2018'],
-    diveKey: '// 08 · ixcircle web',
+    diveKey: '08 / IXCIRCLE WEB',
     diveDesc:
       '— reverse-engineered missing design guidelines for an investor-startup portal, delivering tri-lingual RWD & campaign systems.',
     title: 'ixCircle — Responsive Web Design & Design System',

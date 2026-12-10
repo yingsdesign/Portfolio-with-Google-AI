@@ -211,17 +211,18 @@ export default function HeroDive({
         if (targetMode === 'hero') {
           return { s: cover, x: (W - 1440 * cover) / 2, y: 0, mob: false };
         }
-        const top = 66 * u;
-        const fit = (H - top - 28 * u) / (762 - 79);
-        let s: number;
-        let y: number;
-        if (fit >= cover) {
-          s = cover;
-          y = Math.min(0, Math.max(H - 810 * s, top - 79 * s));
-        } else {
-          s = fit;
-          y = top - 79 * fit;
-        }
+        const study = DIVE_CASE_STUDIES[caseIdx] || DIVE_CASE_STUDIES[0];
+        const bounds = DEVICE_BOUNDS[study.device];
+        const topClear = 92;
+        const botClear = 68 * u;
+        const availH = Math.max(240, H - topClear - botClear);
+        const fitH = availH / (bounds.bot - bounds.top);
+        const ticketW = Math.min(240, Math.max(190, 0.16 * W));
+        const sideReserve = 0.045 * W + ticketW + 28;
+        const fitW = Math.max(0.42, (W - sideReserve * 2) / bounds.w);
+        const s = Math.min(cover, fitH, fitW);
+        const midY = topClear + availH / 2;
+        const y = midY - ((bounds.top + bounds.bot) / 2) * s;
         return { s, x: (W - 1440 * s) / 2, y, mob: false };
       }
       if (targetMode === 'hero') {
@@ -235,7 +236,7 @@ export default function HeroDive({
       const navH = 0.022 * H + 42 + 22;
       const ticketH = ticketEl!.offsetHeight || 160;
       const descH = descEl!.offsetHeight || 60;
-      const uiBottom = 62 + ticketH + 18 + Math.max(60, descH) + 14;
+      const uiBottom = 82 + ticketH + 18 + Math.max(60, descH) + 14;
       const availH = Math.max(120, H - navH - uiBottom);
       const s = Math.min((W - 28) / bounds.w, Math.max(0.2, availH / (bounds.bot - bounds.top)));
       const x = W / 2 - 720 * s;
@@ -267,7 +268,8 @@ export default function HeroDive({
       const vb = Math.min(810, (H - y) / s);
       badgeEl!.style.top = Math.min(-165, vb - 56 / s - 935) + 'px';
 
-      scriptEl!.style.left = vl + pad + 70 + 'px';
+      // Align script discipline tags horizontally with the 4.5vw left nav/content rail
+      scriptEl!.style.left = vl + (0.045 * W) / s + 'px';
     }
 
     function place(targetMode: 'hero' | 'case', caseIdx = st.cur) {
@@ -907,7 +909,7 @@ export default function HeroDive({
       }
 
       frameEl!.classList.add('device-morph');
-      if (isMob() && deviceChanged) {
+      if (deviceChanged) {
         rootStyle.setProperty('--glide', '0.62s');
         frameEl!.classList.add('glide');
         place('case', n);
@@ -1083,6 +1085,12 @@ export default function HeroDive({
       st.busy = false;
       wheelLockUntil = performance.now() + 900;
       rootEl!.classList.remove('busy');
+      clearHeroAnims();
+      stopScriptCycle();
+      [wmEl!, mWmEl!, scriptEl!, mScriptEl!, badgeEl!, mBadgeInner!].forEach((el) => {
+        el.getAnimations().forEach((a) => a.cancel());
+        el.style.opacity = '0';
+      });
       const lastIdx = DIVE_CASE_STUDIES.length - 1;
       st.mode = 'case';
       st.cur = lastIdx;
@@ -1224,17 +1232,15 @@ export default function HeroDive({
           ref={plateRef}
           className="plate"
           src={DIVE_ASSETS.plate}
-          alt="Ying Lai in plum studio holding retro phone and silver laptop"
+          alt="Ying Lai in dark architectural studio holding retro phone and silver laptop"
         />
-        <div className="dive-ambient-glow" aria-hidden="true" />
-        <div className="dive-ambient-orbit" aria-hidden="true" />
         <ParticleField variant="studio" className="dive-particles" />
         <svg ref={wmRef} className="wm pre" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="wmGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="0.5" stopColor="#f5eff4" stopOpacity="0.92" />
-              <stop offset="1" stopColor="#d9c6d4" stopOpacity="0.3" />
+              <stop offset="0.52" stopColor="#f3f4f6" stopOpacity="0.92" />
+              <stop offset="1" stopColor="#d1d5db" stopOpacity="0.28" />
             </linearGradient>
             <filter id="maskFeather">
               <feGaussianBlur stdDeviation="1.4" />
@@ -1371,8 +1377,8 @@ export default function HeroDive({
           <defs>
             <linearGradient id="wmGradM" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="0.5" stopColor="#f5eff4" stopOpacity="0.92" />
-              <stop offset="1" stopColor="#d9c6d4" stopOpacity="0.3" />
+              <stop offset="0.52" stopColor="#f3f4f6" stopOpacity="0.92" />
+              <stop offset="1" stopColor="#d1d5db" stopOpacity="0.28" />
             </linearGradient>
           </defs>
           <text x="10" y="196" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#wmGradM)">

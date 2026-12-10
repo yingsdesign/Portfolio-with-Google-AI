@@ -225,7 +225,7 @@ export default function App() {
       {activeStudy && (
         <CaseStudyPage
           study={activeStudy}
-          backLabel={caseOrigin === 'dive' ? 'Back to Device Showcase' : 'All Projects'}
+          backLabel={caseOrigin === 'dive' ? 'Back to Studio Showcase' : 'All Projects'}
           onBack={handleBackFromCase}
           onBrandClick={() => handleReturnToDive('hero')}
           onNavigateSection={(sectionId) => handleExitToPortfolio(sectionId, 'case')}

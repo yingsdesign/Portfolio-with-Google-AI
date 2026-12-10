@@ -1,13 +1,13 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, PlayCircle, X, ZoomIn } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, PlayCircle, X, ZoomIn } from 'lucide-react';
 import {
   CASE_STUDIES,
-  SOCIAL_LINKS,
   type CaseStoryBlock,
   type CaseStudy,
   type StoryRun,
 } from '../data/portfolio';
+import SiteFooter from './SiteFooter';
 import SiteNavbar from './SiteNavbar';
 
 interface CaseStudyPageProps {
@@ -66,6 +66,7 @@ export default function CaseStudyPage({
 }: CaseStudyPageProps) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [activeSectionId, setActiveSectionId] = useState<string>('overview');
+  const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({});
 
   const groupedEntries = useMemo<RenderEntry[]>(() => {
     const entries: RenderEntry[] = [];
@@ -116,19 +117,40 @@ export default function CaseStudyPage({
     if (study.detailImage && study.detailImage !== study.image) {
       pushItem(study.detailImage, `${study.title} — Feature Walkthrough`);
     }
-    study.storyBlocks.forEach((b, idx) => {
-      if (b.type === 'image') {
-        pushItem(b.url, b.caption || `${study.title} — Artifact ${idx + 1}`);
-      }
-    });
+    const collectImages = (blocks: CaseStoryBlock[]) => {
+      blocks.forEach((b, idx) => {
+        if (b.type === 'image') {
+          pushItem(b.url, b.caption || `${study.title} — Artifact ${idx + 1}`);
+        } else if (b.type === 'accordion') {
+          collectImages(b.blocks);
+        }
+      });
+    };
+
+    collectImages(study.storyBlocks);
     return items;
   }, [study]);
 
+  const accordionTitles = useMemo(
+    () =>
+      study.storyBlocks
+        .filter((b): b is Extract<CaseStoryBlock, { type: 'accordion' }> => b.type === 'accordion')
+        .map((b) => b.title),
+    [study],
+  );
+
   useEffect(() => {
     setLightboxIdx(null);
-    setActiveSectionId('overview');
+    setActiveSectionId(sections[0]?.id ?? 'overview');
+    const initialOpen: Record<string, boolean> = {};
+    study.storyBlocks.forEach((b) => {
+      if (b.type === 'accordion' && b.defaultOpen) {
+        initialOpen[b.title] = true;
+      }
+    });
+    setOpenAccordions(initialOpen);
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [study.id]);
+  }, [study.id, sections, study.storyBlocks]);
 
   useEffect(() => {
     if (sections.length === 0) return;
@@ -212,7 +234,7 @@ export default function CaseStudyPage({
             <span aria-hidden="true" className="hidden sm:inline">
               ·
             </span>
-            <span className="hidden sm:inline tabular-nums">{study.year}</span>
+            <span className="hidden sm:inline tabular-nums">{study.metaLine || study.year}</span>
           </div>
         </div>
 
@@ -224,53 +246,116 @@ export default function CaseStudyPage({
           transition={{ duration: 0.55, ease: EASE_EXPO }}
           className="pt-10 pb-10 space-y-6"
         >
-          <p className="text-[10px] font-mono-label uppercase tracking-[0.12em] text-[var(--accent)]">{study.role}</p>
+          <p className="text-[10px] font-mono-label uppercase tracking-[0.12em] text-[var(--accent)]">
+            {study.eyebrow || study.role}
+          </p>
           <h1 className="font-display text-[clamp(2.1rem,4.5vw,3.75rem)] font-bold tracking-[-0.045em] leading-[0.98] text-[var(--ink)] text-balance">
             {study.title}
           </h1>
-          <p className="text-base sm:text-xl text-[var(--muted)] max-w-3xl leading-relaxed">{study.subtitle}</p>
+          {study.metaLine && (
+            <p className="sm:hidden text-[11px] font-mono-label uppercase tracking-[0.08em] text-[var(--muted)] tabular-nums">
+              {study.metaLine}
+            </p>
+          )}
+          <div className="space-y-2 max-w-3xl">
+            {study.summaryLabel && (
+              <p className="text-[10px] font-mono-label uppercase tracking-[0.14em] text-[var(--accent)]">
+                {study.summaryLabel}
+              </p>
+            )}
+            <p className="text-base sm:text-xl text-[var(--muted)] leading-relaxed">{study.subtitle}</p>
+          </div>
 
           {/* Verified Outcome Highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[var(--line)]">
+          <div
+            className={`grid grid-cols-1 gap-4 pt-6 border-t border-[var(--line)] ${
+              study.highlights.length >= 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'
+            }`}
+          >
             {study.highlights.map((item) => (
-              <div key={item.label} className="border-t-2 border-[var(--accent)] bg-[var(--paper-2)] px-4 py-3.5">
+              <div
+                key={item.label}
+                className="rounded-xl border border-[var(--line)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] px-4 py-3.5"
+              >
                 <div className="text-[9px] font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">
                   {item.label}
                 </div>
-                <div className="mt-1.5 font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-[var(--ink)] tabular-nums">
+                <div className="mt-1.5 font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-[var(--proof)] tabular-nums">
                   {item.value}
                 </div>
+                {item.detail && (
+                  <p className="mt-1.5 text-xs text-[var(--muted)] leading-relaxed">{item.detail}</p>
+                )}
               </div>
             ))}
           </div>
 
-          {/* 4-Column Project Spec Bar */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-[var(--line)] text-sm">
-            <div>
-              <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
-                Client / Industry
+          {/* Project Spec Bar */}
+          {study.scope || study.users || study.team ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 min-[821px]:grid-cols-5 gap-6 pt-6 border-t border-[var(--line)] text-sm">
+              <div>
+                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">Role</div>
+                <div className="mt-1.5 font-medium text-[var(--ink)] leading-snug">{study.role}</div>
               </div>
-              <div className="mt-1.5 font-medium text-[var(--ink)] leading-snug">{study.client}</div>
-            </div>
-            <div>
-              <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
-                My Role
+              {study.scope && (
+                <div>
+                  <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                    Scope
+                  </div>
+                  <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.scope}</div>
+                </div>
+              )}
+              {study.users && (
+                <div>
+                  <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                    Users
+                  </div>
+                  <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.users}</div>
+                </div>
+              )}
+              {study.team && (
+                <div>
+                  <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                    Team
+                  </div>
+                  <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.team}</div>
+                </div>
+              )}
+              <div>
+                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                  Tools
+                </div>
+                <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.tools}</div>
               </div>
-              <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.role}</div>
             </div>
-            <div>
-              <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
-                Main Tools
+          ) : (
+            <div className="grid grid-cols-2 min-[821px]:grid-cols-4 gap-6 pt-6 border-t border-[var(--line)] text-sm">
+              <div>
+                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                  Client / Industry
+                </div>
+                <div className="mt-1.5 font-medium text-[var(--ink)] leading-snug">{study.client}</div>
               </div>
-              <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.tools}</div>
-            </div>
-            <div>
-              <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
-                Completion
+              <div>
+                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                  My Role
+                </div>
+                <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.role}</div>
               </div>
-              <div className="mt-1.5 text-[var(--ink)]/90 tabular-nums leading-snug">{study.year}</div>
+              <div>
+                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                  Main Tools
+                </div>
+                <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.tools}</div>
+              </div>
+              <div>
+                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                  Completion
+                </div>
+                <div className="mt-1.5 text-[var(--ink)]/90 tabular-nums leading-snug">{study.year}</div>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Primary External Links (Figma / PRD / Medium / Live Site / Video) */}
           {(study.figmaUrl || study.liveUrl || study.videoUrl) && (
@@ -315,21 +400,21 @@ export default function CaseStudyPage({
         {/* Hero Showcase Visuals */}
         <div
           className={`grid gap-5 pb-10 ${
-            study.detailImage && study.detailImage !== study.image ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
+            study.detailImage && study.detailImage !== study.image ? 'grid-cols-1 min-[821px]:grid-cols-2' : 'grid-cols-1'
           }`}
         >
           <button
             type="button"
             onClick={() => openLightboxByUrl(study.image)}
-            className="group relative overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper-2)] text-left cursor-zoom-in"
+            className="group relative overflow-hidden rounded-2xl border border-[var(--line)] hover:border-[var(--border-h)] bg-[#0d111a] p-2.5 sm:p-3.5 text-left cursor-zoom-in transition-colors"
           >
             <img
               src={study.image}
               alt={study.imageAlt}
-              className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              className="w-full aspect-video object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.015]"
               referrerPolicy="no-referrer"
             />
-            <span className="absolute bottom-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
               <ZoomIn className="w-4 h-4" />
             </span>
           </button>
@@ -338,15 +423,15 @@ export default function CaseStudyPage({
             <button
               type="button"
               onClick={() => openLightboxByUrl(study.detailImage)}
-              className="group relative overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--paper-2)] text-left cursor-zoom-in"
+              className="group relative overflow-hidden rounded-2xl border border-[var(--line)] hover:border-[var(--border-h)] bg-[#0d111a] p-2.5 sm:p-3.5 text-left cursor-zoom-in transition-colors"
             >
               <img
                 src={study.detailImage}
                 alt={`${study.title} feature walkthrough preview`}
-                className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                className="w-full aspect-video object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.015]"
                 referrerPolicy="no-referrer"
               />
-              <span className="absolute bottom-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+              <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-4 h-4" />
               </span>
             </button>
@@ -355,7 +440,7 @@ export default function CaseStudyPage({
 
         {/* Sticky In-Page Chapter Sub-Navigation (separate from SiteNavbar) */}
         {sections.length > 0 && (
-          <div className="sticky top-[64px] min-[821px]:top-[78px] z-20 -mx-2 px-2 py-3 bg-[var(--paper)]/90 backdrop-blur-md border-y border-[var(--line)]">
+          <div className="sticky top-[64px] min-[821px]:top-[78px] z-20 -mx-2 px-2 py-3 bg-[var(--header-bg)] backdrop-blur-lg border-y border-[var(--line)]">
             <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Case study chapters">
               {sections.map((sec, idx) => {
                 const isActive = activeSectionId === sec.id;
@@ -364,10 +449,10 @@ export default function CaseStudyPage({
                     key={sec.id}
                     type="button"
                     onClick={() => scrollToChapter(sec.id)}
-                    className={`px-3.5 py-1.5 rounded-lg font-mono-label text-[10px] uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`px-3.5 py-1.5 rounded-full font-mono-label text-[10px] uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive
-                        ? 'bg-[var(--surface)] text-[var(--accent)] border border-[var(--line)] font-medium shadow-xs'
-                        : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                        ? 'bg-[var(--paper-2)] text-[var(--accent)] border border-[var(--border-h)] font-medium'
+                        : 'text-[var(--muted)] hover:text-[var(--ink)] border border-transparent'
                     }`}
                   >
                     <span className="mr-1.5 opacity-60 tabular-nums">0{idx + 1}</span>
@@ -389,7 +474,7 @@ export default function CaseStudyPage({
                   ? 'grid-cols-1'
                   : count === 3
                     ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-                    : 'grid-cols-1 md:grid-cols-2';
+                    : 'grid-cols-1 min-[821px]:grid-cols-2';
 
               return (
                 <div key={entry.key} className={`grid ${gridCols} gap-5 my-8`}>
@@ -398,12 +483,12 @@ export default function CaseStudyPage({
                     return (
                       <figure
                         key={`${img.url}-${imgIdx}`}
-                        className="group rounded-2xl border border-[var(--line)] bg-[var(--surface)] overflow-hidden flex flex-col"
+                        className="group rounded-2xl border border-[var(--line)] hover:border-[var(--border-h)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] overflow-hidden flex flex-col transition-colors"
                       >
                         <button
                           type="button"
                           onClick={() => openLightboxByUrl(img.url)}
-                          className="relative w-full bg-[var(--paper-2)] overflow-hidden cursor-zoom-in text-left flex-1 flex items-center justify-center p-2.5 sm:p-3.5"
+                          className="relative w-full bg-[#0d111a] overflow-hidden cursor-zoom-in text-left flex-1 flex items-center justify-center p-2.5 sm:p-3.5"
                         >
                           <img
                             src={img.url}
@@ -439,15 +524,186 @@ export default function CaseStudyPage({
 
             if (block.type === 'section') {
               const secNumber = sections.findIndex((s) => s.id === block.id) + 1;
+              const allAccordionsOpen =
+                accordionTitles.length > 0 && accordionTitles.every((t) => Boolean(openAccordions[t]));
               return (
                 <div
                   key={entry.key}
                   id={`case-chapter-${block.id}`}
-                  className="pt-10 mt-10 first:mt-0 first:pt-2 border-t first:border-t-0 border-[var(--line)] scroll-mt-40"
+                  className="pt-10 mt-10 first:mt-0 first:pt-2 border-t first:border-t-0 border-[var(--line)] scroll-mt-40 flex flex-wrap items-center justify-between gap-3"
                 >
                   <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--accent)] tabular-nums">
                     0{secNumber} / {block.label}
                   </p>
+                  {block.id === 'deep-dive' && accordionTitles.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const nextState = !allAccordionsOpen;
+                        const updated: Record<string, boolean> = {};
+                        accordionTitles.forEach((t) => {
+                          updated[t] = nextState;
+                        });
+                        setOpenAccordions(updated);
+                      }}
+                      className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      {allAccordionsOpen ? 'Collapse All Sections' : 'Expand All Sections'}
+                    </button>
+                  )}
+                </div>
+              );
+            }
+
+            if (block.type === 'callout') {
+              return (
+                <div
+                  key={entry.key}
+                  className="rounded-2xl border border-[var(--line)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] p-5 sm:p-6 max-w-[72ch] space-y-2"
+                >
+                  {block.label && (
+                    <p className="font-mono-label text-[9px] uppercase tracking-[0.12em] text-[var(--accent)]">
+                      {block.label}
+                    </p>
+                  )}
+                  <p className="text-[15px] sm:text-base text-[var(--ink)] leading-[1.75] font-medium">
+                    <RichRuns runs={block.runs} />
+                  </p>
+                </div>
+              );
+            }
+
+            if (block.type === 'accordion') {
+              const isOpen = Boolean(openAccordions[block.title]);
+              return (
+                <div
+                  key={entry.key}
+                  className="rounded-2xl border border-[var(--line)] hover:border-[var(--border-h)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] overflow-hidden transition-colors max-w-[82ch]"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() =>
+                      setOpenAccordions((prev) => ({ ...prev, [block.title]: !prev[block.title] }))
+                    }
+                    className="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-start justify-between gap-4 text-left cursor-pointer"
+                  >
+                    <div className="space-y-1">
+                      <span className="block font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-[var(--ink)]">
+                        {block.title}
+                      </span>
+                      {block.summary && (
+                        <span className="block text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+                          {block.summary}
+                        </span>
+                      )}
+                    </div>
+                    <ChevronDown
+                      className={`w-5 h-5 text-[var(--accent)] shrink-0 mt-0.5 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-5 pb-6 pt-4 sm:px-6 border-t border-[var(--line)] space-y-4">
+                      {block.blocks.map((nested, nIdx) => {
+                        if (nested.type === 'p') {
+                          return (
+                            <p
+                              key={`${entry.key}-p-${nIdx}`}
+                              className="text-[15px] sm:text-base text-[var(--muted)] leading-[1.8]"
+                            >
+                              <RichRuns runs={nested.runs} />
+                            </p>
+                          );
+                        }
+                        if (nested.type === 'callout') {
+                          return (
+                            <div
+                              key={`${entry.key}-c-${nIdx}`}
+                              className="rounded-xl border border-[var(--line)] bg-[#0d111a] p-4 sm:p-5 space-y-1.5"
+                            >
+                              {nested.label && (
+                                <p className="font-mono-label text-[9px] uppercase tracking-[0.12em] text-[var(--accent)]">
+                                  {nested.label}
+                                </p>
+                              )}
+                              <p className="text-[15px] sm:text-base text-[var(--ink)] leading-[1.7] font-medium">
+                                <RichRuns runs={nested.runs} />
+                              </p>
+                            </div>
+                          );
+                        }
+                        if (nested.type === 'list') {
+                          return nested.ordered ? (
+                            <ol key={`${entry.key}-ol-${nIdx}`} className="space-y-2.5 pl-1">
+                              {nested.items.map((itemRuns, itemIdx) => (
+                                <li
+                                  key={itemIdx}
+                                  className="flex items-start gap-3 text-[15px] sm:text-base text-[var(--muted)] leading-[1.75]"
+                                >
+                                  <span className="font-mono-label text-xs text-[var(--accent)] pt-1.5 shrink-0 tabular-nums">
+                                    {String(itemIdx + 1).padStart(2, '0')}
+                                  </span>
+                                  <span>
+                                    <RichRuns runs={itemRuns} />
+                                  </span>
+                                </li>
+                              ))}
+                            </ol>
+                          ) : (
+                            <ul key={`${entry.key}-ul-${nIdx}`} className="space-y-2.5 pl-1">
+                              {nested.items.map((itemRuns, itemIdx) => (
+                                <li
+                                  key={itemIdx}
+                                  className="flex items-start gap-2.5 text-[15px] sm:text-base text-[var(--muted)] leading-[1.75]"
+                                >
+                                  <span className="text-[var(--accent)] font-bold pt-0.5 shrink-0" aria-hidden="true">
+                                    ·
+                                  </span>
+                                  <span>
+                                    <RichRuns runs={itemRuns} />
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          );
+                        }
+                        if (nested.type === 'image') {
+                          return (
+                            <figure
+                              key={`${entry.key}-img-${nIdx}`}
+                              className="group rounded-2xl border border-[var(--line)] hover:border-[var(--border-h)] bg-[#0d111a] overflow-hidden flex flex-col transition-colors mt-4"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => openLightboxByUrl(nested.url)}
+                                className="relative w-full bg-[#0d111a] overflow-hidden cursor-zoom-in text-left flex items-center justify-center p-2.5 sm:p-3.5"
+                              >
+                                <img
+                                  src={nested.url}
+                                  alt={nested.caption || `${study.title} visual artifact`}
+                                  loading="lazy"
+                                  className="w-full max-h-[560px] rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.015]"
+                                  referrerPolicy="no-referrer"
+                                />
+                                <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                  <ZoomIn className="w-4 h-4" />
+                                </span>
+                              </button>
+                              {nested.caption && (
+                                <figcaption className="px-4 py-3 border-t border-[var(--line)] text-xs text-[var(--muted)] leading-relaxed">
+                                  {nested.caption}
+                                </figcaption>
+                              )}
+                            </figure>
+                          );
+                        }
+                        return null;
+                      })}
+                    </div>
+                  )}
                 </div>
               );
             }
@@ -551,9 +807,9 @@ export default function CaseStudyPage({
               return (
                 <div
                   key={entry.key}
-                  className="my-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] overflow-hidden"
+                  className="my-8 rounded-2xl border border-[var(--line)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] overflow-hidden"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-[var(--line)] bg-[var(--paper-2)]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-[var(--line)] bg-[#0d111a]">
                     <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--ink)] font-medium">
                       {block.title}
                     </span>
@@ -567,14 +823,16 @@ export default function CaseStudyPage({
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
-                  <div className="w-full h-[480px] sm:h-[560px] bg-[var(--paper-2)]">
-                    <iframe
-                      title={block.title}
-                      src={block.src}
-                      className="w-full h-full border-0"
-                      allowFullScreen
-                      loading="lazy"
-                    />
+                  <div className="p-2.5 sm:p-3.5 bg-[#0d111a]">
+                    <div className="w-full h-[480px] sm:h-[560px] rounded-xl overflow-hidden bg-[var(--paper-2)] ring-1 ring-white/10">
+                      <iframe
+                        title={block.title}
+                        src={block.src}
+                        className="w-full h-full border-0"
+                        allowFullScreen
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
                 </div>
               );
@@ -635,29 +893,7 @@ export default function CaseStudyPage({
           </div>
         </section>
 
-        {/* Unified Site Footer */}
-        <footer className="pt-8 mt-14 border-t border-[var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 font-mono-label text-[9px] uppercase tracking-[0.1em] text-[var(--muted)]">
-          <div className="flex items-center gap-4">
-            <span className="font-display text-[20px] font-extrabold tracking-[-0.09em] text-[var(--ink)] inline-flex items-start">
-              YL<span className="font-mono-label text-[8px] text-[var(--accent)] ml-0.5">®</span>
-            </span>
-            <span>DESIGNED WITH INTENTION · VANCOUVER, BC</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {SOCIAL_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[var(--accent)] transition-colors whitespace-nowrap"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-          <div>© 2026 YING LAI</div>
-        </footer>
+        <SiteFooter variant="compact" />
       </main>
 
       {/* High-resolution Artifact Lightbox */}

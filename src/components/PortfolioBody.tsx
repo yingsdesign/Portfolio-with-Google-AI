@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react';
 import {
   CASE_STUDIES,
   EDUCATION,
   EXPERIENCE,
   PLAY_ITEMS,
-  SOCIAL_LINKS,
   type CaseStudy,
 } from '../data/portfolio';
 import ParticleField from './ParticleField';
+import SiteFooter from './SiteFooter';
 import SiteNavbar from './SiteNavbar';
 
 interface PortfolioBodyProps {
@@ -44,7 +44,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
 
       <main id="top" className="w-full px-[5vw] min-[821px]:px-[4.5vw]">
         {/* Section 1: Recruiter Impact & Quick-Scan Bar with subtle particle motion */}
-        <section className="relative overflow-hidden pt-14 pb-16 md:pt-20 md:pb-20 border-b border-[var(--line)]">
+        <section className="relative overflow-hidden pt-14 pb-16 min-[821px]:pt-20 min-[821px]:pb-20 border-b border-[var(--line)]">
           <div className="pointer-events-none absolute inset-0 z-0 opacity-85">
             <ParticleField variant="studio" />
           </div>
@@ -61,10 +61,12 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
               className="inline-flex items-center gap-2 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
               <span aria-hidden="true">↑</span>
-              <span>Scroll up to return to Studio Dive</span>
+              <span>Return to Studio Showcase</span>
             </button>
 
             <div className="flex flex-wrap items-center gap-3 font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+              <span className="text-[var(--accent)] font-medium">00 / Overview</span>
+              <span aria-hidden="true">·</span>
               <span className="text-[var(--ink)] font-medium">Open to Full-Time &amp; Fractional Product Design</span>
               <span aria-hidden="true">·</span>
               <span className="text-[var(--accent)]">Authorized in Canada · Open to US Remote &amp; Relocation</span>
@@ -118,15 +120,15 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
             className="relative z-10 mt-12 pt-8 border-t border-[var(--line)] grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8"
           >
             <div>
-              <div className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--ink)] tabular-nums">
-                40+ UX Fixes
+              <div className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--proof)] tabular-nums">
+                40% Efficiency Lift
               </div>
               <div className="mt-1 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">
-                UpMeals OS · Enterprise B2B SaaS
+                UpMeals OS · B2B SaaS · 40+ Issues Found
               </div>
             </div>
             <div>
-              <div className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--accent)] tabular-nums">
+              <div className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--proof)] tabular-nums">
                 +11% Purchase Lift
               </div>
               <div className="mt-1 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">
@@ -145,8 +147,8 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
         </section>
 
         {/* Section 2: Selected Work — Full 01–08 Case Study Archive */}
-        <section id="work" className="py-20 md:py-24 border-b border-[var(--line)]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <section id="work" className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]">
+          <div className="flex flex-col min-[821px]:flex-row min-[821px]:items-end justify-between gap-4 mb-12">
             <div>
               <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 01 / Selected Product Work · 01 — 08
@@ -165,9 +167,13 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
             {CASE_STUDIES.map((study, idx) => {
               // Alternating editorial cadence (1 · 1 · 2 · 1 · 2 · 1) across all 8 case studies
               const isFullWidth = idx === 0 || idx === 1 || idx === 4 || idx === 7;
-              const mediaCount = study.storyBlocks.filter(
-                (b) => b.type === 'image' || b.type === 'embed',
-              ).length;
+              const mediaCount = study.storyBlocks.reduce((acc, b) => {
+                if (b.type === 'image' || b.type === 'embed') return acc + 1;
+                if (b.type === 'accordion') {
+                  return acc + b.blocks.filter((nb) => nb.type === 'image' || nb.type === 'embed').length;
+                }
+                return acc;
+              }, 0);
 
               if (isFullWidth) {
                 return (
@@ -177,17 +183,17 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                     whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                     viewport={{ once: true, amount: 0.14 }}
                     transition={{ duration: 0.75, delay: 0.04, ease: EASE_EXPO }}
-                    className="group lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch rounded-2xl bg-[var(--surface)] border border-[var(--line)] p-6 sm:p-8 hover:border-[var(--border-h)] transition-colors"
+                    className="group lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch rounded-2xl bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] border border-[var(--line)] p-6 sm:p-8 hover:border-[var(--border-h)] transition-colors"
                   >
                     <button
                       type="button"
                       onClick={() => onSelectCase(study)}
-                      className="lg:col-span-6 overflow-hidden rounded-xl bg-[var(--paper-2)] border border-[var(--line)] cursor-pointer text-left"
+                      className="lg:col-span-6 overflow-hidden rounded-xl bg-[#0d111a] border border-[var(--line)] cursor-pointer text-left"
                     >
                       <img
                         src={study.image}
                         alt={study.imageAlt}
-                        className="w-full h-full aspect-video object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.03]"
+                        className="w-full h-full aspect-video object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.03]"
                         referrerPolicy="no-referrer"
                       />
                     </button>
@@ -229,7 +235,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
 
                         <div className="pt-1 flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-mono-label font-medium text-[var(--proof)] tabular-nums">
                           {study.highlights.map((h) => (
-                            <span key={h.label}>{h.value}</span>
+                            <span key={h.label}>{h.compactValue || h.value}</span>
                           ))}
                         </div>
                       </div>
@@ -240,7 +246,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                           onClick={() => onSelectCase(study)}
                           className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-2.5 font-mono-label text-[10px] font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer whitespace-nowrap"
                         >
-                          <span>Read Full Case Study</span>
+                          <span>Read Case Study</span>
                           <ArrowUpRight className="w-3.5 h-3.5 text-current" />
                         </button>
 
@@ -292,18 +298,18 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                   whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.7, delay: (idx % 2) * 0.07, ease: EASE_EXPO }}
-                  className="group lg:col-span-6 flex flex-col justify-between rounded-2xl bg-[var(--surface)] border border-[var(--line)] p-6 sm:p-7 hover:border-[var(--border-h)] transition-colors"
+                  className="group lg:col-span-6 flex flex-col justify-between rounded-2xl bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] border border-[var(--line)] p-6 sm:p-7 hover:border-[var(--border-h)] transition-colors"
                 >
                   <div>
                     <button
                       type="button"
                       onClick={() => onSelectCase(study)}
-                      className="w-full overflow-hidden rounded-xl bg-[var(--paper-2)] border border-[var(--line)] cursor-pointer mb-5 text-left"
+                      className="w-full overflow-hidden rounded-xl bg-[#0d111a] border border-[var(--line)] cursor-pointer mb-5 text-left"
                     >
                       <img
                         src={study.image}
                         alt={study.imageAlt}
-                        className="w-full aspect-video object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.03]"
+                        className="w-full aspect-video object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.03]"
                         referrerPolicy="no-referrer"
                       />
                     </button>
@@ -328,7 +334,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
 
                     <div className="mt-4 pt-3 border-t border-[var(--line)] flex flex-wrap gap-x-4 gap-y-1.5 text-[10px] font-mono-label font-medium text-[var(--proof)] tabular-nums">
                       {study.highlights.map((h) => (
-                        <span key={h.label}>{h.value}</span>
+                        <span key={h.label}>{h.compactValue || h.value}</span>
                       ))}
                     </div>
                   </div>
@@ -339,7 +345,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                       onClick={() => onSelectCase(study)}
                       className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-4 py-2 font-mono-label text-[10px] font-medium uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      <span>Read Full Case Study</span>
+                      <span>Read Case Study</span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-current" />
                     </button>
 
@@ -374,8 +380,8 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
         </section>
 
         {/* Section 3: Play */}
-        <section id="play" className="py-20 md:py-24 border-b border-[var(--line)]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <section id="play" className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]">
+          <div className="flex flex-col min-[821px]:flex-row min-[821px]:items-end justify-between gap-4 mb-12">
             <div>
               <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 02 / Visual Experiments &amp; Writing
@@ -399,9 +405,9 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
               whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.75, ease: EASE_EXPO }}
-              className="group lg:col-span-7 flex flex-col justify-between rounded-2xl bg-[var(--surface)] border border-[var(--line)] p-6 hover:border-[var(--border-h)] transition-colors"
+              className="group lg:col-span-7 flex flex-col justify-between rounded-2xl bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] border border-[var(--line)] p-6 hover:border-[var(--border-h)] transition-colors"
             >
-              <div className="overflow-hidden rounded-xl bg-[var(--paper-2)] border border-[var(--line)] mb-6">
+              <div className="overflow-hidden rounded-xl bg-[#0d111a] border border-[var(--line)] mb-6">
                 <img
                   src={PLAY_ITEMS[0].image}
                   alt="Graphic design posters, Swiss typography grids, and print identity systems"
@@ -437,7 +443,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                   whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.65, delay: idx * 0.08, ease: EASE_EXPO }}
-                  className="group flex items-center justify-between gap-4 rounded-xl bg-[var(--surface)] border border-[var(--line)] p-5 hover:bg-[var(--paper-2)] hover:border-[var(--border-h)] transition-colors"
+                  className="group flex items-center justify-between gap-4 rounded-xl bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] border border-[var(--line)] p-5 hover:border-[var(--border-h)] transition-colors"
                 >
                   <div className="space-y-1">
                     <div className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[var(--accent)]">
@@ -456,7 +462,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
         </section>
 
         {/* Section 4: About / Behind the Work & Experience Timeline */}
-        <section id="about" className="py-20 md:py-24 border-b border-[var(--line)]">
+        <section id="about" className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <motion.div
               initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
@@ -566,72 +572,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
           </div>
         </section>
 
-        {/* Section 5: High-Contrast Lead/Contact Band + Site Footer */}
-        <footer id="contact" className="py-16 md:py-20">
-          <div className="relative overflow-hidden rounded-3xl bg-[linear-gradient(145deg,#171d2c_0%,#1c253a_100%)] text-[var(--footer-band-fg)] border border-[rgba(147,197,253,0.2)] p-8 sm:p-12 md:p-14 flex flex-col md:flex-row md:items-end justify-between gap-10">
-            <div
-              className="pointer-events-none absolute -top-24 right-16 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.22),transparent_70%)]"
-              aria-hidden="true"
-            />
-            <div className="relative z-10 space-y-4 max-w-xl">
-              <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--footer-band-eyebrow)]">
-                Connect · Vancouver, BC
-              </p>
-              <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.045em] leading-[0.98] text-[var(--footer-band-fg)] text-balance">
-                Make the next step <em className="not-italic text-[var(--footer-band-em)]">feel obvious.</em>
-              </h2>
-              <p className="text-sm text-[var(--footer-band-muted)] leading-relaxed">
-                Open to full-time Senior Product / UI/UX Design, fractional product leadership, and AI-accelerated
-                web builds across Canada &amp; US.
-              </p>
-            </div>
-
-            <div className="relative z-10 flex flex-wrap items-center gap-3">
-              <a
-                href="mailto:ying.lai.design@gmail.com"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3 font-mono-label text-[11px] font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
-              >
-                <Mail className="w-4 h-4" />
-                <span>ying.lai.design@gmail.com</span>
-              </a>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-4 py-3 font-mono-label text-[11px] uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {copied ? (
-                  <Check className="w-4 h-4 text-[var(--footer-band-eyebrow)]" />
-                ) : (
-                  <Copy className="w-4 h-4 text-[var(--footer-band-em)]" />
-                )}
-                <span>{copied ? 'Copied' : 'Copy Email'}</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="pt-8 mt-10 border-t border-[var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 font-mono-label text-[9px] uppercase tracking-[0.1em] text-[var(--muted)]">
-            <div className="flex items-center gap-4">
-              <span className="font-display text-[20px] font-extrabold tracking-[-0.09em] text-[var(--ink)] inline-flex items-start">
-                YL<span className="font-mono-label text-[8px] text-[var(--accent)] ml-0.5">®</span>
-              </span>
-              <span>DESIGNED WITH INTENTION · VANCOUVER, BC</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              {SOCIAL_LINKS.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--accent)] transition-colors whitespace-nowrap"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-            <div>© 2026 YING LAI</div>
-          </div>
-        </footer>
+        <SiteFooter variant="full" />
       </main>
     </div>
   );

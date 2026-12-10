@@ -8,6 +8,8 @@ export type CaseStoryBlock =
   | { type: 'section'; id: string; label: string }
   | { type: 'h1' | 'h2' | 'h3' | 'h4' | 'p'; runs: StoryRun[] }
   | { type: 'list'; ordered: boolean; items: StoryRun[][] }
+  | { type: 'callout'; label?: string; runs: StoryRun[] }
+  | { type: 'accordion'; title: string; summary?: string; defaultOpen?: boolean; blocks: CaseStoryBlock[] }
   | { type: 'image'; url: string; caption?: string }
   | { type: 'embed'; src: string; fallbackUrl: string; title: string };
 
@@ -15,35 +17,14 @@ export const CASE_STORY_BLOCKS: Record<string, CaseStoryBlock[]> = {
   "upmeals": [
     {
       "type": "section",
-      "id": "overview",
-      "label": "Overview"
-    },
-    {
-      "type": "h1",
-      "runs": [
-        {
-          "text": "Reimagining Healthy Food Access Through Design"
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "UpMeals is a smart vending and meal planning platform serving corporate campuses, universities, and wellness-focused organizations. My mission is to redesign the UpMeals OS web dashboard to enhance the user experience, improve operational efficiency, and drive engagement across its B2B admin interface — ultimately contributing to increased adoption and retention. I redesigned a multi-role SaaS operating system used to manage food products, orders, ingredients, production workflows, users, and operational settings. The challenge went beyond improving individual screens. The product needed a more coherent information architecture, clearer workflows across interconnected modules, and interfaces that supported the different responsibilities of Admins, Managers, and Kitchen Staff. Through user research, heuristic evaluation, usability testing, and close collaboration with product and engineering, I helped reshape the platform into a more structured and consistent operational experience."
-        }
-      ]
-    },
-    {
-      "type": "section",
-      "id": "problem",
-      "label": "The Problem"
+      "id": "story",
+      "label": "The Story in Six Moves"
     },
     {
       "type": "h2",
       "runs": [
         {
-          "text": "Clunky Admin Portal, Confused Users, Costly Errors"
+          "text": "1. The platform had outgrown its structure"
         }
       ]
     },
@@ -51,528 +32,29 @@ export const CASE_STORY_BLOCKS: Record<string, CaseStoryBlock[]> = {
       "type": "p",
       "runs": [
         {
-          "text": "UpMeals' web admin dashboard was underperforming due to the following critical UX issues:"
+          "text": "Dense screens, unclear actions, and no clear feedback on whether a save had worked left users overwhelmed. New roles, SKUs, and reporting needs had nowhere to fit."
         }
       ]
     },
     {
-      "type": "p",
+      "type": "callout",
+      "label": "Design Challenge",
       "runs": [
         {
-          "text": "1. Lack of information hierarchy."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "2. Users felt overwhelmed by the dense dashboard and unclear actions."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "3. Poor scalability: As UpMeals grew, the interface couldn’t accommodate new roles, SKUs, or analytics needs."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "4. Manual friction: Meal scheduling and menu updates were painfully manual, leading to frequent operational errors."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "5. No clear system feedback: Admins weren't sure if actions were saved, failed, or processed correctly."
-        }
-      ]
-    },
-    {
-      "type": "section",
-      "id": "solution",
-      "label": "The Solution"
-    },
-    {
-      "type": "h2",
-      "runs": [
-        {
-          "text": "Designing a Scalable OS for Smart Nutrition Delivery"
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "A complete UI/UX overhaul of the UpMeals OS admin system with a focus on: 1. Improved information architecture and navigation 2. Customizable workflows and smart defaults 3. Clear system feedback and confirmation messages 4. Scalable design system built for rapid iteration and engineering handoff"
-        }
-      ]
-    },
-    {
-      "type": "section",
-      "id": "approach",
-      "label": "Design Process"
-    },
-    {
-      "type": "h3",
-      "runs": [
-        {
-          "text": "1. Discovery & Research"
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "I started by interviewing 12+ stakeholders across operations, nutrition, and kitchen staff. These conversations uncovered pain points ranging from clunky cost workflows to broken navigation in the current system."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "In parallel, I ran a heuristic audit and accessibility scan, surfacing 40+ usability issues (keyboard traps, contrast failures, and inconsistent interactions). I also benchmarked against SaaS leaders like"
-        },
-        {
-          "text": " ClickUp, Mailchimp, Notion, and Asana",
-          "bold": true
-        },
-        {
-          "text": " to map gaps in enterprise usability."
-        }
-      ]
-    },
-    {
-      "type": "image",
-      "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2a302072e0fa8cb4799ae_Screenshot%202025-08-17%20at%208.50.04%E2%80%AFPM.png",
-      "caption": "Heuristic Audit and Accessibility Scan"
-    },
-    {
-      "type": "h3",
-      "runs": [
-        {
-          "text": "2. Information Architecture, Navigation Restructure & Progressive Disclosure"
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "When I joined the project, the platform was overloaded with features scattered across multiple screens—a clear case of "
-        },
-        {
-          "text": "cognitive overload",
-          "bold": true
-        },
-        {
-          "text": "."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "I mapped critical workflows like creating new meals, managing costs, updating production schedules, and handling multi-location operations. Then I restructured the IA into "
-        },
-        {
-          "text": "five logical domains",
-          "bold": true
-        },
-        {
-          "text": ": "
-        },
-        {
-          "text": "Dashboard, Meals, Orders, Users, and Settings",
-          "bold": true
-        },
-        {
-          "text": "."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "To make navigation feel intuitive, I designed "
-        },
-        {
-          "text": "role-based dashboards",
-          "bold": true
-        },
-        {
-          "text": " so each persona (kitchen lead, nutritionist, or ops manager) saw only what mattered to them."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "To further reduce complexity, I applied "
-        },
-        {
-          "text": "progressive disclosure",
-          "bold": true
-        },
-        {
-          "text": " principles ("
-        },
-        {
-          "text": "NN/g",
-          "href": "https://www.nngroup.com/articles/progressive-disclosure/"
-        },
-        {
-          "text": "):"
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        [
-          {
-            "text": "Show "
-          },
-          {
-            "text": "primary tasks upfront",
-            "bold": true
-          },
-          {
-            "text": " (e.g., KPIs, “Add Meal” button, ingredient lists)."
-          }
-        ],
-        [
-          {
-            "text": "Reveal "
-          },
-          {
-            "text": "advanced options only when needed",
-            "bold": true
-          },
-          {
-            "text": " (expandable filters, accordions, and “Advanced” toggles)."
-          }
-        ],
-        [
-          {
-            "text": "Use "
-          },
-          {
-            "text": "breadcrumbs and cues",
-            "bold": true
-          },
-          {
-            "text": " to help users drill down without losing context."
-          }
-        ]
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "The result was a platform that felt "
-        },
-        {
-          "text": "clean, approachable, and scalable",
-          "bold": true
-        },
-        {
-          "text": "—first-time users were no longer overwhelmed, while power users could still access advanced functionality on demand."
-        }
-      ]
-    },
-    {
-      "type": "image",
-      "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2d2a95aa2b48f42641d01_Worklist%20-%20With%20editable%20par.jpg",
-      "caption": "Navigation Restructure & Progress Disclosure"
-    },
-    {
-      "type": "h3",
-      "runs": [
-        {
-          "text": "3. Rapid Competitive Case Studies"
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "Before locking patterns, I ran "
-        },
-        {
-          "text": "quick case studies on micro-interactions",
-          "bold": true
-        },
-        {
-          "text": "—things like table filtering, inline editing, and order management flows. I compared how different SaaS platforms solved them (e.g., Airtable vs. Asana vs. Monday)."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "By dissecting these approaches, I could cherry-pick the most effective patterns and "
-        },
-        {
-          "text": "adapt them to UpMeals OS’s domain",
-          "bold": true
-        },
-        {
-          "text": ". This not only accelerated decision-making but also ensured we were learning from best-in-class tools, not reinventing wheels."
-        }
-      ]
-    },
-    {
-      "type": "image",
-      "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2d6b931297cf865b8286b_Top%20bar%20research.jpg",
-      "caption": "Detailed research on functions/interactions: Top bar research example"
-    },
-    {
-      "type": "h3",
-      "runs": [
-        {
-          "text": "4. Integrating the Old While Building the New"
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "I inherited a partial design system from the previous vendor. Some pieces were salvageable; most weren’t scalable."
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "I conducted a "
-        },
-        {
-          "text": "system audit",
-          "bold": true
-        },
-        {
-          "text": " to rescue usable tokens and patterns while building a "
-        },
-        {
-          "text": "new design system from scratch",
-          "bold": true
-        },
-        {
-          "text": " in parallel. The new system introduced:"
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        [
-          {
-            "text": "WCAG 2.1 AA–compliant tokens and components",
-            "bold": true
-          }
-        ],
-        [
-          {
-            "text": "Dynamic, enterprise-grade components",
-            "bold": true
-          },
-          {
-            "text": " (tables, bulk actions, inline editing, dashboards)"
-          }
-        ],
-        [
-          {
-            "text": "One unified source of truth",
-            "bold": true
-          },
-          {
-            "text": " for dev handoff"
-          }
-        ]
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "This hybrid design system balanced "
-        },
-        {
-          "text": "speed of adoption",
-          "bold": true
-        },
-        {
-          "text": " with "
-        },
-        {
-          "text": "future scalability",
-          "bold": true
-        },
-        {
-          "text": "—a win for both design and engineering."
-        }
-      ]
-    },
-    {
-      "type": "image",
-      "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2c341ccfcae2e34db5e50_Screenshot%202025-08-17%20at%2011.07.27%E2%80%AFPM.png",
-      "caption": "Integrate existing & build new design system"
-    },
-    {
-      "type": "h3",
-      "runs": [
-        {
-          "text": "5. Prototyping & Early User Testing"
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "With the first redesign prototype ready, I ran "
-        },
-        {
-          "text": "user tests with 10 real UpMeals partners",
-          "bold": true
-        },
-        {
-          "text": " (kitchen staff, nutritionists, and operations managers)."
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        [
-          {
-            "text": "Key feedback",
-            "bold": true
-          },
-          {
-            "text": ": the IA felt clearer, but cost tables were still overwhelming."
-          }
-        ],
-        [
-          {
-            "text": "Iteration",
-            "bold": true
-          },
-          {
-            "text": ": I simplified data tables further, added progressive disclosure, and visualized dependencies with clear network-style diagrams."
-          }
-        ]
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "Testing this early not only validated design direction but also built trust with stakeholders who saw their feedback implemented quickly."
-        }
-      ]
-    },
-    {
-      "type": "h3",
-      "runs": [
-        {
-          "text": "6. Communication Through Design Annotation & Comparison Decks"
-        }
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "To align stakeholders across operations, product, and engineering, I prepared "
-        },
-        {
-          "text": "detailed design annotations and comparison decks",
-          "bold": true
-        },
-        {
-          "text": "."
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        [
-          {
-            "text": "Annotations",
-            "bold": true
-          },
-          {
-            "text": ": Every flow and component had clear notes for behaviour, accessibility, and dev logic, making handoff smoother."
-          }
-        ],
-        [
-          {
-            "text": "Comparison decks",
-            "bold": true
-          },
-          {
-            "text": ": I presented side-by-side comparisons of “old vs. new” and "
-          },
-          {
-            "text": "multi-platform references",
-            "bold": true
-          },
-          {
-            "text": ", so non-design stakeholders could easily see why decisions were made."
-          }
-        ]
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "This approach eliminated ambiguity, streamlined decision-making, and gave stakeholders confidence that the redesign was "
-        },
-        {
-          "text": "data-driven, not just aesthetic",
-          "bold": true
-        },
-        {
-          "text": "."
+          "text": "How might we make a complex operations platform easier to understand across roles, without losing the depth the business depends on?"
         }
       ]
     },
     {
       "type": "image",
       "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2c45777af4feb18d535f1_Screenshot%202025-08-17%20at%2011.12.09%E2%80%AFPM.png",
-      "caption": "Use before/after screens to communicate, present, and collaborate better with stakeholders"
+      "caption": "Original interface, annotated with the five most critical issues."
     },
     {
-      "type": "h3",
+      "type": "h2",
       "runs": [
         {
-          "text": "7. Simplifying a Complex SaaS Into an Intuitive Experience"
+          "text": "2. Research showed the problem was structure, not screens"
         }
       ]
     },
@@ -580,75 +62,20 @@ export const CASE_STORY_BLOCKS: Record<string, CaseStoryBlock[]> = {
       "type": "p",
       "runs": [
         {
-          "text": "The heart of the redesign was "
-        },
-        {
-          "text": "taming operational complexity",
-          "bold": true
-        },
-        {
-          "text": " and making it approachable. I simplified through three levers:"
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "ordered": true,
-      "items": [
-        [
-          {
-            "text": "Restructured IA",
-            "bold": true
-          },
-          {
-            "text": " → Clear domains & role-based dashboards"
-          }
-        ],
-        [
-          {
-            "text": "AI-Driven Indicators",
-            "bold": true
-          },
-          {
-            "text": " → Predictive alerts for cost variance, low inventory, scheduling conflicts"
-          }
-        ],
-        [
-          {
-            "text": "Data Visualization + Progressive Disclosure",
-            "bold": true
-          },
-          {
-            "text": " → Dense spreadsheets became layered charts; advanced options stayed hidden until needed"
-          }
-        ]
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "The result: workflows were "
-        },
-        {
-          "text": "40% faster",
-          "bold": true
-        },
-        {
-          "text": ", error rates dropped significantly, and users actually described the platform as “less overwhelming.”"
+          "text": "I interviewed 12+ stakeholders, audited the product for usability and accessibility (40+ issues, including keyboard traps and contrast failures), and benchmarked ClickUp, Mailchimp, Notion, and Asana."
         }
       ]
     },
     {
       "type": "image",
-      "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2d3309189275cba238456_Details%20Editing.jpg",
-      "caption": "AI-Driven Indicators & Data Visualization"
+      "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2a302072e0fa8cb4799ae_Screenshot%202025-08-17%20at%208.50.04%E2%80%AFPM.png",
+      "caption": "Heuristic and accessibility audit findings."
     },
     {
-      "type": "h3",
+      "type": "h2",
       "runs": [
         {
-          "text": "8. UX/UI Execution & Iterative Refinement"
+          "text": "3. Five areas replaced a maze of scattered features"
         }
       ]
     },
@@ -656,61 +83,48 @@ export const CASE_STORY_BLOCKS: Record<string, CaseStoryBlock[]> = {
       "type": "p",
       "runs": [
         {
-          "text": "I built interactive prototypes in Figma and iterated quickly, layering in:"
-        }
-      ]
-    },
-    {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        [
-          {
-            "text": "KPI-focused dashboards"
-          }
-        ],
-        [
-          {
-            "text": "Real-time “meal builder” with costing + label previews"
-          }
-        ],
-        [
-          {
-            "text": "WCAG-compliant forms with inline validation"
-          }
-        ],
-        [
-          {
-            "text": "Bulk management tools for users and locations"
-          }
-        ]
-      ]
-    },
-    {
-      "type": "p",
-      "runs": [
-        {
-          "text": "These refinements were tested in "
+          "text": "I reorganized the product into "
         },
         {
-          "text": "rapid design-test cycles",
+          "text": "Dashboard · Meals · Orders · Users · Settings",
           "bold": true
         },
         {
-          "text": ", allowing me to address usability concerns beforehand."
+          "text": ", built around the work each role needs to get done, with progressive disclosure to keep advanced options out of the way."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2d6b931297cf865b8286b_Top%20bar%20research.jpg",
+      "caption": "Previous navigation beside the new five-area structure."
+    },
+    {
+      "type": "h2",
+      "runs": [
+        {
+          "text": "4. Each role sees what matters to it"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "runs": [
+        {
+          "text": "Admins, Managers, and Kitchen Staff each got a dashboard and navigation aligned with their responsibilities, on one shared interaction foundation."
         }
       ]
     },
     {
       "type": "image",
       "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2e1671b16ba25d4010a14_Dashboard%20-%20Approved%20Feb%204%202025.jpg",
-      "caption": "KPI-focused Dashboard"
+      "caption": "Three role dashboards."
     },
     {
-      "type": "h3",
+      "type": "h2",
       "runs": [
         {
-          "text": "9. Developer Handoff & QA"
+          "text": "5. A design system adapted, rescued, and extended"
         }
       ]
     },
@@ -718,28 +132,230 @@ export const CASE_STORY_BLOCKS: Record<string, CaseStoryBlock[]> = {
       "type": "p",
       "runs": [
         {
-          "text": "I delivered a "
-        },
-        {
-          "text": "hybrid design system",
-          "bold": true
-        },
-        {
-          "text": " in Figma Dev Mode, with tokens mapped into the library and design system for engineering. Weekly QA involved "
-        },
-        {
-          "text": "WCAG testing, keyboard navigation checks, and screen reader reviews",
-          "bold": true
-        },
-        {
-          "text": ", ensuring the accessibility standards carried into production."
+          "text": "I audited the inherited foundation, adapted Untitled UI, and built new components where it fell short, with accessibility built in from the start."
         }
       ]
     },
     {
       "type": "image",
-      "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2cc3571fa1ad775a0b63c_Screenshot%202025-08-17%20at%2011.45.44%E2%80%AFPM.png",
-      "caption": "In-person and asynchronous communication and collaboration for rapid development hang-off"
+      "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2c341ccfcae2e34db5e50_Screenshot%202025-08-17%20at%2011.07.27%E2%80%AFPM.png",
+      "caption": "Original Untitled UI component beside the adapted UpMeals version."
+    },
+    {
+      "type": "h2",
+      "runs": [
+        {
+          "text": "6. Testing shaped the final design, and handoff kept it intact"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "runs": [
+        {
+          "text": "Prototype testing with 10 participants showed the new structure was clearer but the cost tables were still overwhelming. I simplified them, and the final design shipped with annotated specs and weekly accessibility QA."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2d3309189275cba238456_Details%20Editing.jpg",
+      "caption": "Cost table before and after testing."
+    },
+    {
+      "type": "section",
+      "id": "deep-dive",
+      "label": "Go Deeper"
+    },
+    {
+      "type": "accordion",
+      "title": "Research and discovery",
+      "summary": "12+ contextual interviews, heuristic & WCAG audit, and SaaS micro-interaction benchmarks",
+      "blocks": [
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "I interviewed chefs, sous chefs, operators, and stakeholders across operations, nutrition, and kitchen staff to understand each task in context. In parallel, I ran a heuristic audit and accessibility scan and compared how leading SaaS tools solve micro-interactions such as table filtering, inline editing, and order management (Airtable, Asana, Monday). That let me adapt proven patterns to UpMeals' domain instead of reinventing them."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "Key Insight",
+          "runs": [
+            {
+              "text": "Usability problems came from how the product organized information and how users moved between tasks, not from individual screens."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "title": "Information architecture and decisions",
+      "summary": "Five role-aware areas and progressive disclosure without sacrificing functional depth",
+      "blocks": [
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "I mapped critical workflows, including creating meals, managing costs, updating production schedules, and handling multi-location operations. I then reorganized features by role, consolidated related functions, and defined the hierarchy between modules so the platform behaves as a connected system."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "label": "Decision",
+          "runs": [
+            {
+              "text": "Simplify how the system is presented, not what it can do.",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "My first instinct was to reduce the number of selections and options in the structure. I decided against it. UpMeals is a robust, multi-role operations platform, and each role depends on specific items and controls to do its job. Removing them would have made the interface look simpler while pushing complexity back onto users, who would have had to work around missing capabilities."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Instead, I kept the platform's full depth and focused on how it is organized and displayed: grouping features into five role-aware areas, using progressive disclosure to keep advanced options out of the way until needed, and structuring dense screens so that the most important information is easy to scan."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "Primary tasks (KPIs, \"Add Meal,\" ingredient lists) stay visible. Advanced options sit behind expandable filters, accordions, and \"Advanced\" toggles. Breadcrumbs keep users oriented as they drill down."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "title": "Core workflows",
+      "summary": "Meals, Orders, Production Sequence Editor, Permissions, Reporting, and AI indicators",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              { "text": "Products, lineups, and ingredients", "bold": true },
+              { "text": ": structured views and editing forms; tables for comparing pricing and SKUs; inline editing." }
+            ],
+            [
+              { "text": "Orders", "bold": true },
+              { "text": ": a scannable list with status, filters, search, row-level actions, and QuickBooks sync." }
+            ],
+            [
+              { "text": "Kitchen production", "bold": true },
+              { "text": ": the Production Sequence Editor, production-day configuration, and four worklists (Daily Prep, Packing, Execution, Secondary Label)." }
+            ],
+            [
+              { "text": "Users and permissions", "bold": true },
+              { "text": ": a structured role view and edit experience." }
+            ],
+            [
+              { "text": "Reporting", "bold": true },
+              { "text": ": a multi-role dashboard with production totals, category breakdowns, and product popularity." }
+            ],
+            [
+              { "text": "AI-driven indicators", "bold": true },
+              { "text": ": predictive alerts for cost variance, low inventory, and scheduling conflicts, so users see problems before they become errors." }
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2d2a95aa2b48f42641d01_Worklist%20-%20With%20editable%20par.jpg",
+          "caption": "Annotated screens for each, led by the Production Sequence Editor."
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "title": "Design system",
+      "summary": "Audited legacy tokens, adapted Untitled UI, and built WCAG 2.1 AA enterprise components",
+      "blocks": [
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "I inherited a partial foundation. I audited it to keep what was reusable, adapted Untitled UI for the product's needs, and built new components where required: enterprise tables, bulk actions, inline editing, and dashboards. Tokens and components were aligned with WCAG 2.1 AA, with a single source of truth in Figma for developers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "title": "Testing and iteration",
+      "summary": "10 prototype sessions simplified cost tables and surfaced dependency relationships",
+      "blocks": [
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "I tested with 10 participants (kitchen staff, nutritionists, operations managers). The new information architecture felt clearer, but cost tables remained overwhelming. I simplified the tables, added progressive disclosure, and visualized dependencies with network-style diagrams. Testing early also built stakeholder trust, because they saw their feedback implemented quickly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "title": "Communication and handoff",
+      "summary": "Annotated specs, old-vs-new decks, Figma Dev Mode tokens, and weekly accessibility QA",
+      "blocks": [
+        {
+          "type": "p",
+          "runs": [
+            {
+              "text": "I prepared annotated flows (behavior, accessibility, and developer logic) and old-versus-new comparison decks with multi-platform references, so non-design stakeholders could see why each decision was made. Handoff used Figma Dev Mode with tokens mapped into the library. Weekly QA covered WCAG checks, keyboard navigation, and screen-reader review."
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2cc3571fa1ad775a0b63c_Screenshot%202025-08-17%20at%2011.45.44%E2%80%AFPM.png",
+          "caption": "Annotated handoff specs, Dev Mode token mapping, and weekly accessibility QA collaboration."
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "title": "Outcomes, in detail",
+      "summary": "40% workflow efficiency indicator, fewer errors, and 3–5 day design-to-production cadence",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              { "text": "Internal operational indicator", "bold": true },
+              { "text": ": 40% improvement in workflow efficiency across multiple workflows, according to internal reporting. This is an aggregate indicator, not a direct task-time measurement." }
+            ],
+            [
+              { "text": "User feedback", "bold": true },
+              { "text": ": participants described the platform as \"less overwhelming\" and reported making noticeably fewer errors." }
+            ],
+            [
+              { "text": "Delivery cadence", "bold": true },
+              { "text": ": completed designs typically reached production within 3–5 days." }
+            ]
+          ]
+        }
+      ]
     },
     {
       "type": "section",
@@ -747,56 +363,12 @@ export const CASE_STORY_BLOCKS: Record<string, CaseStoryBlock[]> = {
       "label": "Reflection"
     },
     {
-      "type": "list",
-      "ordered": false,
-      "items": [
-        [
-          {
-            "text": "Scalability First",
-            "bold": true
-          },
-          {
-            "text": ": Designed for location complexity, not just startup use"
-          }
-        ],
-        [
-          {
-            "text": "Accessibility = Usability",
-            "bold": true
-          },
-          {
-            "text": ": WCAG conformance benefitted all users"
-          }
-        ],
-        [
-          {
-            "text": "Design System as Foundation",
-            "bold": true
-          },
-          {
-            "text": ": Allowed devs to launch fast and iterate faster"
-          }
-        ],
-        [
-          {
-            "text": "Enterprise Readiness",
-            "bold": true
-          },
-          {
-            "text": ": Built UpMeals OS to confidently pitch to national retailers like "
-          },
-          {
-            "text": "Save-On-Foods",
-            "bold": true
-          },
-          {
-            "text": " and "
-          },
-          {
-            "text": "Loblaws",
-            "bold": true
-          }
-        ]
+      "type": "callout",
+      "label": "Key Takeaway",
+      "runs": [
+        {
+          "text": "Complexity in SaaS comes from the relationships between features, roles, information, and workflows, not from the number of screens. Making the underlying system easier to understand is what makes software easier to use."
+        }
       ]
     }
   ],
