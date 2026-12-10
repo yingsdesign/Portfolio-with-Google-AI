@@ -48,7 +48,7 @@ export const CASE_STORY_BLOCKS: Record<string, CaseStoryBlock[]> = {
     {
       "type": "image",
       "url": "https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/68a2c45777af4feb18d535f1_Screenshot%202025-08-17%20at%2011.12.09%E2%80%AFPM.png",
-      "caption": "Original interface, annotated with the five most critical issues."
+      "caption": "Ingredient view before and after redesign"
     },
     {
       "type": "h2",

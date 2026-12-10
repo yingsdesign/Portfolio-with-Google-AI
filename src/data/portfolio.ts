@@ -163,7 +163,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     gallery: [
       {
         url: `${WF}68a2c45777af4feb18d535f1_Screenshot%202025-08-17%20at%2011.12.09%E2%80%AFPM.png`,
-        caption: 'Original interface, annotated with the five most critical issues.',
+        caption: 'Ingredient view before and after redesign',
       },
       {
         url: `${WF}68a2a302072e0fa8cb4799ae_Screenshot%202025-08-17%20at%208.50.04%E2%80%AFPM.png`,
