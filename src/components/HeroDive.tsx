@@ -183,7 +183,8 @@ export default function HeroDive({
     const topbarItems = Array.from(rootEl.querySelectorAll<HTMLElement>('.hero-topbar .pre'));
 
     const st = stateRef.current;
-    const isMob = () => window.innerWidth <= 820;
+    const isMob = () =>
+      window.innerWidth <= 960 || (window.innerWidth <= 1120 && window.innerHeight > window.innerWidth);
 
     // Preload local video transition clip
     transVid.src = DIVE_ASSETS.trans;
@@ -204,7 +205,7 @@ export default function HeroDive({
     function pose(targetMode: 'hero' | 'case', caseIdx = st.cur) {
       const W = window.innerWidth;
       const H = window.innerHeight;
-      const mob = W <= 820;
+      const mob = isMob();
       if (!mob) {
         const cover = Math.max(W / 1440, H / 810);
         const u = Math.min(W / 1440, H / 900);
@@ -213,12 +214,12 @@ export default function HeroDive({
         }
         const study = DIVE_CASE_STUDIES[caseIdx] || DIVE_CASE_STUDIES[0];
         const bounds = DEVICE_BOUNDS[study.device];
-        const topClear = 92;
-        const botClear = 68 * u;
+        const topClear = 96;
+        const botClear = Math.max(88, 92 * u);
         const availH = Math.max(240, H - topClear - botClear);
         const fitH = availH / (bounds.bot - bounds.top);
-        const ticketW = Math.min(240, Math.max(190, 0.16 * W));
-        const sideReserve = 0.045 * W + ticketW + 28;
+        const ticketW = Math.min(280, Math.max(210, 0.185 * W));
+        const sideReserve = 0.045 * W + ticketW + 32;
         const fitW = Math.max(0.42, (W - sideReserve * 2) / bounds.w);
         const s = Math.min(cover, fitH, fitW);
         const midY = topClear + availH / 2;
@@ -233,10 +234,10 @@ export default function HeroDive({
       }
       const study = DIVE_CASE_STUDIES[caseIdx] || DIVE_CASE_STUDIES[0];
       const bounds = DEVICE_BOUNDS[study.device];
-      const navH = 0.022 * H + 42 + 22;
-      const ticketH = ticketEl!.offsetHeight || 160;
-      const descH = descEl!.offsetHeight || 60;
-      const uiBottom = 82 + ticketH + 18 + Math.max(60, descH) + 14;
+      const navH = 0.022 * H + 46 + 24;
+      const ticketH = ticketEl!.offsetHeight || 168;
+      const descH = descEl!.offsetHeight || 72;
+      const uiBottom = 78 + ticketH + 14 + Math.max(72, descH) + 14;
       const availH = Math.max(120, H - navH - uiBottom);
       const s = Math.min((W - 28) / bounds.w, Math.max(0.2, availH / (bounds.bot - bounds.top)));
       const x = W / 2 - 720 * s;
@@ -275,8 +276,10 @@ export default function HeroDive({
     function place(targetMode: 'hero' | 'case', caseIdx = st.cur) {
       const W = window.innerWidth;
       const H = window.innerHeight;
-      const mob = W <= 820;
-      rootStyle.setProperty('--n', (mob ? W / 430 : Math.min(W / 1440, H / 900)) + 'px');
+      const mob = isMob();
+      const desktopScale = Math.min(1.2, Math.max(0.9, Math.min(W / 1440, H / 900)));
+      const mobScale = Math.min(1.35, Math.max(0.88, W / 430));
+      rootStyle.setProperty('--n', (mob ? mobScale : desktopScale) + 'px');
 
       const p = pose(targetMode, caseIdx);
       frameEl!.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
@@ -286,7 +289,7 @@ export default function HeroDive({
       frameEl!.classList.toggle('m-fade', p.mob);
       if (!p.mob && targetMode === 'hero') fitHero(p);
       if (p.mob) {
-        const mbW = mBadgeBox!.offsetWidth || W * 0.27;
+        const mbW = mBadgeBox!.offsetWidth || Math.min(W * 0.27, 190);
         rootStyle.setProperty('--mbs', (mbW / 582).toFixed(6));
         rootStyle.setProperty('--th', (ticketEl!.offsetHeight || 0) + 'px');
       }

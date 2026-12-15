@@ -24,13 +24,13 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
             aria-hidden="true"
           />
           <div className="relative z-10 space-y-4 max-w-xl">
-            <p className="font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.14em] text-[var(--footer-band-eyebrow)]">
+            <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.14em] text-[var(--footer-band-eyebrow)]">
               04 / Connect · Vancouver, BC
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.02] text-[var(--footer-band-fg)] text-balance">
               Make the next step <em className="not-italic text-[var(--footer-band-em)]">feel obvious.</em>
             </h2>
-            <p className="text-base text-[var(--footer-band-muted)] leading-[1.7]">
+            <p className="text-base sm:text-[17px] text-[var(--footer-band-muted)] leading-[1.7]">
               Open to full-time Senior Product / UI/UX Design, fractional product leadership, and AI-accelerated
               web builds across Canada &amp; US.
             </p>
@@ -39,7 +39,7 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
           <div className="relative z-10 flex flex-wrap items-center gap-3">
             <a
               href="mailto:ying.lai.design@gmail.com"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3 font-mono-label text-xs sm:text-[13px] font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
             >
               <Mail className="w-4 h-4" />
               <span>ying.lai.design@gmail.com</span>
@@ -47,7 +47,7 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-3 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors cursor-pointer whitespace-nowrap"
             >
               {copied ? (
                 <Check className="w-4 h-4 text-[var(--proof)]" />
@@ -65,7 +65,7 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
             aria-hidden="true"
           />
           <div className="relative z-10 space-y-2 max-w-xl">
-            <p className="font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.14em] text-[var(--footer-band-eyebrow)]">
+            <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.14em] text-[var(--footer-band-eyebrow)]">
               Connect · Vancouver, BC
             </p>
             <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-[-0.035em] leading-[1.08] text-[var(--footer-band-fg)] text-balance">
@@ -76,7 +76,7 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
           <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
             <a
               href="mailto:ying.lai.design@gmail.com"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3 font-mono-label text-xs sm:text-[13px] font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
             >
               <Mail className="w-4 h-4" />
               <span>Let’s Talk ↗</span>
@@ -84,7 +84,7 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-3 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors cursor-pointer whitespace-nowrap"
             >
               {copied ? (
                 <Check className="w-4 h-4 text-[var(--proof)]" />
@@ -97,10 +97,10 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
         </div>
       )}
 
-      <div className="pt-8 mt-10 border-t border-[var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--muted)]">
+      <div className="pt-8 mt-10 border-t border-[var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 font-mono-label text-[13px] uppercase tracking-[0.08em] text-[var(--muted)]">
         <div className="flex items-center gap-4">
           <span className="font-display text-[22px] font-extrabold tracking-[-0.09em] text-[var(--ink)] inline-flex items-start">
-            YL<span className="font-mono-label text-[10px] text-[var(--accent)] ml-0.5">®</span>
+            YL<span className="font-mono-label text-[11px] text-[var(--accent)] ml-0.5">®</span>
           </span>
           <span>DESIGNED WITH INTENTION · VANCOUVER, BC</span>
         </div>
