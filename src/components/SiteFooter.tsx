@@ -25,14 +25,14 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
           />
           <div className="relative z-10 space-y-4 max-w-xl">
             <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.14em] text-[var(--footer-band-eyebrow)]">
-              04 / Connect · Vancouver, BC
+              04 / Connect · Vancouver, BC, Canada &amp; San Rafael, CA, USA
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.02] text-[var(--footer-band-fg)] text-balance">
               Make the next step <em className="not-italic text-[var(--footer-band-em)]">feel obvious.</em>
             </h2>
             <p className="text-base sm:text-[17px] text-[var(--footer-band-muted)] leading-[1.7]">
-              Open to full-time Senior Product / UI/UX Design, fractional product leadership, and AI-accelerated
-              web builds across Canada &amp; US.
+              Based in Vancouver, BC, Canada &amp; San Rafael, CA, USA — open to full-time Senior Product / UI/UX Design,
+              fractional product leadership, and remote collaborations.
             </p>
           </div>
 
@@ -66,7 +66,7 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
           />
           <div className="relative z-10 space-y-2 max-w-xl">
             <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.14em] text-[var(--footer-band-eyebrow)]">
-              Connect · Vancouver, BC
+              Connect · Vancouver, BC, Canada &amp; San Rafael, CA, USA
             </p>
             <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-[-0.035em] leading-[1.08] text-[var(--footer-band-fg)] text-balance">
               Want to walk through this project in detail?
@@ -102,7 +102,7 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
           <span className="font-display text-[22px] font-extrabold tracking-[-0.09em] text-[var(--ink)] inline-flex items-start">
             YL<span className="font-mono-label text-[11px] text-[var(--accent)] ml-0.5">®</span>
           </span>
-          <span>DESIGNED WITH INTENTION · VANCOUVER, BC</span>
+          <span>DESIGNED WITH INTENTION · VANCOUVER, BC, CANADA &amp; SAN RAFAEL, CA, USA</span>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {SOCIAL_LINKS.map((link) => (

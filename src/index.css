@@ -376,7 +376,8 @@ body.dive-locked {
 .dive-root .badge .card .row {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
+  gap: 8px;
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 700;
@@ -387,9 +388,11 @@ body.dive-locked {
 
 .dive-root .badge .card .row b {
   font-family: var(--fb);
-  font-size: 11px;
+  font-size: 10.5px;
+  line-height: 1.25;
   font-weight: 700;
   letter-spacing: 0.01em;
+  text-align: right;
 }
 
 .dive-root .badge .hit {

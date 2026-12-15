@@ -1296,7 +1296,7 @@ export default function HeroDive({
             </div>
             <div className="row">
               <span>BASE</span>
-              <b>VANCOUVER, CA</b>
+              <b>VANCOUVER, BC, CANADA &amp; SAN RAFAEL, CA, USA</b>
             </div>
           </div>
           <div className="hit" aria-hidden="true" />
@@ -1419,7 +1419,7 @@ export default function HeroDive({
               </div>
               <div className="row">
                 <span>BASE</span>
-                <b>VANCOUVER, CA</b>
+                <b>VANCOUVER, BC, CANADA &amp; SAN RAFAEL, CA, USA</b>
               </div>
             </div>
             <div className="hit" aria-hidden="true" />

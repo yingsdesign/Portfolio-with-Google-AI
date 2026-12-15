@@ -131,7 +131,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
               <span aria-hidden="true">·</span>
               <span className="text-[var(--ink)] font-medium">Open to Full-Time &amp; Fractional Product Design</span>
               <span aria-hidden="true">·</span>
-              <span className="text-[var(--accent)]">Authorized in Canada · Open to US Remote &amp; Relocation</span>
+              <span className="text-[var(--accent)]">Vancouver, BC, Canada &amp; San Rafael, CA, USA · Open to Remote, Hybrid &amp; Relocation</span>
             </div>
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
@@ -536,9 +536,9 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
               </h2>
               <div className="space-y-4 text-[17px] sm:text-[18px] text-[var(--muted)] leading-[1.75]">
                 <p>
-                  Originally raised in Taiwan, I now call Vancouver home—with design sensibilities shaped by
-                  European exchange adventures and over six years shipping B2B SaaS, connected IoT kiosks, and
-                  0→1 mobile apps across San Francisco, Taipei, Hong Kong, and Canada.
+                  Originally raised in Taiwan, I am now based between Vancouver, BC, Canada and San Rafael, CA, USA—with
+                  design sensibilities shaped by European exchange adventures and over six years shipping B2B SaaS,
+                  connected IoT kiosks, and 0→1 mobile apps across the Bay Area, Taipei, Hong Kong, and Canada.
                 </p>
                 <p>
                   I specialize in turning ambiguous 0→1 ideas into focused, shippable MVPs—aligning engineering
@@ -549,7 +549,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
 
               <div className="pt-4 border-t border-[var(--line)] space-y-3.5">
                 <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.12em] text-[var(--accent)]">
-                  Workflow &amp; Eligibility
+                  Workflow &amp; Location
                 </p>
                 <div className="space-y-3 text-[15px] sm:text-base">
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
@@ -570,10 +570,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
                     <span className="sm:col-span-4 font-mono-label text-[13px] uppercase tracking-[0.08em] text-[var(--muted)] pt-0.5">
-                      Availability
+                      Location
                     </span>
                     <span className="sm:col-span-8 text-[var(--ink)] font-medium leading-relaxed">
-                      Authorized in Canada (Vancouver, BC) · Open to US Remote, Hybrid &amp; Relocation
+                      Vancouver, BC, Canada &amp; San Rafael, CA, USA · Open to Remote, Hybrid &amp; Relocation
                     </span>
                   </div>
                 </div>
