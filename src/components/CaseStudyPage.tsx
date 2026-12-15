@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, PlayCircle, X, ZoomIn } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, X, ZoomIn } from 'lucide-react';
 import {
   CASE_STUDIES,
   type CaseStoryBlock,
@@ -219,13 +219,13 @@ export default function CaseStudyPage({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 py-1 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.1em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-4 h-4" />
             <span>{backLabel}</span>
           </button>
 
-          <div className="flex items-center gap-3 font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+          <div className="flex items-center gap-3 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.1em] text-[var(--muted)]">
             <span className="text-[var(--accent)] font-medium tabular-nums">
               {study.index} / 0{CASE_STUDIES.length}
             </span>
@@ -246,24 +246,24 @@ export default function CaseStudyPage({
           transition={{ duration: 0.55, ease: EASE_EXPO }}
           className="pt-10 pb-10 space-y-6"
         >
-          <p className="text-[10px] font-mono-label uppercase tracking-[0.12em] text-[var(--accent)]">
+          <p className="text-xs sm:text-[13px] font-mono-label uppercase tracking-[0.1em] text-[var(--accent)] leading-relaxed">
             {study.eyebrow || study.role}
           </p>
-          <h1 className="font-display text-[clamp(2.1rem,4.5vw,3.75rem)] font-bold tracking-[-0.045em] leading-[0.98] text-[var(--ink)] text-balance">
+          <h1 className="font-display text-[clamp(2.35rem,4.6vw,4rem)] font-bold tracking-[-0.04em] leading-[1.03] text-[var(--ink)] text-balance">
             {study.title}
           </h1>
           {study.metaLine && (
-            <p className="sm:hidden text-[11px] font-mono-label uppercase tracking-[0.08em] text-[var(--muted)] tabular-nums">
+            <p className="sm:hidden text-xs font-mono-label uppercase tracking-[0.08em] text-[var(--muted)] tabular-nums">
               {study.metaLine}
             </p>
           )}
-          <div className="space-y-2 max-w-3xl">
+          <div className="space-y-2.5 max-w-3xl">
             {study.summaryLabel && (
-              <p className="text-[10px] font-mono-label uppercase tracking-[0.14em] text-[var(--accent)]">
+              <p className="text-xs sm:text-[13px] font-mono-label uppercase tracking-[0.12em] text-[var(--accent)]">
                 {study.summaryLabel}
               </p>
             )}
-            <p className="text-base sm:text-xl text-[var(--muted)] leading-relaxed">{study.subtitle}</p>
+            <p className="text-lg sm:text-xl text-[var(--muted)] leading-[1.65]">{study.subtitle}</p>
           </div>
 
           {/* Verified Outcome Highlights */}
@@ -275,16 +275,16 @@ export default function CaseStudyPage({
             {study.highlights.map((item) => (
               <div
                 key={item.label}
-                className="rounded-xl border border-[var(--line)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] px-4 py-3.5"
+                className="rounded-xl border border-[var(--line)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] px-5 py-4"
               >
-                <div className="text-[9px] font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">
+                <div className="text-xs font-mono-label uppercase tracking-[0.08em] text-[var(--muted)]">
                   {item.label}
                 </div>
-                <div className="mt-1.5 font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-[var(--proof)] tabular-nums">
+                <div className="mt-1.5 font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[var(--proof)] tabular-nums">
                   {item.value}
                 </div>
                 {item.detail && (
-                  <p className="mt-1.5 text-xs text-[var(--muted)] leading-relaxed">{item.detail}</p>
+                  <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">{item.detail}</p>
                 )}
               </div>
             ))}
@@ -292,14 +292,14 @@ export default function CaseStudyPage({
 
           {/* Project Spec Bar */}
           {study.scope || study.users || study.team ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 min-[821px]:grid-cols-5 gap-6 pt-6 border-t border-[var(--line)] text-sm">
+            <div className="grid grid-cols-2 sm:grid-cols-3 min-[821px]:grid-cols-5 gap-6 pt-6 border-t border-[var(--line)] text-[15px] sm:text-base">
               <div>
-                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">Role</div>
+                <div className="text-xs font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">Role</div>
                 <div className="mt-1.5 font-medium text-[var(--ink)] leading-snug">{study.role}</div>
               </div>
               {study.scope && (
                 <div>
-                  <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <div className="text-xs font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">
                     Scope
                   </div>
                   <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.scope}</div>
@@ -307,7 +307,7 @@ export default function CaseStudyPage({
               )}
               {study.users && (
                 <div>
-                  <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <div className="text-xs font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">
                     Users
                   </div>
                   <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.users}</div>
@@ -315,41 +315,41 @@ export default function CaseStudyPage({
               )}
               {study.team && (
                 <div>
-                  <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                  <div className="text-xs font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">
                     Team
                   </div>
                   <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.team}</div>
                 </div>
               )}
               <div>
-                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                <div className="text-xs font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">
                   Tools
                 </div>
                 <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.tools}</div>
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-2 min-[821px]:grid-cols-4 gap-6 pt-6 border-t border-[var(--line)] text-sm">
+            <div className="grid grid-cols-2 min-[821px]:grid-cols-4 gap-6 pt-6 border-t border-[var(--line)] text-[15px] sm:text-base">
               <div>
-                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                <div className="text-xs font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">
                   Client / Industry
                 </div>
                 <div className="mt-1.5 font-medium text-[var(--ink)] leading-snug">{study.client}</div>
               </div>
               <div>
-                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                <div className="text-xs font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">
                   My Role
                 </div>
                 <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.role}</div>
               </div>
               <div>
-                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                <div className="text-xs font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">
                   Main Tools
                 </div>
                 <div className="mt-1.5 text-[var(--ink)]/90 leading-snug">{study.tools}</div>
               </div>
               <div>
-                <div className="text-[9px] font-mono-label uppercase tracking-[0.12em] text-[var(--muted)]">
+                <div className="text-xs font-mono-label uppercase tracking-[0.1em] text-[var(--muted)]">
                   Completion
                 </div>
                 <div className="mt-1.5 text-[var(--ink)]/90 tabular-nums leading-snug">{study.year}</div>
@@ -357,15 +357,15 @@ export default function CaseStudyPage({
             </div>
           )}
 
-          {/* Primary External Links (Figma / PRD / Medium / Live Site / Video) */}
-          {(study.figmaUrl || study.liveUrl || study.videoUrl) && (
+          {/* Primary External Links (Figma / PRD / Medium / Live Site) */}
+          {(study.figmaUrl || study.liveUrl) && (
             <div className="flex flex-wrap items-center gap-3 pt-2">
               {study.figmaUrl && (
                 <a
                   href={study.figmaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-2.5 text-[10px] font-mono-label font-medium uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-3 text-xs sm:text-[13px] font-mono-label font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
                 >
                   <span>{study.figmaLabel || 'Open Figma File'}</span>
                   <ArrowUpRight className="w-4 h-4 text-current" />
@@ -376,21 +376,10 @@ export default function CaseStudyPage({
                   href={study.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] px-4 py-2.5 text-[10px] font-mono-label uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] px-5 py-3 text-xs sm:text-[13px] font-mono-label uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
                 >
                   <span>{study.liveLabel || 'Live Project'}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" />
-                </a>
-              )}
-              {study.videoUrl && (
-                <a
-                  href={study.videoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] px-4 py-2.5 text-[10px] font-mono-label uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
-                >
-                  <PlayCircle className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  <span>Case Video</span>
+                  <ArrowUpRight className="w-4 h-4 text-[var(--accent)]" />
                 </a>
               )}
             </div>
@@ -441,7 +430,7 @@ export default function CaseStudyPage({
         {/* Sticky In-Page Chapter Sub-Navigation (separate from SiteNavbar) */}
         {sections.length > 0 && (
           <div className="sticky top-[64px] min-[821px]:top-[78px] z-20 -mx-2 px-2 py-3 bg-[var(--header-bg)] backdrop-blur-lg border-y border-[var(--line)]">
-            <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Case study chapters">
+            <nav className="flex items-center gap-2 overflow-x-auto no-scrollbar" aria-label="Case study chapters">
               {sections.map((sec, idx) => {
                 const isActive = activeSectionId === sec.id;
                 return (
@@ -449,13 +438,13 @@ export default function CaseStudyPage({
                     key={sec.id}
                     type="button"
                     onClick={() => scrollToChapter(sec.id)}
-                    className={`px-3.5 py-1.5 rounded-full font-mono-label text-[10px] uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`px-4 py-2 rounded-full font-mono-label text-xs uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       isActive
                         ? 'bg-[var(--paper-2)] text-[var(--accent)] border border-[var(--border-h)] font-medium'
                         : 'text-[var(--muted)] hover:text-[var(--ink)] border border-transparent'
                     }`}
                   >
-                    <span className="mr-1.5 opacity-60 tabular-nums">0{idx + 1}</span>
+                    <span className="mr-1.5 opacity-70 tabular-nums">0{idx + 1}</span>
                     {sec.label}
                   </button>
                 );
@@ -499,14 +488,14 @@ export default function CaseStudyPage({
                             } object-contain transition-transform duration-500 group-hover:scale-[1.015]`}
                             referrerPolicy="no-referrer"
                           />
-                          <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                          <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                             <ZoomIn className="w-4 h-4" />
                           </span>
                         </button>
                         {(img.caption || isGif) && (
-                          <figcaption className="px-4 py-3 border-t border-[var(--line)] text-xs text-[var(--muted)] leading-relaxed flex flex-wrap items-baseline gap-x-2">
+                          <figcaption className="px-4 py-3.5 border-t border-[var(--line)] text-sm text-[var(--muted)] leading-relaxed flex flex-wrap items-baseline gap-x-2">
                             {isGif && (
-                              <span className="font-mono-label text-[9px] uppercase tracking-[0.08em] text-[var(--accent)]">
+                              <span className="font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--accent)]">
                                 Motion GIF
                               </span>
                             )}
@@ -532,7 +521,7 @@ export default function CaseStudyPage({
                   id={`case-chapter-${block.id}`}
                   className="pt-10 mt-10 first:mt-0 first:pt-2 border-t first:border-t-0 border-[var(--line)] scroll-mt-40 flex flex-wrap items-center justify-between gap-3"
                 >
-                  <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--accent)] tabular-nums">
+                  <p className="font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.12em] text-[var(--accent)] tabular-nums">
                     0{secNumber} / {block.label}
                   </p>
                   {block.id === 'deep-dive' && accordionTitles.length > 0 && (
@@ -546,7 +535,7 @@ export default function CaseStudyPage({
                         });
                         setOpenAccordions(updated);
                       }}
-                      className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
+                      className="py-1 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       {allAccordionsOpen ? 'Collapse All Sections' : 'Expand All Sections'}
                     </button>
@@ -559,14 +548,14 @@ export default function CaseStudyPage({
               return (
                 <div
                   key={entry.key}
-                  className="rounded-2xl border border-[var(--line)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] p-5 sm:p-6 max-w-[72ch] space-y-2"
+                  className="rounded-2xl border border-[var(--line)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] p-6 max-w-[68ch] space-y-2"
                 >
                   {block.label && (
-                    <p className="font-mono-label text-[9px] uppercase tracking-[0.12em] text-[var(--accent)]">
+                    <p className="font-mono-label text-xs uppercase tracking-[0.1em] text-[var(--accent)]">
                       {block.label}
                     </p>
                   )}
-                  <p className="text-[15px] sm:text-base text-[var(--ink)] leading-[1.75] font-medium">
+                  <p className="text-base sm:text-[17px] text-[var(--ink)] leading-[1.75] font-medium">
                     <RichRuns runs={block.runs} />
                   </p>
                 </div>
@@ -578,7 +567,7 @@ export default function CaseStudyPage({
               return (
                 <div
                   key={entry.key}
-                  className="rounded-2xl border border-[var(--line)] hover:border-[var(--border-h)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] overflow-hidden transition-colors max-w-[82ch]"
+                  className="rounded-2xl border border-[var(--line)] hover:border-[var(--border-h)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] overflow-hidden transition-colors max-w-[78ch]"
                 >
                   <button
                     type="button"
@@ -586,33 +575,33 @@ export default function CaseStudyPage({
                     onClick={() =>
                       setOpenAccordions((prev) => ({ ...prev, [block.title]: !prev[block.title] }))
                     }
-                    className="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-start justify-between gap-4 text-left cursor-pointer"
+                    className="w-full px-6 py-5 flex items-start justify-between gap-4 text-left cursor-pointer"
                   >
-                    <div className="space-y-1">
-                      <span className="block font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-[var(--ink)]">
+                    <div className="space-y-1.5">
+                      <span className="block font-display text-xl sm:text-[22px] font-bold tracking-[-0.02em] leading-[1.2] text-[var(--ink)]">
                         {block.title}
                       </span>
                       {block.summary && (
-                        <span className="block text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+                        <span className="block text-sm sm:text-[15px] text-[var(--muted)] leading-relaxed">
                           {block.summary}
                         </span>
                       )}
                     </div>
                     <ChevronDown
-                      className={`w-5 h-5 text-[var(--accent)] shrink-0 mt-0.5 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-[var(--accent)] shrink-0 mt-1 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-6 pt-4 sm:px-6 border-t border-[var(--line)] space-y-4">
+                    <div className="px-6 pb-6 pt-5 border-t border-[var(--line)] space-y-4">
                       {block.blocks.map((nested, nIdx) => {
                         if (nested.type === 'p') {
                           return (
                             <p
                               key={`${entry.key}-p-${nIdx}`}
-                              className="text-[15px] sm:text-base text-[var(--muted)] leading-[1.8]"
+                              className="text-base sm:text-[17px] text-[var(--muted)] leading-[1.8]"
                             >
                               <RichRuns runs={nested.runs} />
                             </p>
@@ -622,14 +611,14 @@ export default function CaseStudyPage({
                           return (
                             <div
                               key={`${entry.key}-c-${nIdx}`}
-                              className="rounded-xl border border-[var(--line)] bg-[#0d111a] p-4 sm:p-5 space-y-1.5"
+                              className="rounded-xl border border-[var(--line)] bg-[#0d111a] p-5 space-y-2"
                             >
                               {nested.label && (
-                                <p className="font-mono-label text-[9px] uppercase tracking-[0.12em] text-[var(--accent)]">
+                                <p className="font-mono-label text-xs uppercase tracking-[0.1em] text-[var(--accent)]">
                                   {nested.label}
                                 </p>
                               )}
-                              <p className="text-[15px] sm:text-base text-[var(--ink)] leading-[1.7] font-medium">
+                              <p className="text-base sm:text-[17px] text-[var(--ink)] leading-[1.7] font-medium">
                                 <RichRuns runs={nested.runs} />
                               </p>
                             </div>
@@ -637,11 +626,11 @@ export default function CaseStudyPage({
                         }
                         if (nested.type === 'list') {
                           return nested.ordered ? (
-                            <ol key={`${entry.key}-ol-${nIdx}`} className="space-y-2.5 pl-1">
+                            <ol key={`${entry.key}-ol-${nIdx}`} className="space-y-3 pl-1">
                               {nested.items.map((itemRuns, itemIdx) => (
                                 <li
                                   key={itemIdx}
-                                  className="flex items-start gap-3 text-[15px] sm:text-base text-[var(--muted)] leading-[1.75]"
+                                  className="flex items-start gap-3 text-base sm:text-[17px] text-[var(--muted)] leading-[1.75]"
                                 >
                                   <span className="font-mono-label text-xs text-[var(--accent)] pt-1.5 shrink-0 tabular-nums">
                                     {String(itemIdx + 1).padStart(2, '0')}
@@ -653,11 +642,11 @@ export default function CaseStudyPage({
                               ))}
                             </ol>
                           ) : (
-                            <ul key={`${entry.key}-ul-${nIdx}`} className="space-y-2.5 pl-1">
+                            <ul key={`${entry.key}-ul-${nIdx}`} className="space-y-3 pl-1">
                               {nested.items.map((itemRuns, itemIdx) => (
                                 <li
                                   key={itemIdx}
-                                  className="flex items-start gap-2.5 text-[15px] sm:text-base text-[var(--muted)] leading-[1.75]"
+                                  className="flex items-start gap-2.5 text-base sm:text-[17px] text-[var(--muted)] leading-[1.75]"
                                 >
                                   <span className="text-[var(--accent)] font-bold pt-0.5 shrink-0" aria-hidden="true">
                                     ·
@@ -688,12 +677,12 @@ export default function CaseStudyPage({
                                   className="w-full max-h-[560px] rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.015]"
                                   referrerPolicy="no-referrer"
                                 />
-                                <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                                   <ZoomIn className="w-4 h-4" />
                                 </span>
                               </button>
                               {nested.caption && (
-                                <figcaption className="px-4 py-3 border-t border-[var(--line)] text-xs text-[var(--muted)] leading-relaxed">
+                                <figcaption className="px-4 py-3.5 border-t border-[var(--line)] text-sm text-[var(--muted)] leading-relaxed">
                                   {nested.caption}
                                 </figcaption>
                               )}
@@ -712,7 +701,7 @@ export default function CaseStudyPage({
               return (
                 <h2
                   key={entry.key}
-                  className="font-display text-2xl sm:text-4xl font-bold tracking-[-0.035em] leading-[1.12] text-[var(--ink)] max-w-3xl text-balance"
+                  className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] leading-[1.12] text-[var(--ink)] max-w-3xl text-balance"
                 >
                   <RichRuns runs={block.runs} />
                 </h2>
@@ -723,7 +712,7 @@ export default function CaseStudyPage({
               return (
                 <h3
                   key={entry.key}
-                  className="pt-4 font-display text-xl sm:text-2xl font-bold tracking-[-0.025em] leading-[1.2] text-[var(--ink)] max-w-3xl text-balance"
+                  className="pt-4 font-display text-2xl sm:text-[30px] font-bold tracking-[-0.025em] leading-[1.18] text-[var(--ink)] max-w-3xl text-balance"
                 >
                   <RichRuns runs={block.runs} />
                 </h3>
@@ -734,7 +723,7 @@ export default function CaseStudyPage({
               return (
                 <h4
                   key={entry.key}
-                  className="pt-2 font-display text-lg font-bold tracking-[-0.02em] text-[var(--ink)] max-w-3xl"
+                  className="pt-2 font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] leading-[1.24] text-[var(--ink)] max-w-3xl"
                 >
                   <RichRuns runs={block.runs} />
                 </h4>
@@ -745,7 +734,7 @@ export default function CaseStudyPage({
               return (
                 <h5
                   key={entry.key}
-                  className="pt-1 font-display text-base font-semibold text-[var(--ink)] max-w-3xl"
+                  className="pt-1 font-display text-lg font-semibold text-[var(--ink)] max-w-3xl"
                 >
                   <RichRuns runs={block.runs} />
                 </h5>
@@ -756,7 +745,7 @@ export default function CaseStudyPage({
               return (
                 <p
                   key={entry.key}
-                  className="text-[15px] sm:text-base text-[var(--muted)] leading-[1.8] max-w-[72ch]"
+                  className="text-base sm:text-[17px] text-[var(--muted)] leading-[1.8] max-w-[68ch]"
                 >
                   <RichRuns runs={block.runs} />
                 </p>
@@ -766,11 +755,11 @@ export default function CaseStudyPage({
             if (block.type === 'list') {
               if (block.ordered) {
                 return (
-                  <ol key={entry.key} className="space-y-3 max-w-[72ch] pl-1">
+                  <ol key={entry.key} className="space-y-3.5 max-w-[68ch] pl-1">
                     {block.items.map((itemRuns, itemIdx) => (
                       <li
                         key={itemIdx}
-                        className="flex items-start gap-3 text-[15px] sm:text-base text-[var(--muted)] leading-[1.75]"
+                        className="flex items-start gap-3 text-base sm:text-[17px] text-[var(--muted)] leading-[1.75]"
                       >
                         <span className="font-mono-label text-xs text-[var(--accent)] pt-1.5 shrink-0 tabular-nums">
                           {String(itemIdx + 1).padStart(2, '0')}
@@ -785,11 +774,11 @@ export default function CaseStudyPage({
               }
 
               return (
-                <ul key={entry.key} className="space-y-2.5 max-w-[72ch] pl-1">
+                <ul key={entry.key} className="space-y-3 max-w-[68ch] pl-1">
                   {block.items.map((itemRuns, itemIdx) => (
                     <li
                       key={itemIdx}
-                      className="flex items-start gap-2.5 text-[15px] sm:text-base text-[var(--muted)] leading-[1.75]"
+                      className="flex items-start gap-2.5 text-base sm:text-[17px] text-[var(--muted)] leading-[1.75]"
                     >
                       <span className="text-[var(--accent)] font-bold pt-0.5 shrink-0" aria-hidden="true">
                         ·
@@ -809,18 +798,18 @@ export default function CaseStudyPage({
                   key={entry.key}
                   className="my-8 rounded-2xl border border-[var(--line)] bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] overflow-hidden"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-[var(--line)] bg-[#0d111a]">
-                    <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--ink)] font-medium">
+                  <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--line)] bg-[#0d111a]">
+                    <span className="font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--ink)] font-medium">
                       {block.title}
                     </span>
                     <a
                       href={block.fallbackUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--accent)] hover:underline whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--accent)] hover:underline whitespace-nowrap"
                     >
                       <span>Open Fullscreen in Figma</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-4 h-4" />
                     </a>
                   </div>
                   <div className="p-2.5 sm:p-3.5 bg-[#0d111a]">
@@ -850,7 +839,7 @@ export default function CaseStudyPage({
                 href={study.figmaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-2.5 text-[10px] font-mono-label font-medium uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-3 text-xs sm:text-[13px] font-mono-label font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
               >
                 <span>{study.figmaLabel || 'Open Figma File'}</span>
                 <ArrowUpRight className="w-4 h-4 text-current" />
@@ -861,10 +850,10 @@ export default function CaseStudyPage({
                 href={study.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] px-4 py-2.5 text-[10px] font-mono-label uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] px-5 py-3 text-xs sm:text-[13px] font-mono-label uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
               >
                 <span>{study.liveLabel || 'Live Project'}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--accent)]" />
               </a>
             )}
           </div>
@@ -874,9 +863,9 @@ export default function CaseStudyPage({
               <button
                 type="button"
                 onClick={() => onSelectCase(prevStudy)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--paper-2)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)] text-[10px] font-mono-label uppercase tracking-[0.08em] text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--paper-2)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)] text-xs sm:text-[13px] font-mono-label uppercase tracking-[0.08em] text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-4 h-4" />
                 <span>{prevStudy.ticketTitle}</span>
               </button>
             )}
@@ -884,10 +873,10 @@ export default function CaseStudyPage({
               <button
                 type="button"
                 onClick={() => onSelectCase(nextStudy)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--paper-2)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)] text-[10px] font-mono-label uppercase tracking-[0.08em] text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--paper-2)] hover:bg-[var(--cta-bg)] hover:text-[var(--cta-fg)] text-xs sm:text-[13px] font-mono-label uppercase tracking-[0.08em] text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>{nextStudy.ticketTitle}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -910,17 +899,17 @@ export default function CaseStudyPage({
               className="relative w-full max-w-5xl flex flex-col items-center gap-4"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="w-full flex items-center justify-between text-white/80 font-mono-label text-[11px] uppercase tracking-[0.12em]">
+              <div className="w-full flex items-center justify-between text-white/85 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.12em]">
                 <span className="tabular-nums">
                   {String(lightboxIdx + 1).padStart(2, '0')} / {String(allLightboxImages.length).padStart(2, '0')}
                 </span>
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(null)}
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer"
                   aria-label="Close image preview"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
@@ -931,10 +920,10 @@ export default function CaseStudyPage({
                     onClick={() =>
                       setLightboxIdx((lightboxIdx - 1 + allLightboxImages.length) % allLightboxImages.length)
                     }
-                    className="absolute left-2 sm:-left-12 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/60 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer"
+                    className="absolute left-2 sm:-left-12 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/60 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer"
                     aria-label="Previous image"
                   >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-5 h-5" />
                   </button>
                 )}
 
@@ -949,16 +938,16 @@ export default function CaseStudyPage({
                   <button
                     type="button"
                     onClick={() => setLightboxIdx((lightboxIdx + 1) % allLightboxImages.length)}
-                    className="absolute right-2 sm:-right-12 z-10 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/60 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer"
+                    className="absolute right-2 sm:-right-12 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/60 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer"
                     aria-label="Next image"
                   >
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-5 h-5" />
                   </button>
                 )}
               </div>
 
               {activeLightboxItem.caption && (
-                <p className="text-center text-sm text-white/85 max-w-2xl leading-relaxed">
+                <p className="text-center text-base text-white/90 max-w-2xl leading-relaxed">
                   {activeLightboxItem.caption}
                 </p>
               )}

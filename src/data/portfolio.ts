@@ -39,7 +39,6 @@ export interface CaseStudy {
   figmaLabel?: string;
   liveUrl?: string;
   liveLabel?: string;
-  videoUrl?: string;
   summary: string;
   highlights: { label: string; value: string; detail?: string; compactValue?: string }[];
   problem: string;
@@ -223,7 +222,6 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     figmaLabel: 'Open Kiosk UI Figma File',
     liveUrl: 'https://yingdesign.medium.com/kiosk-user-interface-ui-design-notes-for-ya-4b58a03240bb',
     liveLabel: 'Kiosk UI Notes on Medium',
-    videoUrl: 'https://shorturl.at/swS3M',
     summary:
       'As the sole designer revamping Drinkfill’s beverage-dispensing kiosk from scratch within QT software and hardware engineering constraints, streamlined product selection, customization, payment, and physical dispensing cues—resulting in an 11% increase in purchasing conversion.',
     highlights: [
@@ -1005,5 +1003,4 @@ export const SOCIAL_LINKS = [
   { label: 'Dribbble', url: 'https://dribbble.com/yinglaidesign' },
   { label: 'Medium', url: 'https://medium.com/@yingdesign' },
   { label: 'CodePen', url: 'https://codepen.io/linedesign' },
-  { label: 'Case Study Video', url: 'https://shorturl.at/swS3M' },
 ];

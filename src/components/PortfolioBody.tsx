@@ -19,6 +19,68 @@ interface PortfolioBodyProps {
 
 const EASE_EXPO = [0.16, 1, 0.3, 1] as const;
 
+function PlayPlatformIcon({ id }: { id: string }) {
+  switch (id) {
+    case 'behance':
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+          <path
+            d="M3.5 7.5h4.4a2.3 2.3 0 0 1 0 4.6H3.5V7.5Zm0 4.6h4.8a2.5 2.5 0 0 1 0 5H3.5v-5Z"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M15.2 7.5h4.2M20.6 13.8a3.2 3.2 0 1 0-.9 2.4m.9-2.4h-6.2"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case 'dribbble':
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" />
+          <path
+            d="M8.56 3.69c4.34 5.55 6.84 10.65 8.15 16.53M20.9 10.9c-5.6-.35-10.6.75-15.45 4.2M3.3 10.7c4.95.05 9.65-1.15 13.7-4.4"
+            stroke="currentColor"
+            strokeWidth="1.65"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case 'codepen':
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+          <polygon
+            points="12 2.5 21 8.5 21 15.5 12 21.5 3 15.5 3 8.5"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12 21.5v-6M21 8.5l-9 6-9-6M3 15.5l9-6 9 6M12 2.5v6"
+            stroke="currentColor"
+            strokeWidth="1.65"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case 'medium':
+    default:
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
+          <circle cx="6.2" cy="12" r="4.2" />
+          <ellipse cx="14.5" cy="12" rx="2.3" ry="4" />
+          <ellipse cx="19.6" cy="12" rx="1" ry="3.6" />
+        </svg>
+      );
+  }
+}
+
 export default function PortfolioBody({ onSelectCase, onReplayIntro }: PortfolioBodyProps) {
   const [copied, setCopied] = useState(false);
 
@@ -58,13 +120,13 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
             <button
               type="button"
               onClick={onReplayIntro}
-              className="inline-flex items-center gap-2 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 py-1 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.12em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
               <span aria-hidden="true">↑</span>
               <span>Return to Studio Showcase</span>
             </button>
 
-            <div className="flex flex-wrap items-center gap-3 font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+            <div className="flex flex-wrap items-center gap-3 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.1em] text-[var(--muted)]">
               <span className="text-[var(--accent)] font-medium">00 / Overview</span>
               <span aria-hidden="true">·</span>
               <span className="text-[var(--ink)] font-medium">Open to Full-Time &amp; Fractional Product Design</span>
@@ -73,38 +135,38 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
             </div>
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-              <h1 className="font-display text-[clamp(2.2rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.045em] text-[var(--ink)] max-w-3xl text-balance">
+              <h1 className="font-display text-[clamp(2.5rem,5.2vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--ink)] max-w-3xl text-balance">
                 Architectural decisions &amp; verified{' '}
                 <em className="not-italic text-[var(--accent)]">product impact.</em>
               </h1>
 
               {/* Instant Recruiter Actions */}
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <a
                   href="#work"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-3 font-mono-label text-[10px] font-medium uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-6 py-3.5 font-mono-label text-xs sm:text-[13px] font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
                 >
                   <span>Explore Cases</span>
-                  <ArrowDown className="w-3.5 h-3.5 text-current" />
+                  <ArrowDown className="w-4 h-4 text-current" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/yinglaidesign"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] hover:bg-[var(--paper-2)] border border-[var(--line)] px-4 py-3 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--ink)] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] hover:bg-[var(--paper-2)] border border-[var(--line)] px-5 py-3.5 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
                 >
                   <span>LinkedIn</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  <ArrowUpRight className="w-4 h-4 text-[var(--accent)]" />
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-transparent hover:bg-[var(--paper-2)] border border-[var(--line)] px-4 py-3 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-transparent hover:bg-[var(--paper-2)] border border-[var(--line)] px-5 py-3.5 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {copied ? (
-                    <Check className="w-3.5 h-3.5 text-[var(--proof)]" />
+                    <Check className="w-4 h-4 text-[var(--proof)]" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 text-[var(--muted)]" />
+                    <Copy className="w-4 h-4 text-[var(--muted)]" />
                   )}
                   <span>{copied ? 'Email Copied' : 'Copy Email'}</span>
                 </button>
@@ -120,26 +182,26 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
             className="relative z-10 mt-12 pt-8 border-t border-[var(--line)] grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8"
           >
             <div>
-              <div className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--proof)] tabular-nums">
+              <div className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--proof)] tabular-nums">
                 40% Efficiency Lift
               </div>
-              <div className="mt-1 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">
+              <div className="mt-1.5 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--muted)]">
                 UpMeals OS · B2B SaaS · 40+ Issues Found
               </div>
             </div>
             <div>
-              <div className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--proof)] tabular-nums">
+              <div className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--proof)] tabular-nums">
                 +11% Purchase Lift
               </div>
-              <div className="mt-1 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">
+              <div className="mt-1.5 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--muted)]">
                 Drinkfill · Connected Beverage Kiosk
               </div>
             </div>
             <div>
-              <div className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[var(--proof)] tabular-nums">
+              <div className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--proof)] tabular-nums">
                 90.31% SUS Score
               </div>
-              <div className="mt-1 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">
+              <div className="mt-1.5 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--muted)]">
                 Neesh · 0→1 App Store Launch (25 User Tests)
               </div>
             </div>
@@ -150,14 +212,14 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
         <section id="work" className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]">
           <div className="flex flex-col min-[821px]:flex-row min-[821px]:items-end justify-between gap-4 mb-12">
             <div>
-              <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+              <p className="font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 01 / Selected Product Work · 01 — 08
               </p>
-              <h2 className="mt-2 font-display text-[clamp(32px,5vw,60px)] font-bold tracking-[-0.045em] leading-[0.95] text-[var(--ink)]">
+              <h2 className="mt-2 font-display text-[clamp(2.25rem,5vw,4rem)] font-bold tracking-[-0.04em] leading-[1.02] text-[var(--ink)]">
                 Selected Case Studies
               </h2>
             </div>
-            <p className="text-sm text-[var(--muted)] max-w-md leading-relaxed">
+            <p className="text-base sm:text-[17px] text-[var(--muted)] max-w-md leading-[1.7]">
               Full step-by-step case breakdowns across enterprise B2B SaaS, connected kiosk hardware, iOS 0→1 launch,
               spatial AR, FinTech, EdTech, and responsive web systems.
             </p>
@@ -200,7 +262,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
 
                     <div className="lg:col-span-6 flex flex-col justify-between space-y-5 py-1">
                       <div className="space-y-4">
-                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">
+                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--muted)]">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="text-[var(--accent)] font-medium tabular-nums">{study.index}</span>
                             <span aria-hidden="true">·</span>
@@ -212,28 +274,28 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                         </div>
 
                         <div>
-                          <h3 className="font-display text-2xl sm:text-[30px] font-bold tracking-[-0.04em] leading-[1.08] text-[var(--ink)] text-balance">
+                          <h3 className="font-display text-2xl sm:text-[32px] font-bold tracking-[-0.035em] leading-[1.12] text-[var(--ink)] text-balance">
                             {study.title}
                           </h3>
-                          <p className="mt-1.5 text-[11px] font-mono-label text-[var(--muted)]">{study.role}</p>
+                          <p className="mt-2 text-xs sm:text-[13px] font-mono-label text-[var(--muted)]">{study.role}</p>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-3 pt-2 border-t border-[var(--line)] text-sm leading-relaxed">
+                        <div className="grid grid-cols-1 gap-3.5 pt-3 border-t border-[var(--line)] text-[15px] sm:text-base leading-[1.65]">
                           <div>
-                            <span className="font-mono-label text-[9px] uppercase tracking-[0.12em] text-[var(--muted)] block mb-0.5">
+                            <span className="font-mono-label text-xs uppercase tracking-[0.1em] text-[var(--muted)] block mb-1">
                               Problem
                             </span>
                             <p className="text-[var(--muted)] line-clamp-2">{study.problem}</p>
                           </div>
                           <div>
-                            <span className="font-mono-label text-[9px] uppercase tracking-[0.12em] text-[var(--accent)] block mb-0.5">
+                            <span className="font-mono-label text-xs uppercase tracking-[0.1em] text-[var(--accent)] block mb-1">
                               Key Decision
                             </span>
                             <p className="text-[var(--ink)] line-clamp-2">{study.solution[0]}</p>
                           </div>
                         </div>
 
-                        <div className="pt-1 flex flex-wrap gap-x-5 gap-y-2 text-[11px] font-mono-label font-medium text-[var(--proof)] tabular-nums">
+                        <div className="pt-1 flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-[13px] font-mono-label font-medium text-[var(--proof)] tabular-nums">
                           {study.highlights.map((h) => (
                             <span key={h.label}>{h.compactValue || h.value}</span>
                           ))}
@@ -244,10 +306,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                         <button
                           type="button"
                           onClick={() => onSelectCase(study)}
-                          className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-2.5 font-mono-label text-[10px] font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-3 font-mono-label text-xs sm:text-[13px] font-medium uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap"
                         >
                           <span>Read Case Study</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-current" />
+                          <ArrowUpRight className="w-4 h-4 text-current" />
                         </button>
 
                         {study.figmaUrl && (
@@ -255,10 +317,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                             href={study.figmaUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] px-4 py-2.5 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] px-4 py-3 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
                           >
                             <span>Figma</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-[var(--muted)]" />
+                            <ArrowUpRight className="w-4 h-4 text-[var(--muted)]" />
                           </a>
                         )}
 
@@ -267,22 +329,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                             href={study.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] px-4 py-2.5 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] px-4 py-3 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
                           >
                             <span>{study.liveLabel || 'Live Site'}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-[var(--muted)]" />
-                          </a>
-                        )}
-
-                        {study.videoUrl && (
-                          <a
-                            href={study.videoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-2 py-2 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--accent)] hover:underline whitespace-nowrap"
-                          >
-                            <span>Video</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
+                            <ArrowUpRight className="w-4 h-4 text-[var(--muted)]" />
                           </a>
                         )}
                       </div>
@@ -314,7 +364,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                       />
                     </button>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--muted)]">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[var(--accent)] font-medium tabular-nums">{study.index}</span>
                         <span aria-hidden="true">·</span>
@@ -325,14 +375,16 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                       <span className="tabular-nums">{study.year}</span>
                     </div>
 
-                    <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold tracking-[-0.035em] leading-[1.12] text-[var(--ink)] text-balance">
+                    <h3 className="mt-2.5 font-display text-2xl sm:text-[26px] font-bold tracking-[-0.03em] leading-[1.15] text-[var(--ink)] text-balance">
                       {study.title}
                     </h3>
-                    <p className="mt-1 font-mono-label text-[10px] text-[var(--muted)]">{study.role}</p>
+                    <p className="mt-1.5 font-mono-label text-xs sm:text-[13px] text-[var(--muted)]">{study.role}</p>
 
-                    <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed line-clamp-3">{study.summary}</p>
+                    <p className="mt-3.5 text-[15px] sm:text-base text-[var(--muted)] leading-[1.65] line-clamp-3">
+                      {study.summary}
+                    </p>
 
-                    <div className="mt-4 pt-3 border-t border-[var(--line)] flex flex-wrap gap-x-4 gap-y-1.5 text-[10px] font-mono-label font-medium text-[var(--proof)] tabular-nums">
+                    <div className="mt-4 pt-3.5 border-t border-[var(--line)] flex flex-wrap gap-x-4 gap-y-2 text-xs sm:text-[13px] font-mono-label font-medium text-[var(--proof)] tabular-nums">
                       {study.highlights.map((h) => (
                         <span key={h.label}>{h.compactValue || h.value}</span>
                       ))}
@@ -343,10 +395,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                     <button
                       type="button"
                       onClick={() => onSelectCase(study)}
-                      className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-4 py-2 font-mono-label text-[10px] font-medium uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-2.5 font-mono-label text-xs sm:text-[13px] font-medium uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <span>Read Case Study</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-current" />
+                      <ArrowUpRight className="w-4 h-4 text-current" />
                     </button>
 
                     {study.figmaUrl && (
@@ -354,10 +406,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                         href={study.figmaUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] px-3.5 py-2 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--paper-2)] hover:bg-[var(--surface)] border border-[var(--line)] px-4 py-2.5 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
                       >
                         <span>Figma</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[var(--muted)]" />
+                        <ArrowUpRight className="w-4 h-4 text-[var(--muted)]" />
                       </a>
                     )}
 
@@ -366,10 +418,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                         href={study.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--accent)] hover:underline whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 py-2 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--accent)] hover:underline whitespace-nowrap"
                       >
                         <span>{study.liveLabel || 'Live Site'}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                        <ArrowUpRight className="w-4 h-4" />
                       </a>
                     )}
                   </div>
@@ -383,14 +435,14 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
         <section id="play" className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]">
           <div className="flex flex-col min-[821px]:flex-row min-[821px]:items-end justify-between gap-4 mb-12">
             <div>
-              <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+              <p className="font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 02 / Visual Experiments &amp; Writing
               </p>
-              <h2 className="mt-2 font-display text-[clamp(32px,5vw,60px)] font-bold tracking-[-0.045em] leading-[0.95] text-[var(--ink)]">
+              <h2 className="mt-2 font-display text-[clamp(2.25rem,5vw,4rem)] font-bold tracking-[-0.04em] leading-[1.02] text-[var(--ink)]">
                 A little room to <em className="not-italic text-[var(--accent)]">play.</em>
               </h2>
             </div>
-            <p className="text-sm text-[var(--muted)] max-w-md leading-relaxed">
+            <p className="text-base sm:text-[17px] text-[var(--muted)] max-w-md leading-[1.7]">
               Side explorations outside enterprise constraints—graphic design systems, 2D motion, CodePen sketches,
               and UX essays.
             </p>
@@ -416,17 +468,17 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
               </div>
               <div className="flex items-end justify-between gap-4">
                 <div>
-                  <div className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--muted)]">
+                  <div className="font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--muted)]">
                     {PLAY_ITEMS[0].category}
                   </div>
-                  <h3 className="mt-1.5 font-display text-xl font-bold tracking-[-0.03em] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                  <h3 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.03em] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
                     {PLAY_ITEMS[0].title}
                   </h3>
-                  <p className="mt-2 text-sm text-[var(--muted)] max-w-lg leading-relaxed">
+                  <p className="mt-2 text-[15px] sm:text-base text-[var(--muted)] max-w-lg leading-[1.65]">
                     {PLAY_ITEMS[0].description}
                   </p>
                 </div>
-                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--paper-2)] text-[var(--ink)] group-hover:bg-[var(--cta-bg)] group-hover:text-[var(--cta-fg)] transition-colors shrink-0">
+                <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--paper-2)] text-[var(--ink)] group-hover:bg-[var(--cta-bg)] group-hover:text-[var(--cta-fg)] transition-colors shrink-0">
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
               </div>
@@ -443,18 +495,23 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                   whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.65, delay: idx * 0.08, ease: EASE_EXPO }}
-                  className="group flex items-center justify-between gap-4 rounded-xl bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] border border-[var(--line)] p-5 hover:border-[var(--border-h)] transition-colors"
+                  className="group flex items-start justify-between gap-4 rounded-xl bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] border border-[var(--line)] p-5 hover:border-[var(--border-h)] transition-colors"
                 >
-                  <div className="space-y-1">
-                    <div className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[var(--accent)]">
-                      {item.category}
+                  <div className="flex items-start gap-4 min-w-0">
+                    <span className="w-11 h-11 rounded-xl border border-[var(--line)] group-hover:border-[var(--border-h)] bg-[#0d111a] flex items-center justify-center shrink-0 text-[var(--accent)] transition-colors mt-0.5">
+                      <PlayPlatformIcon id={item.id} />
+                    </span>
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--accent)]">
+                        {item.category}
+                      </div>
+                      <h3 className="font-display text-lg sm:text-xl font-bold tracking-[-0.025em] leading-[1.2] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm sm:text-[15px] text-[var(--muted)] leading-[1.6]">{item.description}</p>
                     </div>
-                    <h3 className="font-display text-lg font-bold tracking-[-0.03em] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-[var(--muted)] leading-relaxed">{item.description}</p>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </motion.a>
               ))}
             </div>
@@ -471,13 +528,13 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
               transition={{ duration: 0.75, ease: EASE_EXPO }}
               className="lg:col-span-5 space-y-6"
             >
-              <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
+              <p className="font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.14em] text-[var(--accent)]">
                 03 / Behind the Work
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.045em] leading-[1.02] text-[var(--ink)] text-balance">
+              <h2 className="font-display text-3xl sm:text-[40px] font-bold tracking-[-0.035em] leading-[1.08] text-[var(--ink)] text-balance">
                 Great design isn’t just aesthetics; it’s empathy, sharp prioritization, and shipped impact.
               </h2>
-              <div className="space-y-4 text-[15px] text-[var(--muted)] leading-[1.75]">
+              <div className="space-y-4 text-base sm:text-[17px] text-[var(--muted)] leading-[1.75]">
                 <p>
                   Originally raised in Taiwan, I now call Vancouver home—with design sensibilities shaped by
                   European exchange adventures and over six years shipping B2B SaaS, connected IoT kiosks, and
@@ -490,13 +547,13 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[var(--line)] space-y-3">
-                <p className="font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]">
+              <div className="pt-4 border-t border-[var(--line)] space-y-3.5">
+                <p className="font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.12em] text-[var(--accent)]">
                   Workflow &amp; Eligibility
                 </p>
-                <div className="space-y-2.5 text-xs">
+                <div className="space-y-3 text-sm sm:text-[15px]">
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
-                    <span className="sm:col-span-4 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--muted)]">
+                    <span className="sm:col-span-4 font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--muted)] pt-0.5">
                       Craft &amp; Systems
                     </span>
                     <span className="sm:col-span-8 text-[var(--ink)] font-medium leading-relaxed">
@@ -504,7 +561,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
-                    <span className="sm:col-span-4 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--muted)]">
+                    <span className="sm:col-span-4 font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--muted)] pt-0.5">
                       AI &amp; Code
                     </span>
                     <span className="sm:col-span-8 text-[var(--ink)] font-medium leading-relaxed">
@@ -512,7 +569,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
-                    <span className="sm:col-span-4 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--muted)]">
+                    <span className="sm:col-span-4 font-mono-label text-xs uppercase tracking-[0.08em] text-[var(--muted)] pt-0.5">
                       Availability
                     </span>
                     <span className="sm:col-span-8 text-[var(--ink)] font-medium leading-relaxed">
@@ -523,13 +580,13 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
               </div>
 
               <div className="pt-4 border-t border-[var(--line)] space-y-4">
-                <p className="font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]">
+                <p className="font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.12em] text-[var(--accent)]">
                   Education
                 </p>
                 {EDUCATION.map((edu) => (
-                  <div key={edu.degree} className="space-y-0.5">
-                    <div className="text-sm font-semibold text-[var(--ink)]">{edu.degree}</div>
-                    <div className="text-xs text-[var(--muted)]">
+                  <div key={edu.degree} className="space-y-1">
+                    <div className="text-base font-semibold text-[var(--ink)]">{edu.degree}</div>
+                    <div className="text-sm text-[var(--muted)]">
                       {edu.school} · {edu.location}
                     </div>
                   </div>
@@ -538,7 +595,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
             </motion.div>
 
             <div className="lg:col-span-7">
-              <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--accent)] mb-6">
+              <p className="font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.14em] text-[var(--accent)] mb-6">
                 Experience Timeline
               </p>
               <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
@@ -551,19 +608,19 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                     transition={{ duration: 0.6, delay: idx * 0.05, ease: EASE_EXPO }}
                     className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
                   >
-                    <div className="sm:col-span-3 font-mono-label text-[10px] uppercase tracking-[0.08em] text-[var(--muted)] tabular-nums">
+                    <div className="sm:col-span-3 font-mono-label text-xs sm:text-[13px] uppercase tracking-[0.08em] text-[var(--muted)] tabular-nums">
                       {exp.period}
                     </div>
-                    <div className="sm:col-span-9 space-y-1">
+                    <div className="sm:col-span-9 space-y-1.5">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 className="font-display text-base font-bold tracking-[-0.02em] text-[var(--ink)]">
+                        <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-[var(--ink)]">
                           {exp.role}
                         </h3>
-                        <span className="font-mono-label text-[10px] text-[var(--accent)]">
+                        <span className="font-mono-label text-xs sm:text-[13px] text-[var(--accent)]">
                           {exp.company} · {exp.location}
                         </span>
                       </div>
-                      <p className="text-sm text-[var(--muted)] leading-relaxed">{exp.focus}</p>
+                      <p className="text-[15px] sm:text-base text-[var(--muted)] leading-[1.65]">{exp.focus}</p>
                     </div>
                   </motion.div>
                 ))}
