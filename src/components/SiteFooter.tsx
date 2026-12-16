@@ -39,7 +39,7 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
           <div className="relative z-10 flex flex-wrap items-center gap-3">
             <a
               href="mailto:ying.lai.design@gmail.com"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm font-medium lowercase tracking-[0.04em] transition-colors whitespace-nowrap"
             >
               <Mail className="w-4 h-4" />
               <span>ying.lai.design@gmail.com</span>
