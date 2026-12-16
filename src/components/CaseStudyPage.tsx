@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, X, ZoomIn } from 'lucide-react';
 import {
@@ -7,6 +7,7 @@ import {
   type CaseStudy,
   type StoryRun,
 } from '../data/portfolio';
+import SafeImage from './SafeImage';
 import SiteFooter from './SiteFooter';
 import SiteNavbar from './SiteNavbar';
 
@@ -139,6 +140,12 @@ export default function CaseStudyPage({
     [study],
   );
 
+  useLayoutEffect(() => {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [study.id]);
+
   useEffect(() => {
     setLightboxIdx(null);
     setActiveSectionId(sections[0]?.id ?? 'overview');
@@ -149,7 +156,6 @@ export default function CaseStudyPage({
       }
     });
     setOpenAccordions(initialOpen);
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [study.id, sections, study.storyBlocks]);
 
   useEffect(() => {
@@ -210,7 +216,7 @@ export default function CaseStudyPage({
   const activeLightboxItem = lightboxIdx !== null ? allLightboxImages[lightboxIdx] : null;
 
   return (
-    <div className="min-h-screen bg-[var(--paper)] bg-[radial-gradient(ellipse_80%_420px_at_50%_0%,rgba(37,99,235,0.1),transparent_70%)] text-[var(--ink)] selection:bg-[var(--cta-bg)] selection:text-[var(--cta-fg)] transition-colors duration-300">
+    <div className="relative z-10 min-h-screen bg-[var(--paper)] bg-[radial-gradient(ellipse_80%_420px_at_50%_0%,rgba(37,99,235,0.1),transparent_70%)] text-[var(--ink)] selection:bg-[var(--cta-bg)] selection:text-[var(--cta-fg)] transition-colors duration-300">
       <SiteNavbar onBrandClick={onBrandClick} onNavigateSection={onNavigateSection} />
 
       <main className="w-full px-[5vw] min-[821px]:px-[4.5vw] pt-8 pb-20">
@@ -397,9 +403,10 @@ export default function CaseStudyPage({
             onClick={() => openLightboxByUrl(study.image)}
             className="group relative overflow-hidden rounded-2xl border border-[var(--line)] hover:border-[var(--border-h)] bg-[#0d111a] p-2.5 sm:p-3.5 text-left cursor-zoom-in transition-colors"
           >
-            <img
+            <SafeImage
               src={study.image}
               alt={study.imageAlt}
+              fallbackLabel={study.imageAlt}
               className="w-full aspect-video object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.015]"
               referrerPolicy="no-referrer"
             />
@@ -414,9 +421,10 @@ export default function CaseStudyPage({
               onClick={() => openLightboxByUrl(study.detailImage)}
               className="group relative overflow-hidden rounded-2xl border border-[var(--line)] hover:border-[var(--border-h)] bg-[#0d111a] p-2.5 sm:p-3.5 text-left cursor-zoom-in transition-colors"
             >
-              <img
+              <SafeImage
                 src={study.detailImage}
                 alt={`${study.title} feature walkthrough preview`}
+                fallbackLabel={`${study.title} walkthrough preview`}
                 className="w-full aspect-video object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.015]"
                 referrerPolicy="no-referrer"
               />
@@ -479,9 +487,10 @@ export default function CaseStudyPage({
                             onClick={() => openLightboxByUrl(img.url)}
                             className="relative w-full bg-[#0d111a] overflow-hidden cursor-zoom-in text-left flex-1 flex items-center justify-center p-2.5 sm:p-3.5"
                           >
-                            <img
+                            <SafeImage
                               src={img.url}
                               alt={img.caption || `${study.title} visual artifact`}
+                              fallbackLabel={img.caption || `${study.title} visual artifact`}
                               loading="lazy"
                               className={`w-full rounded-lg ${
                                 count === 1 ? 'max-h-[620px]' : 'aspect-[16/10]'
@@ -670,9 +679,10 @@ export default function CaseStudyPage({
                                   onClick={() => openLightboxByUrl(nested.url)}
                                   className="relative w-full bg-[#0d111a] overflow-hidden cursor-zoom-in text-left flex items-center justify-center p-2.5 sm:p-3.5"
                                 >
-                                  <img
+                                  <SafeImage
                                     src={nested.url}
                                     alt={nested.caption || `${study.title} visual artifact`}
+                                    fallbackLabel={nested.caption || `${study.title} visual artifact`}
                                     loading="lazy"
                                     className="w-full max-h-[560px] rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.015]"
                                     referrerPolicy="no-referrer"
@@ -859,6 +869,14 @@ export default function CaseStudyPage({
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onBack}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--line)] bg-transparent hover:bg-[var(--paper-2)] text-[13px] sm:text-sm font-mono-label uppercase tracking-[0.08em] text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>{backLabel}</span>
+              </button>
               {prevStudy && (
                 <button
                   type="button"
@@ -927,9 +945,10 @@ export default function CaseStudyPage({
                   </button>
                 )}
 
-                <img
+                <SafeImage
                   src={activeLightboxItem.url}
                   alt={activeLightboxItem.caption || study.title}
+                  fallbackLabel={activeLightboxItem.caption || study.title}
                   className="max-h-[78vh] max-w-full rounded-lg object-contain bg-[#0b0e14] shadow-2xl"
                   referrerPolicy="no-referrer"
                 />

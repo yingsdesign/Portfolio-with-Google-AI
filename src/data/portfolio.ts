@@ -64,8 +64,19 @@ export interface ExperienceItem {
   role: string;
   company: string;
   location: string;
+  engagement?: string;
   focus: string;
 }
+
+export const RESUME_CONFIG = {
+  /**
+   * Drop your exported PDF into `/public/resume/Ying-Lai-Resume.pdf`
+   * and change `available` to `true` to enable direct PDF viewing/download.
+   */
+  available: false,
+  url: '/resume/Ying-Lai-Resume.pdf',
+  label: 'Resume (PDF)',
+} as const;
 
 const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
 const WF = 'https://cdn.prod.website-files.com/65ea2edf65732893d84f6ae8/';
@@ -91,7 +102,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     ticketRows: ['B2B SAAS · IA', '40% EFFICIENCY', 'MAR 2025'],
     diveKey: '01 / UPMEALS OS',
     diveDesc:
-      '— restructured a fragmented food operations portal into a role-aware platform, lifting workflow efficiency 40%.',
+      '— restructured a fragmented food operations portal around user roles, reporting a 40% aggregate workflow efficiency lift.',
     title: 'UpMeals OS: From a Fragmented Admin Portal to a Role-Aware Operations Platform',
     subtitle:
       'I restructured a multi-role food operations platform around the work its users actually do, and users described the result as "less overwhelming."',
@@ -119,20 +130,20 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
       {
         label: 'Workflow Efficiency',
         value: '40% improvement',
-        detail: 'in workflow efficiency across multiple workflows, according to internal reporting',
+        detail: 'in workflow efficiency across multiple workflows, per internal reporting (aggregate indicator, not a direct task-time measurement)',
         compactValue: '40% Workflow Efficiency',
       },
       {
-        label: 'Error Reduction',
+        label: 'Qualitative Error Feedback',
         value: 'Fewer errors',
-        detail: 'test users reported making noticeably fewer mistakes',
-        compactValue: 'Fewer User Errors',
+        detail: 'test users qualitatively reported making noticeably fewer mistakes',
+        compactValue: 'Fewer Reported Errors',
       },
       {
         label: 'Research & Audit',
         value: '12+ · 40+ · 10',
-        detail: '12+ stakeholder interviews · 40+ usability and accessibility issues found · 10 prototype test participants',
-        compactValue: '12+ Interviews · 40+ Issues · 10 Tests',
+        detail: '12+ stakeholder interviews · 40+ usability and accessibility issues found · 10 prototype sessions (cohorts may overlap)',
+        compactValue: '12+ Interviews · 40+ Issues · 10 Sessions',
       },
       {
         label: 'Delivery Cadence',
@@ -299,7 +310,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     ticketRows: ['0→1 APP STORE', '90.31% SUS', '2022–2026'],
     diveKey: '03 / NEESH APP',
     diveDesc:
-      '— 0→1 iOS app launched on the App Store in 3.5 mos; scoped 30→20 screens & validated at 90.31% SUS across 25 tests.',
+      '— 0→1 iOS app launched on the App Store in ~3.5 mos; scoped 30→20 screens & scored 90.31% SUS (Test #3, n=25 tests across 3 rounds).',
     title: 'Neesh — LGBTQ2S+ Community Mobile App',
     subtitle: 'An affirming 0→1 iOS space where LGBTQ2+ individuals share lived stories, reduce isolation, and find belonging.',
     domain: 'Social Impact · Mobile iOS',
@@ -316,11 +327,20 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     liveUrl: 'https://subsequent-yuzu-309.notion.site/Product-Requirement-Document-114c701c2593483c87e09a99e4eb4ee6?pvs=4',
     liveLabel: 'Notion PRD',
     summary:
-      'Led from ideation to an Apple App Store launch in 3.5 months at Centre for Digital Media & Qrated Studio Inc. Neesh prioritizes safe peer support over dating—scoped into a crisp 20-screen v1 MVP across two engineering teams via Notion PRDs, and validated at 90.31% SUS across 25 usability tests and 19 accessibility checks.',
+      'Led from ideation to an Apple App Store launch in ~3.5 months at Centre for Digital Media & Qrated Studio Inc. Neesh prioritizes safe peer support over dating—scoped into a crisp 20-screen v1 MVP across two engineering teams via Notion PRDs, and validated at 90.31% SUS (Test #3) across 25 moderated usability tests (3 rounds) and 19 accessibility checks.',
     highlights: [
-      { label: 'Usability & Launch', value: '90.31% SUS · App Store (3.5 mos)' },
+      {
+        label: 'Usability & Launch',
+        value: '90.31% SUS · App Store (~3.5 mos)',
+        detail: 'Measured in prototype Test #3 alongside v1.0 Apple App Store release',
+        compactValue: '90.31% SUS (Test #3) · 3.5-Mo Launch',
+      },
       { label: 'MVP Scope Cut', value: '30→20 Screens · 10→5 Onboarding' },
-      { label: 'Validation', value: '25 User Tests · 19 A11y Checks' },
+      {
+        label: 'Moderated Validation',
+        value: '25 Tests (3 Rounds) · 19 A11y Checks',
+        compactValue: '25 Tests (3 Rounds) · 19 A11y Checks',
+      },
     ],
     problem:
       '42% of queer youth seriously considered attempting suicide even in 2021, yet existing LGBTQ2+ apps skew toward dating or hookups rather than safe, everyday peer stories—while early prototypes risked overwhelming newcomers with 50+ identity tags and 10-step onboarding.',
@@ -882,17 +902,22 @@ export const CASE_STUDIES: CaseStudy[] = RAW_CASE_STUDIES.map((study) => ({
 }));
 
 const SLUG_ALIASES: Record<string, string> = {
+  'upmeals-os': 'upmeals',
   'kiosk-uiux-design': 'drinkfill',
+  'drinkfill-kiosk': 'drinkfill',
+  'neesh-app': 'neesh',
   'neesh-lgbtq2-mobile': 'neesh',
   'tourism-ar-game': 'nwt-ar-tour',
   'redisign-b2b-register': 'bluemeg',
+  'redesign-b2b-register': 'bluemeg',
   'online-learning-platform': 'ixacademia',
   'iot-mobile-app': 'chefling',
   'ixcircle-responsive-web-design': 'ixcircle',
 };
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
-  const normalized = SLUG_ALIASES[slug] || slug;
+  const clean = slug.trim().toLowerCase().replace(/^\/+|\/+$/g, '');
+  const normalized = SLUG_ALIASES[clean] || clean;
   return CASE_STUDIES.find((c) => c.slug === normalized || c.id === normalized);
 }
 
@@ -951,15 +976,16 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: 'Founder & Senior Product Designer',
     company: 'Qrated Studio',
     location: 'Vancouver, Canada',
+    engagement: 'Founder · Concurrent Product Studio',
     focus:
-      'Led 0→1 product strategy, Notion PRDs, and two engineering teams to ship the Neesh iOS app to the App Store (90.31% SUS, 25 user tests).',
+      'Led 0→1 product strategy, Notion PRDs, and two engineering teams to ship the Neesh iOS app to the App Store (90.31% SUS in Test #3; 25 tests across 3 rounds). Runs concurrently alongside client & product roles.',
   },
   {
     period: '2023 — 2024',
     role: 'Visual & Kiosk UI/UX Designer',
     company: 'Drinkfill Beverage Ltd.',
     location: 'Vancouver, Canada',
-    focus: 'Redesigned automated beverage dispensing kiosk UI/UX and motion states, lifting purchase rate by 11%.',
+    focus: 'Sole designer revamping automated beverage dispensing kiosk UI/UX and motion states within QT constraints, lifting purchase rate by 11%.',
   },
   {
     period: '2019 — 2020',

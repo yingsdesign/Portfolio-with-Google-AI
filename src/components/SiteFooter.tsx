@@ -1,18 +1,19 @@
 import { useState } from 'react';
-import { Check, Copy, Mail } from 'lucide-react';
-import { SOCIAL_LINKS } from '../data/portfolio';
+import { AlertCircle, ArrowUpRight, Check, Copy, FileText, Mail } from 'lucide-react';
+import { RESUME_CONFIG, SOCIAL_LINKS } from '../data/portfolio';
+import { CONTACT_EMAIL, copyTextToClipboard } from '../utils/clipboard';
 
 interface SiteFooterProps {
   variant?: 'full' | 'compact';
 }
 
 export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
-  const handleCopyEmail = () => {
-    navigator.clipboard?.writeText('ying.lai.design@gmail.com').catch(() => {});
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    const ok = await copyTextToClipboard(CONTACT_EMAIL);
+    setCopyStatus(ok ? 'copied' : 'error');
+    setTimeout(() => setCopyStatus('idle'), 3000);
   };
 
   return (
@@ -31,31 +32,72 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
               Make the next step <em className="not-italic text-[var(--footer-band-em)]">feel obvious.</em>
             </h2>
             <p className="text-base sm:text-[17px] text-[var(--footer-band-muted)] leading-[1.7]">
-              Based in Vancouver, BC, Canada &amp; San Rafael, CA, USA — open to full-time Senior Product / UI/UX Design,
-              fractional product leadership, and remote collaborations.
+              Based in Vancouver, BC, Canada &amp; San Rafael, CA, USA — open to full-time Senior Product Designer roles
+              (AI-Native, Complex SaaS, 0→1), fractional leadership, and remote collaborations.
             </p>
           </div>
 
-          <div className="relative z-10 flex flex-wrap items-center gap-3">
-            <a
-              href="mailto:ying.lai.design@gmail.com"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm font-medium lowercase tracking-[0.04em] transition-colors whitespace-nowrap"
-            >
-              <Mail className="w-4 h-4" />
-              <span>ying.lai.design@gmail.com</span>
-            </a>
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors cursor-pointer whitespace-nowrap"
-            >
-              {copied ? (
-                <Check className="w-4 h-4 text-[var(--proof)]" />
+          <div className="relative z-10 flex flex-col items-start min-[821px]:items-end gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm font-medium lowercase tracking-[0.04em] transition-colors whitespace-nowrap"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{CONTACT_EMAIL}</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-live="polite"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {copyStatus === 'copied' ? (
+                  <Check className="w-4 h-4 text-[var(--proof)]" />
+                ) : copyStatus === 'error' ? (
+                  <AlertCircle className="w-4 h-4 text-amber-300" />
+                ) : (
+                  <Copy className="w-4 h-4 text-[var(--footer-band-em)]" />
+                )}
+                <span>
+                  {copyStatus === 'copied'
+                    ? 'Copied'
+                    : copyStatus === 'error'
+                      ? 'Copy Unavailable'
+                      : 'Copy Email'}
+                </span>
+              </button>
+              {RESUME_CONFIG.available ? (
+                <a
+                  href={RESUME_CONFIG.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors whitespace-nowrap"
+                >
+                  <FileText className="w-4 h-4 text-[var(--footer-band-em)]" />
+                  <span>{RESUME_CONFIG.label}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
               ) : (
-                <Copy className="w-4 h-4 text-[var(--footer-band-em)]" />
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Resume Request — Ying Lai')}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors whitespace-nowrap"
+                >
+                  <FileText className="w-4 h-4 text-[var(--footer-band-em)]" />
+                  <span>Request Resume</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
               )}
-              <span>{copied ? 'Copied' : 'Copy Email'}</span>
-            </button>
+            </div>
+            {copyStatus === 'error' && (
+              <p role="status" className="text-sm text-amber-200 font-mono-label">
+                Clipboard blocked — please email{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="underline text-white">
+                  {CONTACT_EMAIL}
+                </a>
+                .
+              </p>
+            )}
           </div>
         </div>
       ) : (
@@ -73,26 +115,46 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
             </h2>
           </div>
 
-          <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href="mailto:ying.lai.design@gmail.com"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Let’s Talk ↗</span>
-            </a>
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors cursor-pointer whitespace-nowrap"
-            >
-              {copied ? (
-                <Check className="w-4 h-4 text-[var(--proof)]" />
-              ) : (
-                <Copy className="w-4 h-4 text-[var(--footer-band-em)]" />
-              )}
-              <span>{copied ? 'Copied' : 'Copy Email'}</span>
-            </button>
+          <div className="relative z-10 flex flex-col items-start min-[821px]:items-end gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--footer-band-cta-bg)] hover:bg-[var(--footer-band-cta-hover)] text-[var(--footer-band-cta-fg)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm font-medium lowercase tracking-[0.04em] transition-colors whitespace-nowrap"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{CONTACT_EMAIL}</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-live="polite"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--footer-band-fg)] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {copyStatus === 'copied' ? (
+                  <Check className="w-4 h-4 text-[var(--proof)]" />
+                ) : copyStatus === 'error' ? (
+                  <AlertCircle className="w-4 h-4 text-amber-300" />
+                ) : (
+                  <Copy className="w-4 h-4 text-[var(--footer-band-em)]" />
+                )}
+                <span>
+                  {copyStatus === 'copied'
+                    ? 'Copied'
+                    : copyStatus === 'error'
+                      ? 'Copy Unavailable'
+                      : 'Copy Email'}
+                </span>
+              </button>
+            </div>
+            {copyStatus === 'error' && (
+              <p role="status" className="text-sm text-amber-200 font-mono-label">
+                Clipboard blocked — please email{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="underline text-white">
+                  {CONTACT_EMAIL}
+                </a>
+                .
+              </p>
+            )}
           </div>
         </div>
       )}

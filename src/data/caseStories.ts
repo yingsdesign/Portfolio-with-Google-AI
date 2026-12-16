@@ -390,7 +390,7 @@ export const CASE_STORY_BLOCKS: Record<string, CaseStoryBlock[]> = {
       "type": "p",
       "runs": [
         {
-          "text": "My client, a provider of dispensing machines catering to office workers and students (B2B, B2C), seeks to enhance the user experience (UI/UX) of their kiosk interface. As the sole designer on this project, my goal is to redesign the product from scratch and significantly improve the purchasing rate by 11%."
+          "text": "My client, a provider of dispensing machines catering to office workers and students (B2B, B2C), needed a clearer touchscreen experience for their beverage kiosks. As the sole designer on this project, I redesigned the kiosk interface from scratch within QT hardware constraints—achieving an 11% increase in purchasing rate."
         }
       ]
     },
@@ -1121,7 +1121,7 @@ export const CASE_STORY_BLOCKS: Record<string, CaseStoryBlock[]> = {
       "type": "p",
       "runs": [
         {
-          "text": "As a senior product designer and product owner, I led a non-profit startup's mobile app development project from ideation to launch on the iOS App Store in just 3.5 months. Responsibilities included strategic ideation, UX research, concept development, prototyping, iterative design, collaboration with developers, and facilitating agile methodologies. Achievements included validating the first MVP design prototype through 25 rounds of usability and accessibility testing. Deliverables comprised defining Information Architecture (IA) and creating a Product Requirement Document (PRD) for effective collaboration. The outcome was a seamless user experience that resonated with our target audience, showcasing my expertise in UX design and product management."
+          "text": "As a senior product designer and product owner, I led a non-profit startup's mobile app development project from ideation to launch on the iOS App Store in ~3.5 months. Responsibilities included strategic ideation, UX research, concept development, prototyping, iterative design, collaboration with developers, and facilitating agile methodologies. Achievements included validating the first MVP design prototype through 25 moderated usability tests across 3 rounds (reaching 90.31% SUS in Test #3) and 19 accessibility checks. Deliverables comprised defining Information Architecture (IA) and creating a Product Requirement Document (PRD) for effective collaboration."
         }
       ]
     },

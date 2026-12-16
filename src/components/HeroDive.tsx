@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { DIVE_CASE_STUDIES, DIVE_ASSETS, type CaseStudy } from '../data/portfolio';
 import ParticleField from './ParticleField';
 
-const HERO_SCRIPTS = ['product-design', 'motion-design', 'graphic-design'] as const;
+const HERO_SCRIPTS = ['product-design', 'ai-native-ux', 'motion-design', 'graphic-design'] as const;
 
 interface HeroDiveProps {
   visible: boolean;
@@ -516,7 +516,7 @@ export default function HeroDive({
       });
       descKey!.textContent = c.diveKey;
       descP!.textContent = c.diveDesc;
-      descNum!.textContent = `${String(i + 1).padStart(2, '0')} / 0${DIVE_CASE_STUDIES.length} · ${c.deviceLabel}`;
+      descNum!.textContent = `FEATURED ${String(i + 1).padStart(2, '0')} / 0${DIVE_CASE_STUDIES.length} · ${c.deviceLabel}`;
       prevBtn!.classList.toggle('dim', i === 0);
     }
 
@@ -1185,8 +1185,14 @@ export default function HeroDive({
       }
     };
 
-    const onOpenCase = () => onInspectCase(DIVE_CASE_STUDIES[st.cur]);
-    const onScreenClick = () => onInspectCase(DIVE_CASE_STUDIES[st.cur]);
+    const onOpenCase = () => {
+      const target = DIVE_CASE_STUDIES[st.cur];
+      if (target) onInspectCase(target);
+    };
+    const onScreenClick = () => {
+      const target = DIVE_CASE_STUDIES[st.cur];
+      if (target) onInspectCase(target);
+    };
     const onPrev = () => swapTo(st.cur - 1);
     const onNext = () => swapTo(st.cur + 1);
     const onContinue = () => onExitToPortfolio('work', 'case');
@@ -1280,7 +1286,7 @@ export default function HeroDive({
               CARD
             </h4>
             <span className="yr">2026</span>
-            <div className="role">SR. PRODUCT // SAAS · KIOSK</div>
+            <div className="role">SR. PRODUCT // AI · SAAS · 0→1</div>
             <div className="ph" style={{ backgroundImage: `url("${DIVE_ASSETS.plate}")` }} />
             <div className="row">
               <span>NAME</span>
@@ -1403,7 +1409,7 @@ export default function HeroDive({
                 CARD
               </h4>
               <span className="yr">2026</span>
-              <div className="role">SR. PRODUCT // SAAS · KIOSK</div>
+              <div className="role">SR. PRODUCT // AI · SAAS · 0→1</div>
               <div className="ph" style={{ backgroundImage: `url("${DIVE_ASSETS.plate}")` }} />
               <div className="row">
                 <span>NAME</span>

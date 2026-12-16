@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react';
+import { AlertCircle, ArrowDown, ArrowUpRight, Check, Copy, FileText } from 'lucide-react';
 import {
   CASE_STUDIES,
   EDUCATION,
   EXPERIENCE,
   PLAY_ITEMS,
+  RESUME_CONFIG,
   type CaseStudy,
 } from '../data/portfolio';
+import { CONTACT_EMAIL, copyTextToClipboard } from '../utils/clipboard';
 import ParticleField from './ParticleField';
+import SafeImage from './SafeImage';
 import SiteFooter from './SiteFooter';
 import SiteNavbar from './SiteNavbar';
 
@@ -82,12 +85,12 @@ function PlayPlatformIcon({ id }: { id: string }) {
 }
 
 export default function PortfolioBody({ onSelectCase, onReplayIntro }: PortfolioBodyProps) {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
-  const handleCopyEmail = () => {
-    navigator.clipboard?.writeText('ying.lai.design@gmail.com').catch(() => {});
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    const ok = await copyTextToClipboard(CONTACT_EMAIL);
+    setCopyStatus(ok ? 'copied' : 'error');
+    setTimeout(() => setCopyStatus('idle'), 3000);
   };
 
   const scrollToSection = (sectionId: 'work' | 'play' | 'about' | 'contact') => {
@@ -98,14 +101,14 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
   };
 
   return (
-    <div className="min-h-screen bg-[var(--paper)] bg-[radial-gradient(ellipse_80%_460px_at_50%_0%,rgba(37,99,235,0.12),transparent_70%)] text-[var(--ink)] selection:bg-[var(--cta-bg)] selection:text-[var(--cta-fg)] transition-colors duration-300">
+    <div className="relative z-10 min-h-screen bg-[var(--paper)] bg-[radial-gradient(ellipse_80%_460px_at_50%_0%,rgba(37,99,235,0.12),transparent_70%)] text-[var(--ink)] selection:bg-[var(--cta-bg)] selection:text-[var(--cta-fg)] transition-colors duration-300">
       <SiteNavbar
         onBrandClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         onNavigateSection={scrollToSection}
       />
 
       <main id="top" className="w-full px-[5vw] min-[821px]:px-[4.5vw]">
-        {/* Section 1: Recruiter Impact & Quick-Scan Bar with subtle particle motion */}
+        {/* Section 1: Recruiter Impact & Quick-Scan Bar */}
         <section className="relative overflow-hidden pt-14 pb-16 min-[821px]:pt-20 min-[821px]:pb-20 border-b border-[var(--line)]">
           <div className="pointer-events-none absolute inset-0 z-0 opacity-85">
             <ParticleField variant="studio" />
@@ -126,19 +129,34 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
               <span>Return to Studio Showcase</span>
             </button>
 
-            <div className="flex flex-wrap items-center gap-3 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.09em] text-[var(--muted)]">
-              <span className="text-[var(--accent)] font-medium">00 / Overview</span>
-              <span aria-hidden="true">·</span>
-              <span className="text-[var(--ink)] font-medium">Open to Full-Time &amp; Fractional Product Design</span>
-              <span aria-hidden="true">·</span>
-              <span className="text-[var(--accent)]">Vancouver, BC, Canada &amp; San Rafael, CA, USA · Open to Remote, Hybrid &amp; Relocation</span>
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.09em]">
+                <span className="text-[var(--accent)] font-medium">00 / Overview</span>
+                <span aria-hidden="true" className="text-[var(--muted)]">
+                  ·
+                </span>
+                <span className="text-[var(--ink)] font-medium">
+                  Senior Product Designer | AI-Native Experiences | Complex SaaS | 0→1 Product Development
+                </span>
+              </div>
+              <p className="font-mono-label text-[13px] uppercase tracking-[0.08em] text-[var(--muted)]">
+                Vancouver, BC, Canada &amp; San Rafael, CA, USA · Open to Full-Time &amp; Fractional Roles (Remote,
+                Hybrid &amp; Relocation)
+              </p>
             </div>
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-              <h1 className="font-display text-[clamp(2.5rem,5.4vw,4.85rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--ink)] max-w-3xl text-balance">
-                Architectural decisions &amp; verified{' '}
-                <em className="not-italic text-[var(--accent)]">product impact.</em>
-              </h1>
+              <div className="space-y-4 max-w-3xl">
+                <h1 className="font-display text-[clamp(2.5rem,5.4vw,4.85rem)] font-bold leading-[1.02] tracking-[-0.04em] text-[var(--ink)] text-balance">
+                  Architectural decisions &amp; verified{' '}
+                  <em className="not-italic text-[var(--accent)]">product impact.</em>
+                </h1>
+                <p className="text-base sm:text-[18px] text-[var(--muted)] leading-[1.7] max-w-2xl">
+                  Bridging product strategy, research-driven information architecture, design systems, and AI-assisted
+                  prototyping to simplify complex workflows and ship 0→1 products alongside cross-functional
+                  engineering teams.
+                </p>
+              </div>
 
               {/* Instant Recruiter Actions */}
               <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -149,6 +167,30 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                   <span>Explore Cases</span>
                   <ArrowDown className="w-4 h-4 text-current" />
                 </a>
+
+                {RESUME_CONFIG.available ? (
+                  <a
+                    href={RESUME_CONFIG.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] hover:bg-[var(--paper-2)] border border-[var(--line)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
+                  >
+                    <FileText className="w-4 h-4 text-[var(--accent)]" />
+                    <span>{RESUME_CONFIG.label}</span>
+                    <ArrowUpRight className="w-4 h-4 text-[var(--accent)]" />
+                  </a>
+                ) : (
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Resume Request — Ying Lai')}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] hover:bg-[var(--paper-2)] border border-[var(--line)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
+                    title="PDF resume available directly upon request"
+                  >
+                    <FileText className="w-4 h-4 text-[var(--accent)]" />
+                    <span>Resume (On Request)</span>
+                    <ArrowUpRight className="w-4 h-4 text-[var(--accent)]" />
+                  </a>
+                )}
+
                 <a
                   href="https://www.linkedin.com/in/yinglaidesign"
                   target="_blank"
@@ -158,20 +200,39 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                   <span>LinkedIn</span>
                   <ArrowUpRight className="w-4 h-4 text-[var(--accent)]" />
                 </a>
+
                 <button
                   type="button"
                   onClick={handleCopyEmail}
+                  aria-live="polite"
                   className="inline-flex items-center gap-1.5 rounded-full bg-transparent hover:bg-[var(--paper-2)] border border-[var(--line)] px-5 py-3.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  {copied ? (
+                  {copyStatus === 'copied' ? (
                     <Check className="w-4 h-4 text-[var(--proof)]" />
+                  ) : copyStatus === 'error' ? (
+                    <AlertCircle className="w-4 h-4 text-amber-300" />
                   ) : (
                     <Copy className="w-4 h-4 text-[var(--muted)]" />
                   )}
-                  <span>{copied ? 'Email Copied' : 'Copy Email'}</span>
+                  <span>
+                    {copyStatus === 'copied'
+                      ? 'Email Copied'
+                      : copyStatus === 'error'
+                        ? 'Copy Unavailable'
+                        : 'Copy Email'}
+                  </span>
                 </button>
               </div>
             </div>
+            {copyStatus === 'error' && (
+              <p role="status" className="text-sm text-amber-200 font-mono-label">
+                Clipboard permission unavailable — please email{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="underline text-[var(--ink)]">
+                  {CONTACT_EMAIL}
+                </a>
+                .
+              </p>
+            )}
           </motion.div>
 
           {/* 3-Metric Proof Strip */}
@@ -186,7 +247,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                 40% Efficiency Lift
               </div>
               <div className="mt-1.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--muted)]">
-                UpMeals OS · B2B SaaS · 40+ Issues Found
+                UpMeals OS · Internal Workflow Reporting · 40+ Issues
               </div>
             </div>
             <div>
@@ -194,7 +255,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                 +11% Purchase Lift
               </div>
               <div className="mt-1.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--muted)]">
-                Drinkfill · Connected Beverage Kiosk
+                Drinkfill · Connected Beverage Kiosk (QT Hardware)
               </div>
             </div>
             <div>
@@ -202,26 +263,29 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                 90.31% SUS Score
               </div>
               <div className="mt-1.5 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--muted)]">
-                Neesh · 0→1 App Store Launch (25 User Tests)
+                Neesh · Test #3 · 25 Moderated Tests (3 Rounds)
               </div>
             </div>
           </motion.div>
         </section>
 
         {/* Section 2: Selected Work — Full 01–08 Case Study Archive */}
-        <section id="work" className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]">
+        <section
+          id="work"
+          className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]"
+        >
           <div className="flex flex-col min-[821px]:flex-row min-[821px]:items-end justify-between gap-4 mb-12">
             <div>
               <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.14em] text-[var(--accent)]">
-                01 / Selected Product Work · 01 — 08
+                01 / Selected Product Work · Featured 01–03 &amp; Full Archive 01–08
               </p>
               <h2 className="mt-2 font-display text-[clamp(2.25rem,5vw,4rem)] font-bold tracking-[-0.04em] leading-[1.02] text-[var(--ink)]">
                 Selected Case Studies
               </h2>
             </div>
             <p className="text-base sm:text-[18px] text-[var(--muted)] max-w-lg leading-[1.7]">
-              Full step-by-step case breakdowns across enterprise B2B SaaS, connected kiosk hardware, iOS 0→1 launch,
-              spatial AR, FinTech, EdTech, and responsive web systems.
+              Full step-by-step case breakdowns leading with featured work (01–03) and continuing through enterprise
+              B2B SaaS, spatial AR, FinTech, EdTech, and IoT systems (04–08).
             </p>
           </div>
 
@@ -243,7 +307,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                     key={study.id}
                     initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
                     whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    viewport={{ once: true, amount: 0.14 }}
+                    viewport={{ once: true, amount: 0.1 }}
                     transition={{ duration: 0.75, delay: 0.04, ease: EASE_EXPO }}
                     className="group lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch rounded-2xl bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] border border-[var(--line)] p-6 sm:p-8 hover:border-[var(--border-h)] transition-colors"
                   >
@@ -252,9 +316,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                       onClick={() => onSelectCase(study)}
                       className="lg:col-span-6 overflow-hidden rounded-xl bg-[#0d111a] border border-[var(--line)] cursor-pointer text-left"
                     >
-                      <img
+                      <SafeImage
                         src={study.image}
                         alt={study.imageAlt}
+                        fallbackLabel={study.title}
                         className="w-full h-full aspect-video object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.03]"
                         referrerPolicy="no-referrer"
                       />
@@ -265,6 +330,12 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                         <div className="flex flex-wrap items-center justify-between gap-2 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--muted)]">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="text-[var(--accent)] font-medium tabular-nums">{study.index}</span>
+                            {study.featured && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span className="text-[var(--proof)] font-medium">Featured</span>
+                              </>
+                            )}
                             <span aria-hidden="true">·</span>
                             <span>{study.domain}</span>
                             <span aria-hidden="true">·</span>
@@ -346,7 +417,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                   key={study.id}
                   initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
                   whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true, amount: 0.12 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.7, delay: (idx % 2) * 0.07, ease: EASE_EXPO }}
                   className="group lg:col-span-6 flex flex-col justify-between rounded-2xl bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] border border-[var(--line)] p-6 sm:p-7 hover:border-[var(--border-h)] transition-colors"
                 >
@@ -356,9 +427,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                       onClick={() => onSelectCase(study)}
                       className="w-full overflow-hidden rounded-xl bg-[#0d111a] border border-[var(--line)] cursor-pointer mb-5 text-left"
                     >
-                      <img
+                      <SafeImage
                         src={study.image}
                         alt={study.imageAlt}
+                        fallbackLabel={study.title}
                         className="w-full aspect-video object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.03]"
                         referrerPolicy="no-referrer"
                       />
@@ -367,6 +439,12 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                     <div className="flex flex-wrap items-center justify-between gap-2 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--muted)]">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[var(--accent)] font-medium tabular-nums">{study.index}</span>
+                        {study.featured && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-[var(--proof)] font-medium">Featured</span>
+                          </>
+                        )}
                         <span aria-hidden="true">·</span>
                         <span>{study.domain}</span>
                         <span aria-hidden="true">·</span>
@@ -432,7 +510,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
         </section>
 
         {/* Section 3: Play */}
-        <section id="play" className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]">
+        <section
+          id="play"
+          className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]"
+        >
           <div className="flex flex-col min-[821px]:flex-row min-[821px]:items-end justify-between gap-4 mb-12">
             <div>
               <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.14em] text-[var(--accent)]">
@@ -460,9 +541,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
               className="group lg:col-span-7 flex flex-col justify-between rounded-2xl bg-[linear-gradient(155deg,#151c2c_0%,#111622_100%)] border border-[var(--line)] p-6 hover:border-[var(--border-h)] transition-colors"
             >
               <div className="overflow-hidden rounded-xl bg-[#0d111a] border border-[var(--line)] mb-6">
-                <img
+                <SafeImage
                   src={PLAY_ITEMS[0].image}
                   alt="Graphic design posters, Swiss typography grids, and print identity systems"
+                  fallbackLabel={PLAY_ITEMS[0].title}
                   className="w-full aspect-video object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.03]"
                 />
               </div>
@@ -519,7 +601,10 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
         </section>
 
         {/* Section 4: About / Behind the Work & Experience Timeline */}
-        <section id="about" className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]">
+        <section
+          id="about"
+          className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <motion.div
               initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
@@ -537,35 +622,35 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
               <div className="space-y-4 text-[17px] sm:text-[18px] text-[var(--muted)] leading-[1.75]">
                 <p>
                   Originally raised in Taiwan, I am now based between Vancouver, BC, Canada and San Rafael, CA, USA—with
-                  design sensibilities shaped by European exchange adventures and over six years shipping B2B SaaS,
-                  connected IoT kiosks, and 0→1 mobile apps across the Bay Area, Taipei, Hong Kong, and Canada.
+                  over six years shipping B2B SaaS, connected IoT kiosks, and 0→1 mobile apps across North America and
+                  Asia.
                 </p>
                 <p>
-                  I specialize in turning ambiguous 0→1 ideas into focused, shippable MVPs—aligning engineering
-                  teams with structured PRDs, protecting first-time users from feature overload, and pairing
-                  AI-assisted prototyping with HTML/CSS to carry systems directly into live production.
+                  I partner with founders, product managers, and engineers to turn complex domain constraints into
+                  scalable workflows—combining qualitative research, structured Notion PRDs, accessible design systems,
+                  and AI-assisted prototyping to ship directly into production.
                 </p>
               </div>
 
               <div className="pt-4 border-t border-[var(--line)] space-y-3.5">
                 <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.12em] text-[var(--accent)]">
-                  Workflow &amp; Location
+                  Capabilities &amp; Location
                 </p>
                 <div className="space-y-3 text-[15px] sm:text-base">
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
                     <span className="sm:col-span-4 font-mono-label text-[13px] uppercase tracking-[0.08em] text-[var(--muted)] pt-0.5">
-                      Craft &amp; Systems
+                      Strategy &amp; Research
                     </span>
                     <span className="sm:col-span-8 text-[var(--ink)] font-medium leading-relaxed">
-                      Product Strategy · UX Research · Notion PRDs · Design Systems · 2D Motion
+                      Product Strategy · Complex Workflow IA · Heuristic &amp; WCAG Audits · Notion PRDs
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
                     <span className="sm:col-span-4 font-mono-label text-[13px] uppercase tracking-[0.08em] text-[var(--muted)] pt-0.5">
-                      AI &amp; Code
+                      Craft &amp; AI
                     </span>
                     <span className="sm:col-span-8 text-[var(--ink)] font-medium leading-relaxed">
-                      AI-Accelerated Prototyping · HTML / CSS · Direct Web Shipping
+                      Design Systems · Interaction &amp; 2D Motion · AI-Native Exploration · HTML / CSS Prototyping
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
@@ -581,7 +666,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
 
               <div className="pt-4 border-t border-[var(--line)] space-y-4">
                 <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.12em] text-[var(--accent)]">
-                  Education
+                  Education &amp; Resume
                 </p>
                 {EDUCATION.map((edu) => (
                   <div key={edu.degree} className="space-y-1">
@@ -591,13 +676,42 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                     </div>
                   </div>
                 ))}
+
+                <div className="pt-2">
+                  {RESUME_CONFIG.available ? (
+                    <a
+                      href={RESUME_CONFIG.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-3 font-mono-label text-[13px] sm:text-sm font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
+                    >
+                      <FileText className="w-4 h-4" />
+                      <span>Download {RESUME_CONFIG.label}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Resume Request — Ying Lai')}`}
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--paper-2)] hover:bg-[var(--surface)] px-5 py-3 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
+                    >
+                      <FileText className="w-4 h-4 text-[var(--accent)]" />
+                      <span>Request Resume PDF</span>
+                      <ArrowUpRight className="w-4 h-4 text-[var(--accent)]" />
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
 
             <div className="lg:col-span-7">
-              <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.14em] text-[var(--accent)] mb-6">
-                Experience Timeline
-              </p>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+                <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.14em] text-[var(--accent)]">
+                  Experience Timeline
+                </p>
+                <p className="text-[13px] sm:text-sm font-mono-label text-[var(--muted)]">
+                  Includes concurrent founder initiatives alongside dedicated product roles.
+                </p>
+              </div>
               <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
                 {EXPERIENCE.map((exp, idx) => (
                   <motion.div
@@ -608,8 +722,15 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                     transition={{ duration: 0.6, delay: idx * 0.05, ease: EASE_EXPO }}
                     className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
                   >
-                    <div className="sm:col-span-3 font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--muted)] tabular-nums">
-                      {exp.period}
+                    <div className="sm:col-span-3 space-y-1">
+                      <div className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] text-[var(--muted)] tabular-nums">
+                        {exp.period}
+                      </div>
+                      {exp.engagement && (
+                        <div className="font-mono-label text-[12px] uppercase tracking-[0.06em] text-[var(--proof)]">
+                          {exp.engagement}
+                        </div>
+                      )}
                     </div>
                     <div className="sm:col-span-9 space-y-1.5">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
