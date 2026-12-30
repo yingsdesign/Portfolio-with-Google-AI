@@ -65,6 +65,8 @@ export interface ExperienceItem {
   company: string;
   location: string;
   engagement?: string;
+  liveUrl?: string;
+  liveLabel?: string;
   focus: string;
 }
 
@@ -108,7 +110,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
       'I restructured a multi-role food operations platform around the work its users actually do, and users described the result as "less overwhelming."',
     eyebrow:
       'Senior UI/UX Designer / Consultant · B2B SaaS · Information Architecture · Design Systems · Accessibility',
-    metaLine: 'Completed March 2025 · Case study updated December 2026',
+    metaLine: 'Dec 2024 – Mar 2025 · Case study updated December 2026',
     summaryLabel: 'The 30-second version',
     domain: 'B2B SaaS · Operations Platform',
     client: 'UpMeals Technology · Food Operations SaaS',
@@ -117,7 +119,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     users: 'Admins, Managers, Kitchen Staff',
     team: 'Product Manager, Developers, Operations Stakeholders',
     tools: 'Figma, FigJam, Slack, Adobe Suite',
-    year: 'Completed Mar 2025',
+    year: 'Dec 2024 — Mar 2025',
     image: `${WF}6b058101d8e59d67516128c4_Upmeal%20OS%20cover.jpg`,
     detailImage: `${WF}68a2e1671b16ba25d4010a14_Dashboard%20-%20Approved%20Feb%204%202025.jpg`,
     imageAlt: 'UpMeals OS redesigned role-aware operations dashboard and cover',
@@ -142,7 +144,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
       {
         label: 'Research & Audit',
         value: '12+ · 40+ · 10',
-        detail: '12+ stakeholder interviews · 40+ usability and accessibility issues found · 10 prototype sessions (cohorts may overlap)',
+        detail: '12+ stakeholder interviews · 40+ usability and accessibility issues found · 10 prototype sessions (overlapping cohorts)',
         compactValue: '12+ Interviews · 40+ Issues · 10 Sessions',
       },
       {
@@ -327,7 +329,7 @@ const RAW_CASE_STUDIES: Omit<CaseStudy, 'storyBlocks'>[] = [
     liveUrl: 'https://subsequent-yuzu-309.notion.site/Product-Requirement-Document-114c701c2593483c87e09a99e4eb4ee6?pvs=4',
     liveLabel: 'Notion PRD',
     summary:
-      'Led from ideation to an Apple App Store launch in ~3.5 months at Centre for Digital Media & Qrated Studio Inc. Neesh prioritizes safe peer support over dating—scoped into a crisp 20-screen v1 MVP across two engineering teams via Notion PRDs, and validated at 90.31% SUS (Test #3) across 25 moderated usability tests (3 rounds) and 19 accessibility checks.',
+      'Led from ideation to an Apple App Store launch in ~3.5 months at Centre for Digital Media & Qrated Studio Inc. Coordinated a cross-functional team of 10+ contributors via Notion PRDs, scoped a crisp 20-screen v1 MVP prioritizing peer support over dating, and validated at 90.31% SUS (Test #3) across 25 moderated usability tests (3 rounds) and 19 accessibility checks.',
     highlights: [
       {
         label: 'Usability & Launch',
@@ -969,7 +971,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: 'Visual UI/UX Designer & AI Web Dev',
     company: 'C-POLAR Innovations',
     location: 'Vancouver, Canada',
-    focus: 'Crafted visual web experiences and interactive product interfaces bridging AI tooling and design.',
+    liveUrl: 'https://cpolar.tech',
+    liveLabel: 'cpolar.tech',
+    focus:
+      'Used Claude Code, Codex, and AI-assisted development workflows to explore product concepts, build functional proofs of concept, ship cpolar.tech, and bridge Figma with production code.',
   },
   {
     period: '2022 — 2026',
@@ -978,7 +983,16 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Vancouver, Canada',
     engagement: 'Founder · Concurrent Product Studio',
     focus:
-      'Led 0→1 product strategy, Notion PRDs, and two engineering teams to ship the Neesh iOS app to the App Store (90.31% SUS in Test #3; 25 tests across 3 rounds). Runs concurrently alongside client & product roles.',
+      'Owned product direction, Notion PRDs, and design/delivery across a 10+ contributor cross-functional team to ship the Neesh iOS MVP to the App Store in ~3.5 months (90.31% SUS in Test #3; 25 tests across 3 rounds). Runs concurrently alongside client & product roles.',
+  },
+  {
+    period: 'Dec 2024 — Mar 2025',
+    role: 'Senior UI/UX Designer / Consultant',
+    company: 'UpMeals Technology',
+    location: 'Vancouver, BC, Canada',
+    engagement: 'Consultant · B2B SaaS Redesign',
+    focus:
+      'Redesigned the five-area, three-role food operations SaaS platform (12+ interviews and 10 prototype sessions with overlapping cohorts, 40+ usability/accessibility issues audited); internal reporting cited a 40% aggregate workflow efficiency lift with a 3–5 day design-to-production cadence.',
   },
   {
     period: '2023 — 2024',
@@ -992,7 +1006,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: 'UI/UX, Web & Graphic Designer',
     company: 'ixFintech Inc.',
     location: 'Hong Kong',
-    focus: 'Designed responsive fintech web platforms (ixCircle, ixAcademia), branding assets, and digital product workflows.',
+    liveUrl: 'https://www.ixfintech.com',
+    liveLabel: 'ixfintech.com',
+    focus: 'Designed and shipped responsive fintech web platforms (ixCircle, ixAcademia, ixfintech.com), branding assets, and digital product workflows.',
   },
   {
     period: '2016 — 2020',

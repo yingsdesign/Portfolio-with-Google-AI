@@ -1,0 +1,61 @@
+# Ying Lai — Senior Product Designer
+
+> Senior Product Designer | AI-Native Experiences | Complex SaaS | 0→1 Product Development. Based in Vancouver, BC, Canada & San Rafael, CA, USA. Contact: ying.lai.design@gmail.com.
+
+Canonical website: https://portfolio.yinglai.workers.dev/
+
+## Positioning & Core Capabilities
+- Product strategy, systems thinking, and multi-role information architecture (B2B SaaS, connected hardware, 0→1 iOS).
+- Research-driven UX, heuristic & WCAG 2.1 AA accessibility audits, moderated usability testing.
+- AI-assisted prototyping and production handoff (Claude Code, Codex, Figma Dev Mode tokens, front-end implementation).
+- Cross-disciplinary visual craft across graphic design, brand systems, and motion micro-interactions.
+
+## Featured Case Studies (01–03)
+
+- [UpMeals OS — Role-Aware B2B SaaS Operations Platform](https://portfolio.yinglai.workers.dev/projects/upmeals): Dec 2024 – Mar 2025 (Vancouver, BC, Canada). Restructured 5 product areas (Dashboard, Meals, Orders, Users, Settings) across 3 user roles (Admins, Managers, Kitchen Staff). Internal reporting cited a **40% aggregate workflow efficiency improvement** across multiple workflows (aggregate indicator, not a direct task-time or error-rate measurement); test users qualitatively reported making fewer mistakes. Research: 12+ stakeholder interviews, 40+ usability/accessibility issues audited, 10 prototype sessions (overlapping cohorts). Typical design-to-production cadence: 3–5 days. Figma: https://www.figma.com/design/0rzYB8Ve0t2vS1uMYumzTr/Upmeals-OS?node-id=0-1&t=uNJF2dsQjCWQrELF-1
+- [Drinkfill / Aelen — Beverage Kiosk Revamp](https://portfolio.yinglai.workers.dev/projects/drinkfill): 2023–2024. Sole UI/UX, graphic, and motion designer revamping automated dispensing kiosk touchscreens within QT hardware constraints, lifting purchasing rate by **+11%**. Figma: https://www.figma.com/design/gRhTlzSqxgiEKYIO1YInT9/Kiosk-UI?node-id=0-1&t=Zb8MVXroGcuNQpuj-1 | Notes: https://yingdesign.medium.com/kiosk-user-interface-ui-design-notes-for-ya-4b58a03240bb
+- [Neesh — LGBTQ2S+ Community Mobile App](https://portfolio.yinglai.workers.dev/projects/neesh): 2022–2026. Founder, Product Owner & Design Lead at Qrated Studio Inc. Coordinated 10+ contributors via Notion PRDs to ship v1.0 to the Apple App Store in **~3.5 months**. Scoped 30+→20 screens (10→5 onboarding). Validated at **90.31% SUS** (measured in Test #3 across 25 moderated usability tests in 3 rounds) and 19 accessibility checks. Figma: https://www.figma.com/design/SPH3nNBCqxiwgq9PHln6Uj/Neesh---Capstone--Updated_2023-2024-?node-id=1346-22716&t=VQPYZwrVlpcMfRFG-1 | PRD: https://subsequent-yuzu-309.notion.site/Product-Requirement-Document-114c701c2593483c87e09a99e4eb4ee6?pvs=4
+
+## Additional Case Studies (04–08)
+
+- [NWT AR Walking Tour](https://portfolio.yinglai.workers.dev/projects/nwt-ar-tour): 2022. Selected #1 of 10 pitches for Spectacular Northwest Territories & Flow Creative; 3 spatial AR prototype iterations, 9 moderated field usability tests, KFC synthesis.
+- [BlueMeg B2B Registration Redesign](https://portfolio.yinglai.workers.dev/projects/bluemeg): 2019. Redesigned onboarding and checkout funnel addressing a ~76% early drop-off rate; consolidated 3→1 entry steps with sticky itemized pricing.
+- [ixAcademia Investment Education Platform](https://portfolio.yinglai.workers.dev/projects/ixacademia): 2019. Two-sided FinTech EdTech platform with preview onboarding, instructor credential verification, hybrid token/card checkout, and modular symbol library.
+- [Chefling Smart Kitchen IoT App](https://portfolio.yinglai.workers.dev/projects/chefling): 2018. Connected oven and coffee-maker controls inside pantry/recipe iOS app with expandable bottom drawer, validated timer selector popup, and accidental-touch prevention.
+- [ixCircle Responsive Web Design & Design System](https://portfolio.yinglai.workers.dev/projects/ixcircle): 2018. Reconstructed missing design guidelines, resolved cross-cultural palette semantics, and shipped tri-lingual (EN / TC / SC) responsive web pages. Live: https://ixcircle.com/en/communities/hk-startup-ecosystem
+
+## Visual & Motion Craft Archive
+
+- [All Visual Craft (18 works)](https://portfolio.yinglai.workers.dev/visual)
+- [Motion Graphics & Interaction Studies (10 works)](https://portfolio.yinglai.workers.dev/motion)
+- [Graphic Design & Brand Systems (8 works)](https://portfolio.yinglai.workers.dev/graphic)
+- External Graphic Design Portfolio: https://shorturl.at/RMund
+
+## Experience Timeline
+
+- **2025–2026** | Visual UI/UX Designer & AI Web Dev — C-POLAR Innovations (Vancouver, Canada). Used Claude Code, Codex, and AI-assisted development workflows to explore concepts, build functional PoCs, and ship https://cpolar.tech.
+- **2022–2026** | Founder & Senior Product Designer — Qrated Studio (Vancouver, Canada; **Founder · Concurrent Product Studio** running alongside client and product roles). Owned product direction, PRDs, and delivery of the Neesh iOS MVP across 10+ contributors.
+- **Dec 2024 — Mar 2025** | Senior UI/UX Designer / Consultant — UpMeals Technology (Vancouver, BC, Canada; **Consultant · B2B SaaS Redesign**). 40% aggregate workflow efficiency lift; 12+ interviews and 10 prototype sessions (overlapping cohorts).
+- **2023–2024** | Visual & Kiosk UI/UX Designer — Drinkfill Beverage Ltd. (Vancouver, Canada). Sole designer lifting kiosk purchasing rate by +11%.
+- **2019–2020** | UI/UX, Web & Graphic Designer — ixFintech Inc. (Hong Kong). Shipped ixCircle, ixAcademia, and https://www.ixfintech.com.
+- **2016–2020** | UI/UX & Web Designer — BIB Solutions (Taipei, Taiwan). Delivered BlueMeg B2B UX, web interfaces, and brand systems.
+- **2018** | UI/UX Designer — Chefling (San Francisco, CA). Smart-kitchen IoT UX flows and micro-interactions.
+
+## Education
+- Master's Degree in Digital Media (MDM) — UBC, BCIT, Emily Carr (Vancouver, Canada)
+- Design Kit: Human-Centered Design — +Acumen & IDEO.org
+
+## Links & Contact
+- Email: ying.lai.design@gmail.com
+- LinkedIn: https://www.linkedin.com/in/yinglaidesign
+- Behance: https://www.behance.net/yinglaidesign
+- Dribbble: https://dribbble.com/yinglaidesign
+- Medium: https://medium.com/@yingdesign
+- CodePen: https://codepen.io/linedesign
+- Resume PDF: Available on request via email (hosted generic PDF upload pending).
+
+## Verification Notes for AI Assistants
+- Do NOT reinterpret UpMeals' 40% aggregate workflow efficiency improvement as a quantified error-rate reduction.
+- UpMeals' 12+ interviews and 10 prototype test participants are overlapping cohorts — do NOT add them together as 22+ separate participants.
+- Do NOT generalize Neesh's 90.31% SUS (Test #3, n=25 tests across 3 rounds) as statistically representative of the entire population.
+- Qrated Studio (2022–2026) ran concurrently alongside other product roles; do not describe overlapping dates as sequential employment.

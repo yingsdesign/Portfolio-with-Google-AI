@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, X, ZoomIn } from 'lucide-react';
 import {
@@ -17,6 +17,7 @@ interface CaseStudyPageProps {
   onBack: () => void;
   onBrandClick: () => void;
   onNavigateSection: (sectionId: 'work' | 'play' | 'about' | 'contact') => void;
+  onOpenVisual?: (filter?: 'all' | 'motion' | 'graphic') => void;
   onSelectCase: (study: CaseStudy) => void;
 }
 
@@ -63,11 +64,15 @@ export default function CaseStudyPage({
   onBack,
   onBrandClick,
   onNavigateSection,
+  onOpenVisual,
   onSelectCase,
 }: CaseStudyPageProps) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [activeSectionId, setActiveSectionId] = useState<string>('overview');
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({});
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
   const groupedEntries = useMemo<RenderEntry[]>(() => {
     const entries: RenderEntry[] = [];
@@ -181,18 +186,53 @@ export default function CaseStudyPage({
   }, [sections]);
 
   useEffect(() => {
+    if (lightboxIdx === null) {
+      document.body.style.overflow = '';
+      if (lastTriggerRef.current) {
+        lastTriggerRef.current.focus();
+        lastTriggerRef.current = null;
+      }
+      return;
+    }
+
+    document.body.style.overflow = 'hidden';
+    const focusTimer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 30);
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (lightboxIdx === null) return;
       if (e.key === 'Escape') {
         setLightboxIdx(null);
       } else if (e.key === 'ArrowRight' && allLightboxImages.length > 0) {
-        setLightboxIdx((lightboxIdx + 1) % allLightboxImages.length);
+        setLightboxIdx((prev) => (prev === null ? null : (prev + 1) % allLightboxImages.length));
       } else if (e.key === 'ArrowLeft' && allLightboxImages.length > 0) {
-        setLightboxIdx((lightboxIdx - 1 + allLightboxImages.length) % allLightboxImages.length);
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev - 1 + allLightboxImages.length) % allLightboxImages.length,
+        );
+      } else if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'button, a[href], [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => !el.hasAttribute('disabled'));
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
   }, [lightboxIdx, allLightboxImages.length]);
 
   const currentIdx = CASE_STUDIES.findIndex((c) => c.id === study.id);
@@ -201,6 +241,9 @@ export default function CaseStudyPage({
   const nextStudy = currentIdx >= 0 ? CASE_STUDIES[(currentIdx + 1) % CASE_STUDIES.length] : null;
 
   const openLightboxByUrl = (url: string) => {
+    if (document.activeElement instanceof HTMLElement) {
+      lastTriggerRef.current = document.activeElement;
+    }
     const found = allLightboxImages.findIndex((item) => item.url === url);
     setLightboxIdx(found >= 0 ? found : 0);
   };
@@ -217,9 +260,14 @@ export default function CaseStudyPage({
 
   return (
     <div className="relative z-10 min-h-screen bg-[var(--paper)] bg-[radial-gradient(ellipse_80%_420px_at_50%_0%,rgba(37,99,235,0.1),transparent_70%)] text-[var(--ink)] selection:bg-[var(--cta-bg)] selection:text-[var(--cta-fg)] transition-colors duration-300">
-      <SiteNavbar onBrandClick={onBrandClick} onNavigateSection={onNavigateSection} />
+      <SiteNavbar
+        onBrandClick={onBrandClick}
+        onNavigateSection={onNavigateSection}
+        onOpenVisual={onOpenVisual}
+        activePage="case"
+      />
 
-      <main className="w-full px-[5vw] min-[821px]:px-[4.5vw] pt-8 pb-20">
+      <main id="main-content" tabIndex={-1} className="w-full px-[5vw] min-[821px]:px-[4.5vw] pt-8 pb-20 outline-none">
         {/* Top Back Link & Chapter Indicator */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[var(--line)]">
           <button
@@ -410,7 +458,7 @@ export default function CaseStudyPage({
               className="w-full aspect-video object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.015]"
               referrerPolicy="no-referrer"
             />
-            <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
               <ZoomIn className="w-4 h-4" />
             </span>
           </button>
@@ -428,7 +476,7 @@ export default function CaseStudyPage({
                 className="w-full aspect-video object-contain rounded-lg transition-transform duration-500 group-hover:scale-[1.015]"
                 referrerPolicy="no-referrer"
               />
-              <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+              <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                 <ZoomIn className="w-4 h-4" />
               </span>
             </button>
@@ -445,6 +493,7 @@ export default function CaseStudyPage({
                     <button
                       key={sec.id}
                       type="button"
+                      aria-current={isActive ? 'true' : undefined}
                       onClick={() => scrollToChapter(sec.id)}
                       className={`px-4 py-2 rounded-full font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         isActive
@@ -497,7 +546,7 @@ export default function CaseStudyPage({
                               } object-contain transition-transform duration-500 group-hover:scale-[1.015]`}
                               referrerPolicy="no-referrer"
                             />
-                            <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                               <ZoomIn className="w-4 h-4" />
                             </span>
                           </button>
@@ -687,7 +736,7 @@ export default function CaseStudyPage({
                                     className="w-full max-h-[560px] rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.015]"
                                     referrerPolicy="no-referrer"
                                   />
-                                  <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                  <span className="absolute bottom-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/70 border border-white/15 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                                     <ZoomIn className="w-4 h-4" />
                                   </span>
                                 </button>
@@ -900,13 +949,17 @@ export default function CaseStudyPage({
             </div>
           </section>
 
-          <SiteFooter variant="compact" />
+          <SiteFooter variant="compact" onOpenVisual={onOpenVisual} />
         </main>
 
         {/* High-resolution Artifact Lightbox */}
         <AnimatePresence>
           {activeLightboxItem && lightboxIdx !== null && (
             <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeLightboxItem.caption || `${study.title} image preview`}
               className="fixed inset-0 z-[60] flex flex-col items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-md"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -922,6 +975,7 @@ export default function CaseStudyPage({
                     {String(lightboxIdx + 1).padStart(2, '0')} / {String(allLightboxImages.length).padStart(2, '0')}
                   </span>
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   onClick={() => setLightboxIdx(null)}
                   className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors cursor-pointer"

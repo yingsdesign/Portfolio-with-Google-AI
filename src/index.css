@@ -24,7 +24,7 @@
   --fg: #f8fafc;
   --ink: #f8fafc;
   --muted: #b2c1d4;
-  --dim: rgba(248, 250, 252, 0.56);
+  --dim: rgba(248, 250, 252, 0.72);
   --line: rgba(241, 245, 249, 0.11);
   --border: rgba(241, 245, 249, 0.11);
   --border-h: rgba(147, 197, 253, 0.48);
@@ -99,6 +99,29 @@ button:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.18s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 ::selection {
@@ -1098,7 +1121,7 @@ body.dive-locked {
 }
 
 .dive-root.is-case .nav-case.prev.dim {
-  opacity: .45;
+  opacity: .72;
 }
 
 .dive-root .nav-case .c {
@@ -1175,7 +1198,8 @@ body.dive-locked {
     padding: 0 5vw;
   }
 
-  .dive-root .hero-top-location {
+  .dive-root .hero-top-location,
+  .dive-root .hero-nav-link.is-visual {
     display: none;
   }
 

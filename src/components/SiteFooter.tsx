@@ -5,9 +5,10 @@ import { CONTACT_EMAIL, copyTextToClipboard } from '../utils/clipboard';
 
 interface SiteFooterProps {
   variant?: 'full' | 'compact';
+  onOpenVisual?: (filter?: 'all' | 'motion' | 'graphic') => void;
 }
 
-export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
+export default function SiteFooter({ variant = 'full', onOpenVisual }: SiteFooterProps) {
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
   const handleCopyEmail = async () => {
@@ -167,6 +168,18 @@ export default function SiteFooter({ variant = 'full' }: SiteFooterProps) {
           <span>DESIGNED WITH INTENTION · VANCOUVER, BC, CANADA &amp; SAN RAFAEL, CA, USA</span>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {onOpenVisual && (
+            <a
+              href="/visual"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenVisual('all');
+              }}
+              className="py-1 text-[var(--accent)] hover:underline transition-colors whitespace-nowrap"
+            >
+              Visual &amp; Motion
+            </a>
+          )}
           {SOCIAL_LINKS.map((link) => (
             <a
               key={link.label}

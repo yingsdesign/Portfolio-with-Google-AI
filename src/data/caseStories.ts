@@ -2046,7 +2046,7 @@ export const CASE_STORY_BLOCKS: Record<string, CaseStoryBlock[]> = {
       "type": "p",
       "runs": [
         {
-          "text": "- It’s challenging to find LGBTQ2+ users attending user insight interview in the beginning but I insisted to reach out and finally recruited 8 users."
+          "text": "- It’s challenging to find LGBTQ2+ users attending user insight interview in the beginning but I insisted to reach out and finally recruited 9 users."
         }
       ]
     },

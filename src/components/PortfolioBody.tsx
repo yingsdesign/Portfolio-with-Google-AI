@@ -18,6 +18,7 @@ import SiteNavbar from './SiteNavbar';
 interface PortfolioBodyProps {
   onSelectCase: (study: CaseStudy) => void;
   onReplayIntro: () => void;
+  onOpenVisual: (filter?: 'all' | 'motion' | 'graphic') => void;
 }
 
 const EASE_EXPO = [0.16, 1, 0.3, 1] as const;
@@ -84,7 +85,7 @@ function PlayPlatformIcon({ id }: { id: string }) {
   }
 }
 
-export default function PortfolioBody({ onSelectCase, onReplayIntro }: PortfolioBodyProps) {
+export default function PortfolioBody({ onSelectCase, onReplayIntro, onOpenVisual }: PortfolioBodyProps) {
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
   const handleCopyEmail = async () => {
@@ -105,9 +106,11 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
       <SiteNavbar
         onBrandClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         onNavigateSection={scrollToSection}
+        onOpenVisual={onOpenVisual}
+        activePage="portfolio"
       />
 
-      <main id="top" className="w-full px-[5vw] min-[821px]:px-[4.5vw]">
+      <main id="main-content" tabIndex={-1} className="w-full px-[5vw] min-[821px]:px-[4.5vw] outline-none">
         {/* Section 1: Recruiter Impact & Quick-Scan Bar */}
         <section className="relative overflow-hidden pt-14 pb-16 min-[821px]:pt-20 min-[821px]:pb-20 border-b border-[var(--line)]">
           <div className="pointer-events-none absolute inset-0 z-0 opacity-85">
@@ -514,7 +517,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
           id="play"
           className="scroll-mt-[68px] min-[821px]:scroll-mt-[84px] py-20 min-[821px]:py-24 border-b border-[var(--line)]"
         >
-          <div className="flex flex-col min-[821px]:flex-row min-[821px]:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col min-[821px]:flex-row min-[821px]:items-end justify-between gap-6 mb-10">
             <div>
               <p className="font-mono-label text-[13px] sm:text-sm uppercase tracking-[0.14em] text-[var(--accent)]">
                 02 / Visual Experiments &amp; Writing
@@ -523,10 +526,45 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                 A little room to <em className="not-italic text-[var(--accent)]">play.</em>
               </h2>
             </div>
-            <p className="text-base sm:text-[18px] text-[var(--muted)] max-w-lg leading-[1.7]">
-              Side explorations outside enterprise constraints—graphic design systems, 2D motion, CodePen sketches,
-              and UX essays.
-            </p>
+            <div className="space-y-4 max-w-lg">
+              <p className="text-base sm:text-[18px] text-[var(--muted)] leading-[1.7]">
+                Side explorations outside enterprise constraints—graphic design systems, 2D motion, CodePen sketches,
+                and UX essays.
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href="/visual"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenVisual('all');
+                  }}
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] hover:bg-[var(--cta-hover-bg)] text-[var(--cta-fg)] hover:text-[var(--cta-hover-fg)] px-5 py-2.5 font-mono-label text-[13px] font-medium uppercase tracking-[0.08em] transition-colors whitespace-nowrap"
+                >
+                  <span>Visual &amp; Motion Archive</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <a
+                  href="/motion"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenVisual('motion');
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--paper-2)] hover:border-[var(--border-h)] px-4 py-2.5 font-mono-label text-[13px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
+                >
+                  Motion (10)
+                </a>
+                <a
+                  href="/graphic"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenVisual('graphic');
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--paper-2)] hover:border-[var(--border-h)] px-4 py-2.5 font-mono-label text-[13px] uppercase tracking-[0.08em] text-[var(--ink)] transition-colors whitespace-nowrap"
+                >
+                  Graphic (8)
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -737,9 +775,23 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
                         <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-[var(--ink)]">
                           {exp.role}
                         </h3>
-                        <span className="font-mono-label text-[13px] sm:text-sm text-[var(--accent)]">
-                          {exp.company} · {exp.location}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2 font-mono-label text-[13px] sm:text-sm text-[var(--accent)]">
+                          <span>
+                            {exp.company}
+                            {exp.location ? ` · ${exp.location}` : ''}
+                          </span>
+                          {exp.liveUrl && (
+                            <a
+                              href={exp.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-0.5 text-[var(--proof)] hover:underline whitespace-nowrap"
+                            >
+                              <span>{exp.liveLabel || 'Live Site'}</span>
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                        </div>
                       </div>
                       <p className="text-base sm:text-[17px] text-[var(--muted)] leading-[1.65]">{exp.focus}</p>
                     </div>
@@ -750,7 +802,7 @@ export default function PortfolioBody({ onSelectCase, onReplayIntro }: Portfolio
           </div>
         </section>
 
-        <SiteFooter variant="full" />
+        <SiteFooter variant="full" onOpenVisual={onOpenVisual} />
       </main>
     </div>
   );

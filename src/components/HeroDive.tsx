@@ -8,6 +8,7 @@ interface HeroDiveProps {
   visible: boolean;
   inputEnabled: boolean;
   onExitToPortfolio: (sectionId?: string, fromMode?: 'hero' | 'case') => void;
+  onOpenVisual?: (filter?: 'all' | 'motion' | 'graphic') => void;
   onInspectCase: (study: CaseStudy) => void;
   replayMode: 'hero' | 'case-last' | null;
   replayNonce: number;
@@ -17,6 +18,7 @@ export default function HeroDive({
   visible,
   inputEnabled,
   onExitToPortfolio,
+  onOpenVisual,
   onInspectCase,
   replayMode,
   replayNonce,
@@ -77,6 +79,10 @@ export default function HeroDive({
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
+    const rootEl = rootRef.current;
+    if (rootEl) {
+      rootEl.inert = !visible;
+    }
     if (visible) {
       html.classList.add('dive-locked');
       body.classList.add('dive-locked');
@@ -285,6 +291,11 @@ export default function HeroDive({
       frameEl!.style.transform = `translate(${p.x}px, ${p.y}px) scale(${p.s})`;
       frameEl!.classList.toggle('m-case', targetMode === 'case');
       rootEl!.classList.toggle('m-case', targetMode === 'case');
+      const isCase = targetMode === 'case';
+      [prevBtn!, nextBtn!, openCaseBtn!, caseContinueBtn!, screenHitEl!].forEach((btn) => {
+        btn.tabIndex = isCase ? 0 : -1;
+        btn.setAttribute('aria-hidden', isCase ? 'false' : 'true');
+      });
       frameEl!.classList.toggle('d-fade', !p.mob);
       frameEl!.classList.toggle('m-fade', p.mob);
       if (!p.mob && targetMode === 'hero') fitHero(p);
@@ -731,6 +742,10 @@ export default function HeroDive({
       st.mode = 'case';
       st.cur = 0;
       rootEl!.classList.add('is-case');
+      [prevBtn!, nextBtn!, openCaseBtn!, caseContinueBtn!, screenHitEl!].forEach((btn) => {
+        btn.tabIndex = 0;
+        btn.setAttribute('aria-hidden', 'false');
+      });
       plateImg!.style.visibility = 'hidden';
 
       screenHitEl!.style.display = 'block';
@@ -1358,6 +1373,15 @@ export default function HeroDive({
             >
               WORK
             </button>
+            {onOpenVisual && (
+              <button
+                className="hero-nav-link is-visual pre"
+                type="button"
+                onClick={() => onOpenVisual('all')}
+              >
+                VISUAL
+              </button>
+            )}
             <button
               className="hero-nav-link pre"
               type="button"
